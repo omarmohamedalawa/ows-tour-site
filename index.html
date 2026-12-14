@@ -1,164 +1,145 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>OWS Tour — جولات ٣٦٠° من رندرك إلى رابط يفتحه عميلك</title>
 <meta name="description" content="OWS Tour يحوّل رندر ٢:١ من 3ds Max أو Corona إلى جولة ثلاثية الأبعاد يفتحها عميلك برابط واحد، بعلامتك التجارية، من غير تطبيق." />
-<meta name="theme-color" content="#08080a" />
+<meta name="theme-color" content="#0b0b0c" />
 <meta property="og:title" content="OWS Tour — جولة ٣٦٠° من رندرك إلى رابط" />
 <meta property="og:description" content="ارفع رندر ٢:١، اربط الأبواب، وأرسل الرابط. العميل يمشي في الشقة من غير تطبيق." />
 <meta property="og:type" content="website" />
-<link rel="preload" href="plex-ar-400.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="preload" href="plex-ar-700.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="preload" href="pano-living-2048.webp" as="image" type="image/webp" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%2308080a%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2719%27 fill=%27none%27 stroke=%27%23d9b978%27 stroke-width=%273%27/%3E%3Cellipse cx=%2732%27 cy=%2732%27 rx=%278%27 ry=%2719%27 fill=%27none%27 stroke=%27%23d9b978%27 stroke-width=%272.4%27/%3E%3C/svg%3E" />
+<link rel="preload" href="fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/plex-ar-700.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="hero-dusk-2560.webp" as="image" type="image/webp" />
 <link rel="icon" href="favicon.ico" sizes="32x32" />
 <link rel="stylesheet" href="site.css" />
 </head>
 <body>
 
-<!-- intro -->
 <div id="intro" class="intro" aria-hidden="true">
   <div class="intro__inner">
     <div class="intro__rule"></div>
-    <div class="intro__mark">
-      <span class="intro__ows">OWS</span><span class="intro__tour">TOUR</span>
-    </div>
+    <div class="intro__mark"><span class="intro__ows">OWS</span><span class="intro__tour">TOUR</span></div>
     <div class="intro__sub" data-i18n="intro.sub">جولة ٣٦٠° تبدأ من رندر واحد</div>
   </div>
-  <div class="intro__curtain intro__curtain--t"></div>
-  <div class="intro__curtain intro__curtain--b"></div>
 </div>
-
-<canvas id="gl" class="gl" aria-hidden="true"></canvas>
 
 <header class="top" id="top">
   <a class="top__brand" href="#hero" aria-label="OWS Tour">
     <span class="top__ows">OWS</span><span class="top__tour">TOUR</span>
   </a>
-  <nav class="top__nav">
+  <nav class="top__nav" aria-label="Sections">
     <a href="#story" data-i18n="nav.story">كيف يعمل</a>
     <a href="#doorway" data-i18n="nav.door">الأبواب</a>
     <a href="#white" data-i18n="nav.white">بعلامتك</a>
     <a href="#plans" data-i18n="nav.plans">الأسعار</a>
   </nav>
   <div class="top__end">
-    <button class="lang" id="lang" type="button" aria-label="Switch language"><span>EN</span></button>
-    <a class="btn btn--gold btn--sm" id="cta-top" href="https://omarmohamedalawa.github.io/tour-studio/?t=r8zaheic" target="_blank" rel="noopener" data-i18n="cta.open">افتح الجولة</a>
+    <button class="icobtn" id="theme" type="button" aria-label="Switch theme" aria-pressed="false">
+      <svg class="icobtn__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
+      <svg class="icobtn__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2z"/></svg>
+    </button>
+    <button class="lang" id="lang" type="button" aria-label="Switch to English"><span>EN</span></button>
+    <a class="btn btn--gold btn--sm top__cta" id="cta-top" href="https://omarmohamedalawa.github.io/tour-studio/?t=r8zaheic" target="_blank" rel="noopener" data-i18n="cta.open">افتح الجولة</a>
   </div>
 </header>
 
 <main>
+  <!-- ============ hero ============ -->
   <section class="hero" id="hero">
-    <div class="hero__vignette"></div>
-    <div class="hero__content">
-      <p class="eyebrow"><span class="dot"></span><span data-i18n="hero.eyebrow">OWS TOUR · جولات ٣٦٠° للعقارات</span></p>
-      <h1 class="hero__h1" data-i18n="hero.h1">حوِّل رندرك إلى جولة ٣٦٠° يفتحها عميلك برابط.</h1>
-      <p class="hero__sub" data-i18n="hero.sub">ارفع رندر ٢:١، اربط الأبواب، أرسل الرابط. بلا تطبيق على العميل.</p>
-      <div class="hero__cta">
-        <a class="btn btn--gold" href="https://omarmohamedalawa.github.io/tour-studio/?t=r8zaheic" target="_blank" rel="noopener" data-i18n="cta.open2">افتح جولة حقيقية</a>
-        <a class="btn btn--ghost" href="#plans" data-i18n="cta.plans">شوف الأسعار</a>
+    <div class="hero__media">
+      <img class="hero__img" id="hero-img" src="hero-dusk-2560.webp" srcset="hero-dusk-1280.webp 1280w, hero-dusk-2560.webp 2560w" sizes="100vw" alt="فيلا حديثة عند الغروب بنوافذ مضيئة" data-i18n-alt="hero.alt" fetchpriority="high" />
+      <div class="hero__scrim"></div>
+    </div>
+
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="dot"></span><span data-i18n="hero.eyebrow">OWS TOUR · جولات ٣٦٠° للعقارات</span></p>
+        <h1 class="hero__h1" data-i18n="hero.h1">حوِّل رندرك إلى جولة ٣٦٠° يفتحها عميلك برابط.</h1>
+        <p class="hero__sub" data-i18n="hero.sub">ارفع رندر ٢:١، اربط الأبواب، أرسل الرابط. بلا تطبيق على العميل.</p>
+        <div class="hero__cta">
+          <a class="btn btn--gold" href="https://omarmohamedalawa.github.io/tour-studio/?t=r8zaheic" target="_blank" rel="noopener" data-i18n="cta.open2">افتح جولة حقيقية</a>
+          <a class="btn btn--ghost" href="#plans" data-i18n="cta.plans">شوف الأسعار</a>
+        </div>
       </div>
+
+      <aside class="glasscard" aria-label="Steps">
+        <p class="glasscard__k" data-i18n="card.k">من الرندر للرابط</p>
+        <ol class="glasscard__steps">
+          <li><span class="glasscard__n">01</span><span data-i18n="card.s1">ارفع رندر ٢:١</span></li>
+          <li><span class="glasscard__n">02</span><span data-i18n="card.s2">اربط كل باب بغرفته</span></li>
+          <li><span class="glasscard__n">03</span><span data-i18n="card.s3">ابعت الرابط باسمك</span></li>
+        </ol>
+        <div class="glasscard__foot">
+          <span class="glasscard__meta" data-i18n="card.meta">٣ دقائق للشقة</span>
+          <a class="btn btn--gold btn--sm" href="#story" data-i18n="card.cta">شوف إزاي</a>
+        </div>
+      </aside>
     </div>
-    <div class="hero__hint" id="drag-hint">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11V7a2 2 0 1 1 4 0v4m0-1V6a2 2 0 1 1 4 0v5m0-1V8a2 2 0 1 1 4 0v7a6 6 0 0 1-6 6h-1.5a6 6 0 0 1-5.2-3L5 14.4a2 2 0 0 1 3.2-2.3L10 14"/></svg>
-      <span data-i18n="hero.drag">اسحب لتنظر حولك</span>
-    </div>
+
     <div class="hero__scroll"><span data-i18n="hero.scroll">انزل</span><i></i></div>
   </section>
 
-  <!-- ============ scroll story ============ -->
+  <!-- ============ story ============ -->
   <section class="story" id="story" aria-label="From one render to a link">
     <div class="story__track" id="story-track">
       <div class="story__pin" id="story-pin">
 
-        <div class="sheet" id="sheet">
-          <div class="sheet__frame"></div>
-          <div class="sheet__meta" dir="ltr"><span>3840 × 1920</span><span>2:1</span></div>
-        </div>
-
-        <div class="person" id="person" aria-hidden="true">
-          <div class="person__glow"></div>
-          <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMax meet">
-            <defs>
-              <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#15151a"/><stop offset="1" stop-color="#050506"/>
-              </linearGradient>
-            </defs>
-            <path class="person__body" d="M18 320 C 40 236 108 214 148 206 L 252 206 C 292 214 360 236 382 320 Z" fill="url(#pg)"/>
-            <circle class="person__head" cx="200" cy="158" r="54" fill="url(#pg)"/>
-            <g class="person__set" id="person-set">
-              <rect x="146" y="140" width="108" height="38" rx="14" fill="#0b0b0f" stroke="#d9b978" stroke-width="1.4" stroke-opacity=".55"/>
-              <path d="M146 150 C 120 152 108 168 108 190" fill="none" stroke="#d9b978" stroke-width="1.2" stroke-opacity=".45"/>
-              <path d="M254 150 C 280 152 292 168 292 190" fill="none" stroke="#d9b978" stroke-width="1.2" stroke-opacity=".45"/>
-              <circle cx="176" cy="159" r="3" fill="#d9b978" fill-opacity=".8"/>
-              <circle cx="224" cy="159" r="3" fill="#d9b978" fill-opacity=".8"/>
-            </g>
-          </svg>
-        </div>
-
-        <div class="hud" id="hud" aria-hidden="true">
-          <span class="hud__l hud__l--tl">Perspective</span>
-          <span class="hud__l hud__l--tr">Shaded · 2:1</span>
-          <span class="hud__tick hud__tick--tl"></span><span class="hud__tick hud__tick--tr"></span>
-          <span class="hud__tick hud__tick--bl"></span><span class="hud__tick hud__tick--br"></span>
-        </div>
-
-        <div class="doorpin" id="doorpin" aria-hidden="true">
-          <span class="doorpin__ring"></span><span class="doorpin__dot"></span>
-          <span class="doorpin__label" data-i18n="st4.next">الغرفة اللي بعدها</span>
-        </div>
-        <div class="flash" id="flash" aria-hidden="true"></div>
-
-        <div class="phone" id="phone" aria-hidden="true">
-          <div class="phone__frame">
-            <div class="phone__screen" id="phone-screen"></div>
-            <div class="phone__notch"></div>
-            <div class="phone__ui">
-              <div class="phone__bar"><span>Apartment 4B</span><span class="phone__pill">360°</span></div>
-              <div class="phone__share">
-                <div class="phone__link"><span>tour.el-nour.eg/4b</span></div>
-                <div class="phone__copy" data-i18n="s3.copy">انسخ الرابط</div>
+        <div class="stage" id="stage">
+          <figure class="frame" id="frame">
+            <img id="frame-img" src="in-kitchen.webp" alt="مطبخ حقيقي بإضاءة طبيعية" data-i18n-alt="st1.alt" />
+            <span class="frame__corner frame__corner--tl"></span>
+            <span class="frame__corner frame__corner--br"></span>
+          </figure>
+          <div class="frame__meta" dir="ltr"><span>3840 × 1920</span><span>2:1</span></div>
+          <div class="pin" id="pin" aria-hidden="true"><span class="pin__ring"></span><span class="pin__dot"></span><span class="pin__label" data-i18n="st4.next">الغرفة اللي بعدها</span></div>
+          <div class="flash" id="flash" aria-hidden="true"></div>
+          <div class="phone" id="phone" aria-hidden="true">
+            <div class="phone__frame">
+              <img class="phone__shot" src="in-lounge.webp" alt="" />
+              <div class="phone__notch"></div>
+              <div class="phone__ui">
+                <div class="phone__bar"><span>Apartment 4B</span><span class="phone__pill">360°</span></div>
+                <div class="phone__share">
+                  <div class="phone__link"><span>tour.el-nour.eg/4b</span></div>
+                  <div class="phone__copy" data-i18n="s3.copy">انسخ الرابط</div>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
         <div class="scene" data-s="1">
-          <div class="scene__copy scene__copy--bl">
+          <div class="scene__copy">
             <p class="kicker"><span>01</span><span data-i18n="st1.k">الرندر</span></p>
             <h2 data-i18n="st1.h">رندر واحد، ٢:١، على الشاشة.</h2>
             <p data-i18n="st1.p">تصدّره من 3ds Max أو Corona زي ما هو. مفيش قصّ ولا معالجة.</p>
           </div>
         </div>
-
         <div class="scene" data-s="2">
-          <div class="scene__copy scene__copy--tr">
-            <p class="kicker"><span>02</span><span data-i18n="st2.k">الهيدست</span></p>
-            <h2 data-i18n="st2.h">وبيلبس الهيدست… وخلاص.</h2>
-            <p data-i18n="st2.p">من غير تطبيق يتحمّل، ولا كابل. نفس الصفحة اللي بعتها.</p>
+          <div class="scene__copy">
+            <p class="kicker"><span>02</span><span data-i18n="st2.k">الرفع</span></p>
+            <h2 data-i18n="st2.h">ترفعه، وكل صورة تبقى غرفة.</h2>
+            <p data-i18n="st2.p">اسحب كل الرندرات مرة واحدة، وسمّي كل غرفة باسمها. مفيش إعداد معقّد.</p>
           </div>
         </div>
-
         <div class="scene" data-s="3">
           <div class="scene__copy scene__copy--c">
-            <p class="kicker"><span>03</span><span data-i18n="st3.k">الكسر</span></p>
-            <h2 data-i18n="st3.h">الإطار بيفك، والصورة بتلف حواليك.</h2>
-            <p data-i18n="st3.p">الصورة المسطّحة بتكبر لحد ما تبقى إنت واقف جواها.</p>
+            <p class="kicker"><span>03</span><span data-i18n="st3.k">الدخول</span></p>
+            <h2 data-i18n="st3.h">الصورة بتكبر لحد ما تبقى إنت واقف جواها.</h2>
+            <p data-i18n="st3.p">الرندر المسطّح بيتحوّل لمشهد تتحرك فيه، من غير أي تطبيق على العميل.</p>
           </div>
         </div>
-
         <div class="scene" data-s="4">
-          <div class="scene__copy scene__copy--bl">
+          <div class="scene__copy">
             <p class="kicker"><span>04</span><span data-i18n="st4.k">المشي</span></p>
             <h2 data-i18n="st4.h">الكاميرا تعدّي الباب… لغرفة، وبعدها التانية.</h2>
             <p data-i18n="st4.p">كل باب مربوط بالغرفة اللي وراه، فالمشهد بيكمل من غير قطع.</p>
           </div>
         </div>
-
         <div class="scene" data-s="5">
-          <div class="scene__copy scene__copy--tr">
+          <div class="scene__copy">
             <p class="kicker"><span>05</span><span data-i18n="st5.k">الرابط</span></p>
             <h2 data-i18n="st5.h">وترجع تاني رابط على الموبايل.</h2>
             <p data-i18n="st5.p">يفتحه عميلك على أي جهاز، من غير تسجيل، وبعلامتك التجارية.</p>
@@ -172,29 +153,33 @@
 
   <!-- ============ doorway ============ -->
   <section class="door" id="doorway">
-    <div class="door__stage">
-      <canvas id="gl-door" class="door__canvas"></canvas>
-      <div class="door__scrim"></div>
-      <div class="door__badge"><span data-i18n="door.badge">رندر خارجي · ٢:١</span></div>
-      <button class="hotspot" id="door-hotspot" type="button" aria-label="Door">
-        <span class="hotspot__ring"></span><span class="hotspot__dot"></span>
-        <span class="hotspot__label" id="door-label" data-i18n="door.opt1">غرفة المعيشة</span>
-      </button>
-      <div class="door__hint" data-i18n="door.hint">اسحب لتدور، واضغط الباب</div>
+    <div class="door__inner">
       <div class="door__copy">
         <span class="num" aria-hidden="true">04</span>
         <p class="kicker"><span data-i18n="door.kicker">الأبواب</span></p>
         <h2 data-i18n="door.h">القرار الحقيقي هو الباب: يودّي فين؟</h2>
         <p data-i18n="door.p">تحط علامة على كل باب في الرندر، وتختار الغرفة اللي وراه. من هنا الجولة بتبقى مشهد متصل، مش صور متفرقة.</p>
-      </div>
-      <div class="door__panel" id="door-panel">
-        <p class="door__q" data-i18n="door.q">هذا الباب يودّي فين؟</p>
-        <div class="door__opts" id="door-opts">
-          <button type="button" data-room="living" class="opt is-on" data-i18n="door.opt1">غرفة المعيشة</button>
-          <button type="button" data-room="kitchen" class="opt" data-i18n="door.opt2">المطبخ</button>
-          <button type="button" data-room="bed" class="opt" data-i18n="door.opt3">غرفة النوم</button>
+
+        <div class="door__panel">
+          <p class="door__q" data-i18n="door.q">هذا الباب يودّي فين؟</p>
+          <div class="door__opts" id="door-opts">
+            <button type="button" data-room="living" class="opt is-on" data-i18n="door.opt1">غرفة المعيشة</button>
+            <button type="button" data-room="kitchen" class="opt" data-i18n="door.opt2">المطبخ</button>
+            <button type="button" data-room="bed" class="opt" data-i18n="door.opt3">غرفة النوم</button>
+          </div>
+          <p class="door__state"><span data-i18n="door.now">الباب دلوقتي بيودّي إلى</span> <b id="door-to" data-i18n="door.opt1">غرفة المعيشة</b></p>
         </div>
-        <p class="door__state"><span data-i18n="door.now">الباب دلوقتي بيودّي إلى</span> <b id="door-to" data-i18n="door.opt1">غرفة المعيشة</b></p>
+      </div>
+
+      <div class="door__shot">
+        <img id="door-img" src="in-door.webp" alt="باب مفتوح بيودّي على غرفة" data-i18n-alt="door.alt" loading="lazy" />
+        <div class="door__scrim"></div>
+        <span class="door__badge" data-i18n="door.badge">باب مربوط · غرفة واحدة</span>
+        <button class="hotspot" id="door-hotspot" type="button" aria-label="Doorway">
+          <span class="hotspot__ring"></span><span class="hotspot__dot"></span>
+          <span class="hotspot__label" id="door-label" data-i18n="door.opt1">غرفة المعيشة</span>
+        </button>
+        <p class="door__hint" data-i18n="door.hint">اضغط الباب</p>
       </div>
     </div>
   </section>
@@ -220,7 +205,7 @@
             <div class="brandcard__tag" id="bc-tag">تشطيبات وديكور</div>
           </div>
           <div class="brandcard__view">
-            <img id="bc-img" src="pano-living-2048.webp" alt="Apartment tour preview" />
+            <img id="bc-img" src="in-kitchen.webp" alt="معاينة جولة الشقة" data-i18n-alt="white.alt" loading="lazy" />
             <div class="brandcard__360">360°</div>
             <div class="brandcard__rooms"><span data-i18n="white.room1">مدخل</span><span data-i18n="white.room2">معيشة</span><span data-i18n="white.room3">مطبخ</span></div>
           </div>
@@ -245,39 +230,21 @@
       <h2 data-i18n="how.h">أربع خطوات من الملف للرابط.</h2>
     </div>
     <ol class="how__steps">
-      <li>
-        <div class="how__n">1</div>
-        <h3 data-i18n="how.s1h">صدّر الرندر</h3>
-        <p data-i18n="how.s1p">من 3ds Max أو Corona، بكاميرا 360، مقاس ٢:١. يفضّل ٤٠٩٦×٢٠٤٨.</p>
-        <div class="how__art"><svg viewBox="0 0 120 70"><rect x="6" y="14" width="108" height="42" rx="2" fill="none" stroke="currentColor"/><path d="M6 14 L114 14 M60 14 L60 56" stroke="currentColor" stroke-dasharray="2 3" opacity=".5"/><text x="60" y="68" font-size="7" text-anchor="middle" fill="currentColor" opacity=".6">3840 × 1920</text></svg></div>
-      </li>
-      <li>
-        <div class="how__n">2</div>
-        <h3 data-i18n="how.s2h">ارفع الغرف</h3>
-        <p data-i18n="how.s2p">اسحب الصور كلها مرة واحدة. كل صورة بتبقى غرفة باسمها.</p>
-        <div class="how__art"><svg viewBox="0 0 120 70"><rect x="10" y="22" width="30" height="30" rx="2" fill="none" stroke="currentColor"/><rect x="45" y="22" width="30" height="30" rx="2" fill="none" stroke="currentColor" opacity=".6"/><rect x="80" y="22" width="30" height="30" rx="2" fill="none" stroke="currentColor" opacity=".35"/></svg></div>
-      </li>
-      <li>
-        <div class="how__n">3</div>
-        <h3 data-i18n="how.s3h">اربط الأبواب</h3>
-        <p data-i18n="how.s3p">دوس على الباب في الصورة، واختار الغرفة اللي وراه. دقيقتين للشقة.</p>
-        <div class="how__art"><svg viewBox="0 0 120 70"><rect x="38" y="16" width="44" height="44" rx="2" fill="none" stroke="currentColor"/><circle cx="72" cy="38" r="3" fill="currentColor"/><path d="M20 38 L34 38 M86 38 L100 38" stroke="currentColor" stroke-dasharray="2 3" opacity=".6"/></svg></div>
-      </li>
-      <li>
-        <div class="how__n">4</div>
-        <h3 data-i18n="how.s4h">ابعت الرابط</h3>
-        <p data-i18n="how.s4p">رابط واحد يفتح على أي جهاز، من غير تسجيل. وبعلامتك التجارية.</p>
-        <div class="how__art"><svg viewBox="0 0 120 70"><rect x="30" y="10" width="60" height="50" rx="8" fill="none" stroke="currentColor"/><path d="M46 38 L54 46 L74 26" stroke="currentColor" stroke-width="2" fill="none"/></svg></div>
-      </li>
+      <li><div class="how__n">01</div><h3 data-i18n="how.s1h">صدّر الرندر</h3><p data-i18n="how.s1p">من 3ds Max أو Corona، بكاميرا 360، مقاس ٢:١. يفضّل ٤٠٩٦×٢٠٤٨.</p></li>
+      <li><div class="how__n">02</div><h3 data-i18n="how.s2h">ارفع الغرف</h3><p data-i18n="how.s2p">اسحب الصور كلها مرة واحدة. كل صورة بتبقى غرفة باسمها.</p></li>
+      <li><div class="how__n">03</div><h3 data-i18n="how.s3h">اربط الأبواب</h3><p data-i18n="how.s3p">دوس على الباب في الصورة، واختار الغرفة اللي وراه. دقيقتين للشقة.</p></li>
+      <li><div class="how__n">04</div><h3 data-i18n="how.s4h">ابعت الرابط</h3><p data-i18n="how.s4p">رابط واحد يفتح على أي جهاز، من غير تسجيل. وبعلامتك التجارية.</p></li>
     </ol>
   </section>
 
   <!-- ============ plans ============ -->
   <section class="plans" id="plans">
     <div class="plans__head">
-      <span class="num" aria-hidden="true">07</span>
-      <p class="kicker"><span data-i18n="plans.kicker">الأسعار</span></p>
-      <h2 data-i18n="plans.h">اختار على قد شغلك.</h2>
+      <div>
+        <span class="num" aria-hidden="true">07</span>
+        <p class="kicker"><span data-i18n="plans.kicker">الأسعار</span></p>
+        <h2 data-i18n="plans.h">اختار على قد شغلك.</h2>
+      </div>
       <div class="cur" id="cur">
         <button type="button" class="is-on" data-cur="egp">EGP</button>
         <button type="button" data-cur="usd">USD</button>
@@ -286,7 +253,7 @@
 
     <div class="plans__grid">
       <article class="plan">
-        <h3 data-i18n="plan.free.n">Free</h3>
+        <h3>Free</h3>
         <p class="plan__desc" data-i18n="plan.free.d">جرّب على شقة واحدة قبل ما تدفع.</p>
         <div class="plan__price"><b class="p-egp">0</b><b class="p-usd">$0</b><span data-i18n="plan.permonth">/شهر</span></div>
         <ul>
@@ -306,7 +273,7 @@
           <li data-i18n="plan.starter.f2">١٠ غرف للجولة</li>
           <li data-i18n="plan.starter.f3">رابط بعلامتك</li>
         </ul>
-        <a class="btn btn--ghost btn--wide" href="https://omarmohamedalawa.github.io/tour-studio/" target="_blank" rel="noopener" data-i18n="plan.cta">اختار Starter</a>
+        <a class="btn btn--ghost btn--wide" href="https://omarmohamedalawa.github.io/tour-studio/" target="_blank" rel="noopener" data-i18n="plan.cta">اختار</a>
       </article>
 
       <article class="plan plan--hero">
@@ -320,7 +287,7 @@
           <li data-i18n="plan.pro.f3">دومين خاص</li>
           <li data-i18n="plan.pro.f4">إحصايات المشاهدة</li>
         </ul>
-        <a class="btn btn--gold btn--wide" href="https://omarmohamedalawa.github.io/tour-studio/" target="_blank" rel="noopener" data-i18n="plan.cta">اختار Pro</a>
+        <a class="btn btn--gold btn--wide" href="https://omarmohamedalawa.github.io/tour-studio/" target="_blank" rel="noopener" data-i18n="plan.cta">اختار</a>
       </article>
 
       <article class="plan">
@@ -333,7 +300,7 @@
           <li data-i18n="plan.agency.f3">عدة مستخدمين</li>
           <li data-i18n="plan.agency.f4">دومين خاص</li>
         </ul>
-        <a class="btn btn--ghost btn--wide" href="https://omarmohamedalawa.github.io/tour-studio/" target="_blank" rel="noopener" data-i18n="plan.cta">اختار Agency</a>
+        <a class="btn btn--ghost btn--wide" href="https://omarmohamedalawa.github.io/tour-studio/" target="_blank" rel="noopener" data-i18n="plan.cta">اختار</a>
       </article>
     </div>
 
@@ -368,11 +335,12 @@
       <a href="https://omarmohamedalawa.github.io/tour-studio/" target="_blank" rel="noopener" data-i18n="foot.app">استوديو الجولات</a>
     </div>
     <div>
-      <h4 data-i18n="foot.c3">اللغة</h4>
+      <h4 data-i18n="foot.c3">العرض</h4>
       <a href="#" id="foot-lang" data-i18n="foot.lang">English</a>
+      <a href="#" id="foot-theme" data-i18n="foot.theme">الوضع الفاتح</a>
     </div>
   </div>
-  <p class="foot__legal" data-i18n="foot.legal">© ٢٠٢٦ OWS Solutions. جولة «Apartment 4B, New Cairo» من رندرات حقيقية.</p>
+  <p class="foot__legal" data-i18n="foot.legal">© ٢٠٢٦ OWS Solutions. صور الشقة من تصوير حقيقي، برخص حرة.</p>
 </footer>
 
 <script src="app.js" defer></script>
