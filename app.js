@@ -586,8 +586,9 @@ function computeFrame(dt) {
   /* clip the canvas into the phone screen */
   if (po > 0.002 && geo.phone) {
     var g = geo.phone, vw = geo.vw, vh = geo.vh, t = po;
-    canvas.style.clipPath = 'inset(' + (g.top * t).toFixed(1) + 'px ' + ((vw - (g.left + g.w)) * t).toFixed(1) + 'px '
-      + ((vh - (g.top + g.h)) * t).toFixed(1) + 'px ' + (g.left * t).toFixed(1) + 'px round ' + (26 * t).toFixed(1) + 'px)';
+    var i2 = 5;
+    canvas.style.clipPath = 'inset(' + (g.top * t + i2 * t).toFixed(1) + 'px ' + ((vw - (g.left + g.w)) * t + i2 * t).toFixed(1) + 'px '
+      + ((vh - (g.top + g.h)) * t + i2 * t).toFixed(1) + 'px ' + (g.left * t + i2 * t).toFixed(1) + 'px round ' + (24 * t).toFixed(1) + 'px)';
   } else if (canvas.style.clipPath) {
     canvas.style.clipPath = 'inset(0px 0px 0px 0px round 0px)';
   }
