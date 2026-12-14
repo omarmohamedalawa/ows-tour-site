@@ -358,6 +358,10 @@ html[data-cur="usd"] .plan__price .p-usd{display:inline}
   .hero{min-height:96svh;padding-bottom:clamp(40px,7vh,64px)}
   .hero__h1{font-size:clamp(28px,8.6vw,40px)}
   .hero__cta .btn{flex:1 1 auto;height:48px;padding:0 16px;font-size:14px}
+  .glasscard{display:none}
+  .eyebrow{font-size:10px;letter-spacing:.1em}
+  .hero__h1{font-size:clamp(26px,7.4vw,34px)}
+  .hero__sub{font-size:14px;margin-top:14px}
   .hero__scroll{display:none}
   .glasscard{padding:14px}
   .frame{width:84vw}
