@@ -171,31 +171,29 @@
 
   <!-- ============ doorway ============ -->
   <section class="door" id="doorway">
-    <div class="door__grid">
+    <div class="door__stage">
+      <canvas id="gl-door" class="door__canvas"></canvas>
+      <div class="door__scrim"></div>
+      <div class="door__badge"><span data-i18n="door.badge">رندر خارجي · ٢:١</span></div>
+      <button class="hotspot" id="door-hotspot" type="button" aria-label="Door">
+        <span class="hotspot__ring"></span><span class="hotspot__dot"></span>
+        <span class="hotspot__label" id="door-label" data-i18n="door.opt1">غرفة المعيشة</span>
+      </button>
+      <div class="door__hint" data-i18n="door.hint">اسحب لتدور، واضغط الباب</div>
       <div class="door__copy">
-        <p class="kicker"><span>04</span><span data-i18n="door.kicker">الأبواب</span></p>
+        <span class="num" aria-hidden="true">04</span>
+        <p class="kicker"><span data-i18n="door.kicker">الأبواب</span></p>
         <h2 data-i18n="door.h">القرار الحقيقي هو الباب: يودّي فين؟</h2>
         <p data-i18n="door.p">تحط علامة على كل باب في الرندر، وتختار الغرفة اللي وراه. من هنا الجولة بتبقى مشهد متصل، مش صور متفرقة.</p>
-        <div class="door__panel" id="door-panel">
-          <p class="door__q" data-i18n="door.q">هذا الباب يودّي فين؟</p>
-          <div class="door__opts" id="door-opts">
-            <button type="button" data-room="living" class="opt is-on" data-i18n="door.opt1">غرفة المعيشة</button>
-            <button type="button" data-room="kitchen" class="opt" data-i18n="door.opt2">المطبخ</button>
-            <button type="button" data-room="bed" class="opt" data-i18n="door.opt3">غرفة النوم</button>
-          </div>
-          <p class="door__state"><span data-i18n="door.now">الباب دلوقتي بيودّي إلى</span> <b id="door-to" data-i18n="door.opt1">غرفة المعيشة</b></p>
-        </div>
       </div>
-      <div class="door__stage">
-        <div class="door__frame">
-          <canvas id="gl-door" class="door__canvas"></canvas>
-          <div class="door__hint" data-i18n="door.hint">اسحب لتدور، واضغط الباب</div>
-          <button class="hotspot" id="door-hotspot" type="button" aria-label="Door">
-            <span class="hotspot__ring"></span><span class="hotspot__dot"></span>
-            <span class="hotspot__label" id="door-label" data-i18n="door.opt1">غرفة المعيشة</span>
-          </button>
-          <div class="door__badge"><span data-i18n="door.badge">رندر خارجي · ٢:١</span></div>
+      <div class="door__panel" id="door-panel">
+        <p class="door__q" data-i18n="door.q">هذا الباب يودّي فين؟</p>
+        <div class="door__opts" id="door-opts">
+          <button type="button" data-room="living" class="opt is-on" data-i18n="door.opt1">غرفة المعيشة</button>
+          <button type="button" data-room="kitchen" class="opt" data-i18n="door.opt2">المطبخ</button>
+          <button type="button" data-room="bed" class="opt" data-i18n="door.opt3">غرفة النوم</button>
         </div>
+        <p class="door__state"><span data-i18n="door.now">الباب دلوقتي بيودّي إلى</span> <b id="door-to" data-i18n="door.opt1">غرفة المعيشة</b></p>
       </div>
     </div>
   </section>
@@ -203,7 +201,8 @@
   <!-- ============ white label ============ -->
   <section class="white" id="white">
     <div class="white__head">
-      <p class="kicker"><span>05</span><span data-i18n="white.kicker">بعلامتك</span></p>
+      <span class="num" aria-hidden="true">05</span>
+      <p class="kicker"><span data-i18n="white.kicker">بعلامتك</span></p>
       <h2 data-i18n="white.h">عميلك بيشوف اسمك إنت. مش اسمنا.</h2>
       <p data-i18n="white.p">نفس الجولة، بشعار شركتك واسمها ولونها، وعلى الدومين بتاعك. OWS مش بيظهر في أي حاجة بيشوفها العميل.</p>
     </div>
@@ -240,7 +239,8 @@
   <!-- ============ how ============ -->
   <section class="how" id="how">
     <div class="how__head">
-      <p class="kicker"><span>06</span><span data-i18n="how.kicker">الطريقة</span></p>
+      <span class="num" aria-hidden="true">06</span>
+      <p class="kicker"><span data-i18n="how.kicker">الطريقة</span></p>
       <h2 data-i18n="how.h">أربع خطوات من الملف للرابط.</h2>
     </div>
     <ol class="how__steps">
@@ -274,7 +274,8 @@
   <!-- ============ plans ============ -->
   <section class="plans" id="plans">
     <div class="plans__head">
-      <p class="kicker"><span>07</span><span data-i18n="plans.kicker">الأسعار</span></p>
+      <span class="num" aria-hidden="true">07</span>
+      <p class="kicker"><span data-i18n="plans.kicker">الأسعار</span></p>
       <h2 data-i18n="plans.h">اختار على قد شغلك.</h2>
       <div class="cur" id="cur">
         <button type="button" class="is-on" data-cur="egp">EGP</button>
@@ -340,7 +341,7 @@
         <h3 data-i18n="pay.h">أو ادفع للجولة</h3>
         <p data-i18n="pay.p">من غير اشتراك. تدفع للجولة الواحدة وتسيبها منشورة.</p>
       </div>
-      <div class="payper__price"><b>$20 – $40</b><span data-i18n="pay.unit">للجولة</span></div>
+      <div class="payper__price" dir="ltr"><b>$20 – $40</b><span data-i18n="pay.unit">للجولة</span></div>
     </div>
 
     <p class="plans__note" data-i18n="plans.note">الأسعار بالجنيه المصري شهريًا. أسعار الدولار تقريبية على ٥٤٫٠٩ ج.م للدولار (١٤ ديسمبر ٢٠٢٦).</p>

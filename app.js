@@ -573,7 +573,7 @@ function computeFrame(dt) {
       doorpinEl.style.opacity = dpv.toFixed(3);
       doorpinEl.style.left = pt.x.toFixed(1) + 'px';
       doorpinEl.style.top = pt.y.toFixed(1) + 'px';
-      doorpinEl.style.transform = 'translate(-50%,-50%) scale(' + (0.7 + dpv * 1.9).toFixed(3) + ')';
+      doorpinEl.style.transform = 'translate(-50%,-50%) scale(' + (MOBILE ? (0.5 + dpv * 0.55) : (0.7 + dpv * 1.9)).toFixed(3) + ')';
     } else { doorpinEl.style.opacity = 0; }
   } else { doorpinEl.style.opacity = 0; }
   /* phone */
@@ -717,6 +717,22 @@ $$('#cur button').forEach(function (b) {
   });
 });
 
+/* ---------------------------------------------------------------- scroll reveal */
+function initReveal() {
+  var els = $$('.white__head, .how__head, .plans__head, .how__steps li, .plan, .white__stage, .door__copy, .door__panel, .payper, .foot__row');
+  if (!('IntersectionObserver' in window) || REDUCED) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
+  els.forEach(function (el, i) {
+    el.classList.add('rv');
+    el.style.transitionDelay = Math.min(i % 4, 3) * 70 + 'ms';
+    io.observe(el);
+  });
+}
+
 /* ---------------------------------------------------------------- boot */
 var rsz;
 window.addEventListener('resize', function () { clearTimeout(rsz); rsz = setTimeout(measure, 120); });
@@ -732,6 +748,7 @@ pano.load(heroSrc).then(function (ok) {
   pano.load2(MOBILE ? 'pano-entrance-2048.webp' : 'pano-entrance-3072.webp');
 });
 startIntro();
+initReveal();
 setBrand(0);
 autoBrand();
 onScrollHeader();
