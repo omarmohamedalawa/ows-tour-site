@@ -148,7 +148,7 @@ function endIntro() {
   if (introDone) return;
   introDone = true;
   intro.classList.add('intro--go');
-  setTimeout(function () { intro.classList.add('intro--done'); }, 1350);
+  setTimeout(function () { intro.classList.add('intro--done'); }, 1050);
   document.documentElement.classList.add('is-ready');
 }
 function startIntro() {
@@ -157,7 +157,7 @@ function startIntro() {
   try { skip = sessionStorage.getItem('owstour-seen') === '1'; } catch (e) {}
   if (skip) { intro.classList.add('intro--done'); document.documentElement.classList.add('is-ready'); introDone = true; return; }
   try { sessionStorage.setItem('owstour-seen', '1'); } catch (e) {}
-  setTimeout(endIntro, 1900);
+  setTimeout(endIntro, 1350);
   window.addEventListener('wheel', endIntro, { passive: true, once: true });
   window.addEventListener('touchstart', endIntro, { passive: true, once: true });
   window.addEventListener('keydown', endIntro, { once: true });
