@@ -199,7 +199,7 @@ main,.foot,.top{position:relative;z-index:2}
 .phone{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.86);opacity:0;
   width:min(272px,58vw);pointer-events:none;will-change:opacity,transform}
 .phone__frame{position:relative;aspect-ratio:9/19.2;border-radius:34px;padding:8px;
-  background:linear-gradient(160deg,#2a2a30,#0d0d10 40%,#191920);
+  background:transparent;border:8px solid #16161c;
   box-shadow:0 40px 90px -30px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.08)}
 .phone__screen{position:absolute;inset:8px;border-radius:27px}
 .phone__notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:34%;height:16px;
