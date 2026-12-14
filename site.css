@@ -113,12 +113,12 @@ html[data-theme="light"] .icobtn__moon{display:block}
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;
   padding:clamp(96px,14vh,150px) var(--pad) clamp(56px,9vh,96px);overflow:hidden;isolation:isolate}
 .hero__media{position:absolute;inset:0;z-index:-1}
-.hero__img{width:100%;height:100%;object-fit:cover;object-position:50% 52%;
+.hero__img{width:100%;height:100%;object-fit:cover;object-position:50% 52%;filter:brightness(.8) saturate(1.04);
   transform:scale(1.04);animation:heroIn 1.6s var(--ease) both}
 @keyframes heroIn{from{transform:scale(1.12);opacity:.4}to{transform:scale(1.04);opacity:1}}
 .hero__scrim{position:absolute;inset:0;
-  background:linear-gradient(to top,var(--scrim) 2%,rgba(8,8,10,.78) 30%,rgba(8,8,10,.28) 62%,rgba(8,8,10,.05) 84%),
-             linear-gradient(to left,rgba(8,8,10,.78),rgba(8,8,10,.18) 46%,rgba(8,8,10,0) 70%)}
+  background:linear-gradient(to top,rgba(8,8,10,.96) 0%,rgba(8,8,10,.9) 22%,rgba(8,8,10,.62) 44%,rgba(8,8,10,.24) 68%,rgba(8,8,10,.06) 88%),
+             radial-gradient(120% 90% at 50% 100%,rgba(8,8,10,.55),rgba(8,8,10,0) 62%)}
 .hero__grid{width:100%;max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);
   gap:clamp(24px,4vw,60px);align-items:end}
 .hero__copy{color:#f4f0e8;max-width:min(760px,58vw)}
@@ -236,7 +236,7 @@ html[data-theme="light"] .num{-webkit-text-stroke:1px rgba(23,20,15,.22)}
 .door__scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,10,.55),rgba(8,8,10,0) 45%);pointer-events:none}
 .door__badge{position:absolute;top:14px;inset-inline-end:14px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;
   color:rgba(255,255,255,.8);background:rgba(8,8,10,.5);border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:5px 9px;backdrop-filter:blur(8px)}
-.hotspot{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);width:64px;height:64px;display:grid;place-items:center;z-index:2}
+.hotspot{position:absolute;left:52%;top:44%;transform:translate(-50%,-50%);width:64px;height:64px;display:grid;place-items:center;z-index:2}
 .hotspot__ring{position:absolute;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--gold);animation:hs 2.2s ease-out infinite}
 .hotspot__dot{position:absolute;width:11px;height:11px;border-radius:50%;background:var(--gold-hi);box-shadow:0 0 18px 4px rgba(224,164,90,.5)}
 .hotspot__label{position:absolute;top:calc(100% - 4px);white-space:nowrap;font-size:11.5px;font-weight:600;color:var(--on-gold);
