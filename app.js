@@ -407,8 +407,9 @@ function measure() {
   geo.sheetH = geo.sheetW / 2;
   sheetEl.style.width = geo.sheetW + 'px';
   sheetEl.style.height = geo.sheetH + 'px';
-  var s = phoneScreen.getBoundingClientRect();
-  geo.phone = { top: s.top, left: s.left, w: s.width, h: s.height, cx: s.left + s.width / 2, cy: s.top + s.height / 2 };
+  var pw = geo.vw <= 640 ? Math.min(224, geo.vw * 0.62) : Math.min(272, geo.vw * 0.58);
+  var ph = pw * 19.2 / 9, sw = pw - 16, sh = ph - 16;
+  geo.phone = { w: sw, h: sh, cx: geo.vw / 2, cy: geo.vh / 2, left: geo.vw / 2 - sw / 2, top: geo.vh / 2 - sh / 2 };
   pano.resize();
   if (doorPano && doorPano.resize) doorPano.resize();
 }
