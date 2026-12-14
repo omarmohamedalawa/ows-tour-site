@@ -644,7 +644,7 @@ if ('IntersectionObserver' in window) {
     doorInView = es[0].isIntersecting;
     if (doorInView && !doorPano) {
       doorPano = Pano(doorCanvas, {});
-      doorPano.load(MOBILE ? 'pano-entrance-2048.webp' : 'pano-entrance-4096.webp').then(function (ok) {
+      doorPano.load(MOBILE ? 'pano-entrance-2048.webp' : 'pano-entrance-3072.webp').then(function (ok) {
         doorReady = ok;
         doorPano.resize();
         projectDoor();
