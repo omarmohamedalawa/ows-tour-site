@@ -471,7 +471,7 @@ html[dir="ltr"] .door__scrim{background:linear-gradient(to top,rgba(8,8,10,.96) 
   .door .hotspot{top:33%}
   .beat:nth-child(even) .beat__copy{text-align:start}
   .beat:nth-child(even) .kicker{justify-content:flex-start}
-  .beat .phone{position:relative;inset:auto;margin:22px auto 0;width:min(190px,52vw)}
+  .beat .phone{position:relative;inset:auto;inset-inline-start:auto;inset-inline-end:auto;margin:22px auto 0;width:min(190px,52vw)}
   .beat__copy h2{font-size:clamp(24px,6.6vw,34px)}
   .plan{padding:24px 0 26px}
   .plan h3{font-size:20px}
