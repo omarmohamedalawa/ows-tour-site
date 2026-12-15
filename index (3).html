@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>OWS Tour — جولات ٣٦٠° من رندرك إلى رابط يفتحه عميلك</title>
+<meta name="description" content="OWS Tour يحوّل رندر ‎2:1‎ من 3ds Max أو Corona إلى جولة ثلاثية الأبعاد يفتحها عميلك برابط واحد، بعلامتك التجارية، من غير تطبيق." />
+<meta name="theme-color" content="#0b0b0c" />
+<meta property="og:title" content="OWS Tour — جولة ٣٦٠° من رندرك إلى رابط" />
+<meta property="og:description" content="ارفع رندر ‎2:1‎، اربط الأبواب، وأرسل الرابط. العميل يمشي في الشقة من غير تطبيق." />
+<meta property="og:type" content="website" />
+<link rel="preload" href="fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/plex-ar-700.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="hero-dusk-2560.webp" as="image" type="image/webp" />
+<link rel="icon" href="favicon.ico" sizes="32x32" />
+<link rel="stylesheet" href="site.css?v=20261215f" />
+</head>
+<body>
+
+<div id="intro" class="intro" aria-hidden="true">
+  <div class="intro__inner">
+    <div class="intro__rule"></div>
+    <div class="intro__mark"><span class="intro__ows">OWS</span><span class="intro__tour">TOUR</span></div>
+    <div class="intro__sub" data-i18n="intro.sub">جولة ٣٦٠° تبدأ من رندر واحد</div>
+  </div>
+</div>
+
+<header class="top" id="top">
+  <a class="top__brand" href="#hero" aria-label="OWS Tour">
+    <span class="top__ows">OWS</span><span class="top__tour">TOUR</span>
+  </a>
+  <nav class="top__nav" aria-label="Sections">
+    <a href="#story" data-i18n="nav.story">كيف يعمل</a>
+    <a href="#doorway" data-i18n="nav.door">الأبواب</a>
+    <a href="#white" data-i18n="nav.white">بعلامتك</a>
+    <a href="#plans" data-i18n="nav.plans">الأسعار</a>
+  </nav>
+  <div class="top__end">
+    <button class="icobtn" id="theme" type="button" aria-label="Switch theme" aria-pressed="false">
+      <svg class="icobtn__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
+      <svg class="icobtn__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2z"/></svg>
+    </button>
+    <button class="lang" id="lang" type="button" aria-label="Switch to English"><span>EN</span></button>
+    <a class="acct icobtn" id="acct-top" href="https://omarmohamedalawa.github.io/tour-studio/dashboard.html" target="_blank" rel="noopener" aria-label="الحساب" data-i18n-aria="cta.account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="3.5"/><path d="M4.9 20.1c.7-3.7 3.7-5.7 7.1-5.7s6.4 2 7.1 5.7"/></svg></a>
+    <a class="btn btn--gold btn--sm top__cta" id="cta-top" href="https://omarmohamedalawa.github.io/tour-studio/?t=r8zaheic" target="_blank" rel="noopener" data-i18n="cta.open">افتح الجولة</a>
+  </div>
+</header>
+
+<main>
+  <!-- ============ hero ============ -->
+  <section class="hero" id="hero">
+    <div class="hero__media">
+      <picture>
+        <source media="(max-aspect-ratio: 1/1)" srcset="hero-mobile.webp" />
+        <img class="hero__img" id="hero-img" src="hero-wide-2400.webp" srcset="hero-wide-1200.webp 1200w, hero-wide-2400.webp 1916w" sizes="100vw" alt="فيلا حديثة عند الغروب بنوافذ مضيئة وحوض سباحة" data-i18n-alt="hero.alt" fetchpriority="high" />
+      </picture>
+      <div class="hero__scrim"></div>
+    </div>
+
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="dot"></span><span data-i18n="hero.eyebrow">OWS TOUR · جولات ٣٦٠° للعقارات</span></p>
+        <h1 class="hero__h1" data-i18n="hero.h1">حوِّل رندرك إلى جولة ٣٦٠° يفتحها عميلك برابط.</h1>
+        <p class="hero__sub" data-i18n="hero.sub">ارفع رندر ‎2:1‎، اربط الأبواب، أرسل الرابط. بلا تطبيق على العميل.</p>
+        <div class="hero__cta">
+          <a class="btn btn--gold" href="https://omarmohamedalawa.github.io/tour-studio/?t=r8zaheic" target="_blank" rel="noopener" data-i18n="cta.open2">افتح جولة حقيقية</a>
+          <a class="btn btn--ghost" href="#plans" data-i18n="cta.plans">شوف الأسعار</a>
+        </div>
+      </div>
+
+      <aside class="glasscard" aria-label="Steps">
+        <p class="glasscard__k" data-i18n="card.k">من الرندر للرابط</p>
+        <ol class="glasscard__steps">
+          <li><span class="glasscard__n">01</span><span data-i18n="card.s1">ارفع رندر ‎2:1‎</span></li>
+          <li><span class="glasscard__n">02</span><span data-i18n="card.s2">اربط كل باب بغرفته</span></li>
+          <li><span class="glasscard__n">03</span><span data-i18n="card.s3">ابعت الرابط باسمك</span></li>
+        </ol>
+        <div class="glasscard__foot">
+          <span class="glasscard__meta" data-i18n="card.meta">٣ دقائق للشقة</span>
+          <a class="btn btn--gold btn--sm" href="#story" data-i18n="card.cta">شوف إزاي</a>
+        </div>
+      </aside>
+    </div>
+
+    <div class="hero__scroll"><span data-i18n="hero.scroll">انزل</span><i></i></div>
+  </section>
+
+  <!-- ============ story: the walk ============ -->
+  <section class="story" id="story" aria-label="From one render to a link">
+    <div class="beats" id="beats">
+
+      <article class="beat" data-b="1">
+        <div class="beat__media"><picture><source media="(max-aspect-ratio: 1/1)" srcset="room-ext-m.webp" /><img src="room-ext.webp" alt="فيلا حديثة عند الغروب" data-i18n-alt="st1.alt" /></picture></div>
+        <div class="beat__scrim"></div>
+        <div class="beat__copy">
+          <p class="kicker"><span>01</span><span data-i18n="st1.k">الرندر</span></p>
+          <h2 data-i18n="st1.h">رندر واحد، ‎2:1‎، على الشاشة.</h2>
+          <p data-i18n="st1.p">تصدّره من 3ds Max أو Corona زي ما هو، ترفعه، وكل صورة تبقى غرفة باسمها. مفيش قصّ ولا معالجة.</p>
+          <p class="beat__meta" dir="ltr">3840 × 1920 · 2:1</p>
+          <a class="beat__go" href="#doorway"><span data-i18n="beat.go">ادخل أول غرفة</span><i aria-hidden="true">→</i></a>
+        </div>
+      </article>
+
+      <article class="beat" data-b="2">
+        <div class="beat__media"><img src="in-headset.webp" alt="شخص بيلبس هيدست في صالة فيلا حديثة" data-i18n-alt="vr.alt" /></div>
+        <div class="beat__scrim"></div>
+        <div class="beat__copy">
+          <p class="kicker"><span>02</span><span data-i18n="vr.k">الهيدست</span></p>
+          <h2 data-i18n="vr.h">وبيلبس الهيدست… ويدخل الجولة.</h2>
+          <p data-i18n="vr.p">من غير تطبيق يتحمّل ولا كابل. نفس الصفحة اللي بعتها بتفتح جوه الهيدست.</p>
+          <a class="beat__go" href="#doorway"><span data-i18n="beat.walk">امشي في البيت</span><i aria-hidden="true">→</i></a>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="beats">
+      <article class="beat" data-b="3">
+        <div class="beat__media"><picture><source media="(max-aspect-ratio: 1/1)" srcset="room-living-m.webp" /><img src="room-living.webp" alt="غرفة معيشة بباب زجاجي على التراس" data-i18n-alt="st3.alt" /></picture></div>
+        <div class="beat__scrim"></div>
+        <div class="beat__copy">
+          <p class="kicker"><span>03</span><span data-i18n="st5.k">الرابط</span></p>
+          <h2 data-i18n="st5.h">وترجع تاني رابط على الموبايل.</h2>
+          <p data-i18n="st5.p">يفتحه عميلك على أي جهاز، من غير تسجيل، وبعلامتك التجارية.</p>
+          <a class="beat__go" href="#doorway"><span data-i18n="beat.doors">جرّب الأبواب بنفسك</span><i aria-hidden="true">→</i></a>
+        </div>
+        </article>
+    </div>
+  </section>
+
+  <!-- ============ doorway: a working walk ============ -->
+  <section class="door" id="doorway">
+    <div class="door__media" id="door-media">
+      <!-- the site's own VR render set. room-ext, room-living and room-kitchen
+           are the original renders; room-hall2, room-guestbath, room-bath,
+           room-dress and room-bed3 (the bedroom, regenerated with three
+           separate doorways) were generated in the same style and are declared
+           in app.js. Markers are measured on these images, not derived from the
+           Tour Studio tour. -->
+      <img class="door__img is-on" data-room="out" src="room-ext.webp" alt="فيلا حديثة عند الغروب، الباب الزجاجي على التراس" data-i18n-alt="st1.alt" />
+      <img class="door__img" data-room="living" src="room-living.webp" alt="غرفة معيشة بباب زجاجي على التراس" data-i18n-alt="st3.alt" loading="lazy" />
+      <img class="door__img" data-room="hall" src="room-hall2.webp" alt="ممر بأربعة أبواب" data-i18n-alt="door.altHall" loading="lazy" />
+      <img class="door__img" data-room="kitchen" src="room-kitchen.webp" alt="مطبخ حديث" data-i18n-alt="st1.alt" loading="lazy" />
+      <img class="door__img" data-room="bed" src="room-bed3.webp?v=2" alt="غرفة نوم بباب خشب مفتوح" data-i18n-alt="st2.alt" loading="lazy" />
+      <img class="door__img" data-room="guest" src="room-guestbath.webp" alt="حمام ضيوف بباب خشب" data-i18n-alt="door.altGuest" loading="lazy" />
+      <img class="door__img" data-room="ensuite" src="room-bath.webp" alt="حمام غرفة النوم بباب خشب مفتوح" data-i18n-alt="door.altBath" loading="lazy" />
+      <img class="door__img" data-room="dress" src="room-dress.webp" alt="غرفة ملابس بباب خشب مفتوح" data-i18n-alt="door.altDress" loading="lazy" />
+    </div>
+    <div class="door__scrim"></div>
+    <div class="door__hots" id="door-hots"></div>
+
+    <div class="door__copy">
+      <span class="num" aria-hidden="true">04</span>
+      <p class="kicker"><span data-i18n="door.kicker">الأبواب</span></p>
+      <h2 data-i18n="door.h">القرار الحقيقي هو الباب: يودّي فين؟</h2>
+      <p data-i18n="door.p">كل باب في الرندر له علامة، وكل علامة مربوطة بالغرفة اللي ورا الباب. من هنا الجولة بتبقى مشهد متصل، مش صور متفرقة.</p>
+      <p class="door__now"><span data-i18n="door.in">إنت دلوقتي في</span> <b id="door-current" data-i18n="room.out">الخارج</b></p>
+    </div>
+
+    <div class="door__panel">
+      <p class="door__q" data-i18n="door.q">الأبواب المتاحة من هنا</p>
+      <div class="door__opts" id="door-opts"></div>
+      <p class="door__state"><span id="door-lead" data-i18n="door.pick">اضغط على أي باب في الصورة</span> <b id="door-to"></b></p>
+    </div>
+
+    <p class="door__hint" data-i18n="door.hint">اضغط الباب</p>
+  </section>
+
+  <!-- ============ white label ============ -->
+  <section class="white band" id="white">
+    <div class="band__media"><img src="room-living.webp" alt="غرفة معيشة حديثة" data-i18n-alt="st3.alt" loading="lazy" /></div>
+    <div class="band__scrim"></div>
+    <div class="white__head">
+      <span class="num" aria-hidden="true">05</span>
+      <p class="kicker"><span data-i18n="white.kicker">بعلامتك</span></p>
+      <h2 data-i18n="white.h">عميلك بيشوف اسمك إنت. مش اسمنا.</h2>
+      <p data-i18n="white.p">نفس الجولة، بشعار شركتك واسمها ولونها، وعلى الدومين بتاعك. OWS مش بيظهر في أي حاجة بيشوفها العميل.</p>
+    </div>
+    <div class="white__stage">
+      <div class="brandcard" id="brandcard">
+        <div class="brandcard__bar">
+          <span class="brandcard__dots"><i></i><i></i><i></i></span>
+          <span class="brandcard__url" id="bc-url">tour.el-nour.eg/apartment-4b</span>
+        </div>
+        <div class="brandcard__body">
+          <div class="brandcard__top">
+            <div class="brandcard__logo" id="bc-logo">النور</div>
+            <div class="brandcard__name" id="bc-name">النور للتشطيبات</div>
+            <div class="brandcard__tag" id="bc-tag">تشطيبات وديكور</div>
+          </div>
+          <div class="brandcard__view">
+            <img id="bc-img" src="room-kitchen.webp" alt="معاينة جولة الشقة" data-i18n-alt="white.alt" loading="lazy" />
+            <div class="brandcard__360">360°</div>
+            <div class="brandcard__rooms"><span data-i18n="white.room1">مدخل</span><span data-i18n="white.room2">معيشة</span><span data-i18n="white.room3">مطبخ</span></div>
+          </div>
+          <div class="brandcard__foot"><span data-i18n="white.foot">جولة من إنتاج</span> <b id="bc-credit">النور للتشطيبات</b></div>
+        </div>
+      </div>
+      <div class="white__ctrl">
+        <p data-i18n="white.switch">بدّل العلامة وشوف نفس الجولة</p>
+        <div class="seg" id="bc-switch">
+          <button type="button" class="is-on" data-brand="0">النور للتشطيبات</button>
+          <button type="button" data-brand="1">دار الأثر</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ how ============ -->
+  
+
+  <!-- ============ plans ============ -->
+  <section class="plans" id="plans">
+    <div class="plans__head">
+      <div>
+        <span class="num" aria-hidden="true">07</span>
+        <p class="kicker"><span data-i18n="plans.kicker">الأسعار</span></p>
+        <h2 data-i18n="plans.h">اختار على قد شغلك.</h2>
+      </div>
+      <div class="currow">
+        <span class="cur__label" data-i18n="cur.label">العملة</span>
+        <div class="cur" id="cur">
+          <button type="button" class="is-on" data-cur="egp" aria-pressed="true">EGP</button>
+          <button type="button" data-cur="usd" aria-pressed="false">USD</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="plans__grid">
+      <article class="plan">
+        <h3>Free</h3>
+        <p class="plan__desc" data-i18n="plan.free.d">جرّب على شقة واحدة قبل ما تدفع.</p>
+        <div class="plan__price"><b class="p-egp" data-egp="0">0</b><b class="p-usd" data-egp="0"></b><span class="plan__cur" data-i18n="plan.cur">ج.م</span><span data-i18n="plan.permonth">/شهر</span></div>
+        <ul>
+          <li data-i18n="plan.free.f1">جولة واحدة</li>
+          <li data-i18n="plan.free.f2">٦ غرف</li>
+          <li data-i18n="plan.free.f3">رابط مشاركة</li>
+        </ul>
+        <a class="btn btn--ghost btn--wide" href="https://omarmohamedalawa.github.io/tour-studio/" target="_blank" rel="noopener" data-i18n="plan.free.cta">ابدأ</a>
+      </article>
+
+      <article class="plan">
+        <h3>Starter</h3>
+        <p class="plan__desc" data-i18n="plan.starter.d">لمكتب بيشتغل جولة أو اتنين في الشهر.</p>
+        <div class="plan__price"><b class="p-egp" data-egp="1500">1,500</b><b class="p-usd" data-egp="1500"></b><span class="plan__cur" data-i18n="plan.cur">ج.م</span><span data-i18n="plan.permonth">/شهر</span></div>
+        <ul>
+          <li data-i18n="plan.starter.f1">٥ جولات</li>
+          <li data-i18n="plan.starter.f2">١٠ غرف للجولة</li>
+          <li data-i18n="plan.starter.f3">رابط بعلامتك</li>
+        </ul>
+        <a class="btn btn--ghost btn--wide" href="https://omarmohamedalawa.github.io/tour-studio/" target="_blank" rel="noopener" data-i18n="plan.cta">اختار</a>
+      </article>
+
+      <article class="plan plan--hero">
+        <span class="plan__flag" data-i18n="plan.pop">الأكثر اختيارًا</span>
+        <h3>Pro</h3>
+        <p class="plan__desc" data-i18n="plan.pro.d">للشركة اللي الجولات بقت جزء من العرض.</p>
+        <div class="plan__price"><b class="p-egp" data-egp="3500">3,500</b><b class="p-usd" data-egp="3500"></b><span class="plan__cur" data-i18n="plan.cur">ج.م</span><span data-i18n="plan.permonth">/شهر</span></div>
+        <ul>
+          <li data-i18n="plan.pro.f1">٢٠ جولة</li>
+          <li data-i18n="plan.pro.f2">٢٠ غرفة للجولة</li>
+          <li data-i18n="plan.pro.f3">دومين خاص</li>
+          <li data-i18n="plan.pro.f4">إحصايات المشاهدة</li>
+        </ul>
+        <a class="btn btn--gold btn--wide" href="https://omarmohamedalawa.github.io/tour-studio/" target="_blank" rel="noopener" data-i18n="plan.cta">اختار</a>
+      </article>
+
+      <article class="plan">
+        <h3>Agency</h3>
+        <p class="plan__desc" data-i18n="plan.agency.d">لفريق كامل بيبيع مشاريع كل أسبوع.</p>
+        <div class="plan__price"><b class="p-egp" data-egp="7000">7,000</b><b class="p-usd" data-egp="7000"></b><span class="plan__cur" data-i18n="plan.cur">ج.م</span><span data-i18n="plan.permonth">/شهر</span></div>
+        <ul>
+          <li data-i18n="plan.agency.f1">جولات غير محدودة</li>
+          <li data-i18n="plan.agency.f2">غرف غير محدودة</li>
+          <li data-i18n="plan.agency.f3">عدة مستخدمين</li>
+          <li data-i18n="plan.agency.f4">دومين خاص</li>
+        </ul>
+        <a class="btn btn--ghost btn--wide" href="https://omarmohamedalawa.github.io/tour-studio/" target="_blank" rel="noopener" data-i18n="plan.cta">اختار</a>
+      </article>
+    </div>
+
+    <div class="payper">
+      <div>
+        <h3 data-i18n="pay.h">أو ادفع للجولة</h3>
+        <p data-i18n="pay.p">من غير اشتراك. تدفع للجولة الواحدة وتسيبها منشورة.</p>
+      </div>
+      <div class="payper__price"><b class="p-egp" dir="ltr" data-egp="1000-2000">1,000 – 2,000</b><b class="p-usd" dir="ltr" data-egp="1000-2000"></b><span class="plan__cur payper__cur" data-i18n="plan.cur">ج.م</span><span data-i18n="pay.unit">للجولة</span></div>
+    </div>
+
+    <p class="plans__note"><span class="p-egp" data-i18n="plans.note">أسعار الخطط شهرية بالجنيه المصري (ج.م). سعر الجولة الواحدة يُدفع مرة واحدة. الدولار على 50 ج.م.</span><span class="p-usd" data-i18n="plans.noteUsd">أسعار الخطط شهرية بالدولار. سعر الجولة الواحدة يُدفع مرة واحدة. الدولار على 50 ج.م.</span></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot__row">
+    <div class="foot__brand"><span class="top__ows">OWS</span><span class="top__tour">TOUR</span></div>
+    <p class="foot__tag" data-i18n="foot.tag">جولات ٣٦٠° للعقارات، من رندر واحد لرابط يفتحه عميلك.</p>
+    <a class="btn btn--gold btn--sm" href="https://omarmohamedalawa.github.io/tour-studio/?t=r8zaheic" target="_blank" rel="noopener" data-i18n="cta.open">افتح الجولة</a>
+  </div>
+  <div class="foot__cols">
+    <div>
+      <h4 data-i18n="foot.c1">المنتج</h4>
+      <a href="#story" data-i18n="nav.story">كيف يعمل</a>
+      <a href="#doorway" data-i18n="nav.door">الأبواب</a>
+      <a href="#plans" data-i18n="nav.plans">الأسعار</a>
+    </div>
+    <div>
+      <h4 data-i18n="foot.c2">OWS</h4>
+      <a href="https://omarmohamedalawa.github.io/ows-labs-website/" target="_blank" rel="noopener">OWS Solutions</a>
+      <a href="https://omarmohamedalawa.github.io/tour-studio/" target="_blank" rel="noopener" data-i18n="foot.app">استوديو الجولات</a>
+    </div></div>
+  <p class="foot__legal" data-i18n="foot.legal">© ٢٠٢٦ OWS Solutions. صور الغرف على الموقع رندرات من إنتاجنا، مش تصوير فوتوغرافي.</p>
+</footer>
+
+<script src="app.js?v=20261215c" defer></script>
+</body>
+</html>
