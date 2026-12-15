@@ -154,8 +154,8 @@ var T = {
   'pay.h': ['أو ادفع للجولة', 'Or pay per tour'],
   'pay.p': ['من غير اشتراك. تدفع للجولة الواحدة وتسيبها منشورة.', 'No subscription. Pay for one tour and leave it published.'],
   'pay.unit': ['للجولة', 'per tour'],
-  'plans.note': ['الأسعار بالجنيه المصري (ج.م) شهريًا. الدولار على 50 ج.م.', 'Prices are monthly in Egyptian pounds (EGP). One dollar is EGP 50.'],
-  'plans.noteUsd': ['الأسعار بالدولار شهريًا. الدولار على 50 ج.م.', 'Prices are monthly in US dollars. One dollar is EGP 50.'],
+  'plans.note': ['أسعار الخطط شهرية بالجنيه المصري (ج.م). سعر الجولة الواحدة يُدفع مرة واحدة. الدولار على 50 ج.م.', 'Plan prices are monthly, in Egyptian pounds (EGP). A single tour is a one-off price. One dollar is EGP 50.'],
+  'plans.noteUsd': ['أسعار الخطط شهرية بالدولار. سعر الجولة الواحدة يُدفع مرة واحدة. الدولار على 50 ج.م.', 'Plan prices are monthly, in US dollars. A single tour is a one-off price. One dollar is EGP 50.'],
   'cur.label': ['العملة', 'Currency'],
   'foot.tag': ['جولات ٣٦٠° للعقارات، من رندر واحد لرابط يفتحه عميلك.', '360° property walkthroughs, from one render to a link your client opens.'],
   'foot.c1': ['المنتج', 'Product'],
@@ -496,6 +496,22 @@ $$('#bc-switch button').forEach(function (b) {
 });
 
 /* ---------------------------------------------------------------- currency */
+/* 50 EGP to the dollar, the one rate on the page. The EGP amounts in the markup
+   are the source; nothing here carries a dollar figure of its own. */
+var EGP_PER_USD = 50;
+function money(n) { return '$' + n.toLocaleString('en-US'); }
+function fillDollars() {
+  $$('[data-egp]').forEach(function (el) {
+    if (!el.classList.contains('p-usd')) return;
+    var v = el.getAttribute('data-egp');
+    var parts = v.split('-');
+    el.textContent = parts.length > 1
+      ? money(Math.round(+parts[0] / EGP_PER_USD)) + ' – ' + money(Math.round(+parts[1] / EGP_PER_USD))
+      : money(Math.round(+parts[0] / EGP_PER_USD));
+  });
+}
+fillDollars();
+
 $$('#cur button').forEach(function (b) {
   b.addEventListener('click', function () {
     var cur = b.getAttribute('data-cur');
