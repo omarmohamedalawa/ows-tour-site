@@ -102,7 +102,7 @@
       </article>
 
       <article class="beat" data-b="2">
-        <div class="beat__media"><img src="in-headset.webp" alt="شخص بيلبس هيدست في صالة فيلا حديثة" data-i18n-alt="vr.alt" loading="lazy" /></div>
+        <div class="beat__media"><img src="in-headset.webp" alt="شخص بيلبس هيدست في صالة فيلا حديثة" data-i18n-alt="vr.alt" /></div>
         <div class="beat__scrim"></div>
         <div class="beat__copy">
           <p class="kicker"><span>02</span><span data-i18n="vr.k">الهيدست</span></p>
@@ -114,59 +114,9 @@
 
     </div>
 
-    <!-- the walk: scroll drives a camera into each frame and back out -->
-    <div class="walk" id="walk" aria-label="A scroll walk through the villa">
-      <div class="walk__track">
-        <div class="walk__pin">
-          <canvas class="walk__gl" id="walk-gl" aria-hidden="true"></canvas>
-          <div class="walk__fallback" aria-hidden="true"><img src="room-ext.webp" alt="" /></div>
-          <div class="walk__scrim"></div>
-
-          <div class="walk__copy" id="walk-copy">
-            <article class="wcopy is-on" data-s="0">
-              <p class="kicker"><span>01</span><span data-i18n="w1.k">الوصول</span></p>
-              <h2 data-i18n="w1.h">تبدأ من برة البيت.</h2>
-              <p data-i18n="w1.p">نفس الفيلا عند الغروب، والكاميرا واقفة على التراس. انزل شوية وهي تعدّي الباب.</p>
-            </article>
-            <article class="wcopy" data-s="1">
-              <p class="kicker"><span>02</span><span data-i18n="w2.k">المعيشة</span></p>
-              <h2 data-i18n="w2.h">وانزل… تلاقي نفسك جوّه.</h2>
-              <p data-i18n="w2.p">الحوائط القريبة بتتحرك أسرع من البحر البعيد، وده اللي بيدّي الإحساس بالعمق.</p>
-            </article>
-            <article class="wcopy" data-s="2">
-              <p class="kicker"><span>03</span><span data-i18n="w3.k">المطبخ</span></p>
-              <h2 data-i18n="w3.h">وتلف حوالين الترابيزة.</h2>
-              <p data-i18n="w3.p">كل لقطة بتتحرك جوّه نفسها، وبترجع لورا لو رجعت بالصفحة لفوق.</p>
-            </article>
-            <article class="wcopy" data-s="3">
-              <p class="kicker"><span>04</span><span data-i18n="w4.k">غرفة النوم</span></p>
-              <h2 data-i18n="w4.h">والباب المشبّك يودّي على السرير.</h2>
-              <p data-i18n="w4.p">خمس لقطات للمكان، كل واحدة ليها عمقها، ومفيش موديل 3D بيتحمّل في المتصفح.</p>
-            </article>
-            <article class="wcopy" data-s="4">
-              <p class="kicker"><span>05</span><span data-i18n="w5.k">الرجوع</span></p>
-              <h2 data-i18n="w5.h">وترجع تاني من الباب اللي دخلت منه.</h2>
-              <p data-i18n="w5.p">نفس الرندر اللي رفعته اتحوّل لمشهد تمشي فيه، ويرجعلك تاني رابط.</p>
-            </article>
-          </div>
-
-          <nav class="walk__nav" id="walk-nav" aria-label="Rooms">
-            <button type="button" data-s="0" class="is-on"><span>01</span><b data-i18n="w1.k">الوصول</b></button>
-            <button type="button" data-s="1"><span>02</span><b data-i18n="w2.k">المعيشة</b></button>
-            <button type="button" data-s="2"><span>03</span><b data-i18n="w3.k">المطبخ</b></button>
-            <button type="button" data-s="3"><span>04</span><b data-i18n="w4.k">غرفة النوم</b></button>
-            <button type="button" data-s="4"><span>05</span><b data-i18n="w5.k">الرجوع</b></button>
-          </nav>
-
-          <p class="walk__hint" data-i18n="walk.hint">انزل</p>
-          <div class="walk__rail"><i id="walk-rail"></i></div>
-        </div>
-      </div>
-    </div>
-
     <div class="beats">
       <article class="beat" data-b="3">
-        <div class="beat__media"><picture><source media="(max-aspect-ratio: 1/1)" srcset="room-living-m.webp" /><img src="room-living.webp" alt="غرفة معيشة بباب زجاجي على التراس" data-i18n-alt="st3.alt" loading="lazy" /></picture></div>
+        <div class="beat__media"><picture><source media="(max-aspect-ratio: 1/1)" srcset="room-living-m.webp" /><img src="room-living.webp" alt="غرفة معيشة بباب زجاجي على التراس" data-i18n-alt="st3.alt" /></picture></div>
         <div class="beat__scrim"></div>
         <div class="beat__copy">
           <p class="kicker"><span>03</span><span data-i18n="st5.k">الرابط</span></p>
@@ -174,17 +124,7 @@
           <p data-i18n="st5.p">يفتحه عميلك على أي جهاز، من غير تسجيل، وبعلامتك التجارية.</p>
           <a class="beat__go" href="#doorway"><span data-i18n="beat.doors">جرّب الأبواب بنفسك</span><i aria-hidden="true">→</i></a>
         </div>
-        <div class="devices" aria-hidden="true">
-          <div class="dev dev--desk">
-            <div class="dev__bar"><i></i><i></i><i></i><span class="dev__url">tour.el-nour.eg/apartment-4b</span></div>
-            <img src="device-desktop.webp" alt="" />
-          </div>
-          <div class="dev dev--phone">
-            <div class="dev__notch"></div>
-            <img src="device-mobile.webp" alt="" />
-          </div>
-        </div>
-      </article>
+        </article>
     </div>
   </section>
 
@@ -265,21 +205,7 @@
   </section>
 
   <!-- ============ how ============ -->
-  <section class="how band" id="how">
-    <div class="band__media"><img src="in-kitchen.webp" alt="مطبخ حديث" data-i18n-alt="st1.alt" loading="lazy" /></div>
-    <div class="band__scrim"></div>
-    <div class="how__head">
-      <span class="num" aria-hidden="true">06</span>
-      <p class="kicker"><span data-i18n="how.kicker">الطريقة</span></p>
-      <h2 data-i18n="how.h">أربع خطوات من الملف للرابط.</h2>
-    </div>
-    <ol class="how__steps">
-      <li><div class="how__n">01</div><h3 data-i18n="how.s1h">صدّر الرندر</h3><p data-i18n="how.s1p">من 3ds Max أو Corona، بكاميرا 360، مقاس ٢:١. يفضّل ٤٠٩٦×٢٠٤٨.</p></li>
-      <li><div class="how__n">02</div><h3 data-i18n="how.s2h">ارفع الغرف</h3><p data-i18n="how.s2p">اسحب الصور كلها مرة واحدة. كل صورة بتبقى غرفة باسمها.</p></li>
-      <li><div class="how__n">03</div><h3 data-i18n="how.s3h">اربط الأبواب</h3><p data-i18n="how.s3p">دوس على الباب في الصورة، واختار الغرفة اللي وراه. دقيقتين للشقة.</p></li>
-      <li><div class="how__n">04</div><h3 data-i18n="how.s4h">ابعت الرابط</h3><p data-i18n="how.s4p">رابط واحد يفتح على أي جهاز، من غير تسجيل. وبعلامتك التجارية.</p></li>
-    </ol>
-  </section>
+  
 
   <!-- ============ plans ============ -->
   <section class="plans" id="plans">
@@ -377,17 +303,10 @@
       <h4 data-i18n="foot.c2">OWS</h4>
       <a href="https://omarmohamedalawa.github.io/ows-labs-website/" target="_blank" rel="noopener">OWS Solutions</a>
       <a href="https://omarmohamedalawa.github.io/tour-studio/" target="_blank" rel="noopener" data-i18n="foot.app">استوديو الجولات</a>
-    </div>
-    <div>
-      <h4 data-i18n="foot.c3">العرض</h4>
-      <a href="#" id="foot-lang" data-i18n="foot.lang">English</a>
-      <a href="#" id="foot-theme" data-i18n="foot.theme">الوضع الفاتح</a>
-    </div>
-  </div>
-  <p class="foot__legal" data-i18n="foot.legal">© ٢٠٢٦ OWS Solutions. صور الشقة من تصوير حقيقي، برخص حرة.</p>
+    </div></div>
+  <p class="foot__legal" data-i18n="foot.legal">© ٢٠٢٦ OWS Solutions. صور الغرف على الموقع رندرات من إنتاجنا، مش تصوير فوتوغرافي.</p>
 </footer>
 
 <script src="app.js" defer></script>
-  <script src="walk.js" defer></script>
 </body>
 </html>

@@ -631,3 +631,82 @@ html[dir="ltr"] .top__nav{direction:ltr}
   .acct{display:inline-flex;height:26px;padding:0 9px;font-size:11.5px}
   .top__nav{display:none}
 }
+
+/* ===== 2026-12-15 rework: one ground tone, phone-legible type, calm motion ===== */
+:root{--ground:#1a1b1e;--ground-2:#1f2024;--hair:rgba(255,255,255,.09)}
+body{background:var(--ground)!important;color:#e9e6df}
+.hero,.story,.door,.white.band,.how.band,.plans,.foot{background:var(--ground)!important}
+.white.band,.how.band,.plans{background:var(--ground-2)!important}
+section+section,footer{border-top:1px solid var(--hair)!important}
+section{padding-top:clamp(38px,7vw,64px)!important;padding-bottom:clamp(38px,7vw,64px)!important}
+.plans{padding-top:clamp(38px,7vw,64px)!important}
+.foot{padding-top:34px!important;padding-bottom:34px!important}
+
+/* type floor: nothing below 13px on a phone */
+p,li{font-size:16px!important;line-height:1.6!important}
+.kicker,.beat__meta,.plans__note,.foot__legal,.opt,.brandcard__url,.how__n,.num,
+.plan p,.plan li,.plan__note,.foot a,.foot h4,.foot__tag,.door__hint,.walk__hint,
+.seg button,.cur button,.btn--sm,.top__nav a,.foot__brand{font-size:13px!important;line-height:1.55!important}
+h2{font-size:clamp(21px,6vw,30px)!important;line-height:1.28!important}
+h3{font-size:clamp(17px,4.4vw,20px)!important;line-height:1.35!important}
+.kicker span,.beat__meta{letter-spacing:.02em}
+
+/* shorter sections: the story reads as a sequence, not a pin */
+.beat{height:74vh!important;min-height:460px!important;max-height:720px!important}
+.walk,.walk__track,.walk__pin{display:none!important}
+.band{min-height:auto!important}
+.white.band,.how.band{padding-top:clamp(38px,7vw,64px)!important}
+
+/* full-bleed room image at its own aspect instead of a device mockup */
+.devices{display:none!important}
+.beat__media img,.band__media img{object-fit:cover!important;object-position:50% 46%!important}
+.beat[data-b="3"] .beat__media img{object-position:50% 50%!important}
+
+/* motion: quick and finished, nothing keeps moving */
+.beat__copy>*,.beat__media img,.band__media img,.plan,.foot__cols>div,.door__img,.brandcard__body,
+.top,.icobtn,.btn,.seg button,.cur button{transition-duration:.38s!important;transition-timing-function:cubic-bezier(.22,.61,.36,1)!important}
+.pin__ring,.hotspot__ring{animation:none!important}
+.hero__scroll i{animation-duration:1.8s!important}
+html{scroll-behavior:auto!important}
+
+/* footer: two clean columns, aligned */
+.foot__cols{display:grid!important;grid-template-columns:1fr 1fr!important;gap:18px 22px!important;align-items:start!important}
+.foot__cols>div{display:block!important}
+.foot__cols a{display:block!important;padding:5px 0!important}
+.foot__row{display:grid!important;grid-template-columns:1fr auto!important;gap:12px 16px!important;align-items:center!important}
+.foot__tag{grid-column:1/-1!important}
+
+/* pricing cards: no clipped content */
+.plan{overflow:visible!important;height:auto!important}
+.plans__grid{align-items:stretch!important}
+/* second pass: tighten to a 6-7 screen read */
+section{padding-top:clamp(26px,5vw,44px)!important;padding-bottom:clamp(26px,5vw,44px)!important}
+.beat{height:62vh!important;min-height:360px!important;max-height:560px!important}
+.door{min-height:auto!important;padding-top:26px!important}
+.how__steps{gap:14px!important}
+.how__steps li{padding:12px 0!important}
+.plans__grid{gap:14px!important}
+.plan{padding:16px 16px 18px!important}
+.plan ul{margin:10px 0 12px!important}
+.plan li{padding:3px 0!important}
+.plans__head{margin-bottom:14px!important}
+.white__stage{margin-top:14px!important}
+.brandcard__body{padding:14px!important}
+/* third pass: land the page at about six and a half screens */
+.beat{height:56vh!important;min-height:330px!important;max-height:480px!important}
+.door{padding-top:22px!important;padding-bottom:22px!important}
+.plan li{padding:2px 0!important}
+.plan ul{margin:6px 0 8px!important}
+.plan h3{margin:0 0 6px!important}
+.plans__grid{gap:10px!important}
+.brandcard__view img{max-height:190px!important}
+.how__steps li{padding:8px 0!important}
+.how__steps{gap:8px!important}
+.white__head p{margin-bottom:8px!important}
+.foot__row{margin-bottom:10px!important}
+/* fixes: eyebrow on one line, white-label kicker not clipped, no stray scroll hint */
+.eyebrow{white-space:nowrap!important;letter-spacing:.04em!important;gap:7px!important;font-size:13px!important;line-height:1.4!important}
+.kicker{letter-spacing:.04em!important;flex-wrap:wrap}
+.white__head .kicker{justify-content:center!important;overflow:visible!important}
+.white__head{overflow:visible!important}
+.hero__scroll{display:none!important}

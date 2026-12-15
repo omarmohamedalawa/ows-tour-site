@@ -24,8 +24,8 @@ var SHOTS = [
 var PORTRAIT = window.matchMedia('(max-aspect-ratio: 1/1)').matches;
 var SRCW = 1672, MOBW = 470;
 SHOTS.forEach(function (s) {
-  s.c = 'room-' + s.k + (PORTRAIT ? '-m' : '') + '.webp';
-  s.d = 'depth-' + s.k + (PORTRAIT ? '-m' : '') + '.webp';
+  s.c = 'assets/room-' + s.k + (PORTRAIT ? '-m' : '') + '.webp';
+  s.d = 'assets/depth-' + s.k + (PORTRAIT ? '-m' : '') + '.webp';
   s.ta = PORTRAIT ? (MOBW / 941) : (SRCW / 941);
   s.doorUv = PORTRAIT ? [ (s.door[0] * SRCW - s.cx) / MOBW, s.door[1] ] : [ s.door[0], s.door[1] ];
 });
@@ -42,7 +42,7 @@ try { gl = cv.getContext('webgl', { alpha: false, antialias: false, depth: false
 
 function fallback() {
   var fb = document.querySelector('.walk__fallback img');
-  if (fb) fb.src = PORTRAIT ? 'room-ext-m.webp' : 'room-ext.webp';
+  if (fb) fb.src = PORTRAIT ? 'assets/room-ext-m.webp' : 'assets/room-ext.webp';
   document.documentElement.classList.add('no-gl');
   if (gl) { try { var l = gl.getExtension('WEBGL_lose_context'); if (l) l.loseContext(); } catch (e) {} }
   gl = null;

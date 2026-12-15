@@ -152,7 +152,7 @@ var T = {
   'foot.lang': ['English', 'Arabic'],
   'foot.theme': ['الوضع الفاتح', 'Light mode'],
   'foot.theme.light': ['الوضع الغامق', 'Dark mode'],
-  'foot.legal': ['© ٢٠٢٦ OWS Solutions. صور الشقة من تصوير حقيقي، برخص حرة.', '© 2026 OWS Solutions. The apartment photography is real, under free licences.']
+  'foot.legal': ['© ٢٠٢٦ OWS Solutions. صور الغرف على الموقع رندرات من إنتاجنا، مش تصوير فوتوغرافي.', '© 2026 OWS Solutions. The room imagery on this site is rendered by us, not photographed.']
 };
 
 var TITLE = {
@@ -357,7 +357,7 @@ placeHot();
 $$('#door-opts .opt').forEach(function (b) {
   b.addEventListener('click', function () { setDoorRoom(b.getAttribute('data-room'), true); });
 });
-$('#door-hotspot').addEventListener('click', function () {
+($('#door-hotspot')||{addEventListener:function(){}}).addEventListener('click', function () {
   setDoorRoom(ROOMS[currentRoom].to, true);
 });
 
@@ -429,10 +429,10 @@ window.addEventListener('scroll', onScroll, { passive: true });
 window.addEventListener('resize', function () { storyFrame(); });
 
 /* ---------------------------------------------------------------- boot */
-$('#theme').addEventListener('click', toggleTheme);
-$('#lang').addEventListener('click', function () { applyLang(lang === 'ar' ? 'en' : 'ar'); });
-$('#foot-lang').addEventListener('click', function (e) { e.preventDefault(); applyLang(lang === 'ar' ? 'en' : 'ar'); });
-$('#foot-theme').addEventListener('click', function (e) { e.preventDefault(); toggleTheme(); });
+($('#theme')||{addEventListener:function(){}}).addEventListener('click', toggleTheme);
+($('#lang')||{addEventListener:function(){}}).addEventListener('click', function () { applyLang(lang === 'ar' ? 'en' : 'ar'); });
+($('#foot-lang')||{addEventListener:function(){}}).addEventListener('click', function (e) { e.preventDefault(); applyLang(lang === 'ar' ? 'en' : 'ar'); });
+($('#foot-theme')||{addEventListener:function(){}}).addEventListener('click', function (e) { e.preventDefault(); toggleTheme(); });
 
 applyTheme(theme);
 applyLang(lang);
