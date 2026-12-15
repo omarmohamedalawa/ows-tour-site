@@ -763,3 +763,6 @@ html[dir="rtl"] .seg button,html[dir="rtl"] .top__nav a,html[dir="rtl"] .btn{let
 .kicker{font-size:13px!important;line-height:1.5!important}
 /* overflow guard: nothing may create horizontal panning on phones */
 html,body{overflow-x:clip!important;max-width:100%!important}
+/* the mono stack has no Arabic face: put the Arabic face first so Arabic glyphs join,
+   Latin digits still fall through to the mono face */
+.kicker,.glasscard__k{font-family:PlexAr,var(--mono)!important;letter-spacing:normal!important}
