@@ -265,10 +265,10 @@ function storyFrame() {
 
 /* ---------------------------------------------------------------- doorway tour */
 var ROOMS = {
-  entry:   { to: 'living',  hot: [52, 44] },
-  living:  { to: 'kitchen', hot: [64, 56] },
-  kitchen: { to: 'bed',     hot: [71, 47] },
-  bed:     { to: 'living',  hot: [29, 46] }
+  entry:   { to: 'living',  hot: [54, 40] },
+  living:  { to: 'kitchen', hot: [19, 34] },
+  kitchen: { to: 'bed',     hot: [19, 34] },
+  bed:     { to: 'living',  hot: [50, 50] }
 };
 var currentRoom = 'entry';
 function roomLabel(room) { return T['room.' + room][lang === 'en' ? 1 : 0]; }
@@ -285,8 +285,7 @@ function setDoorRoom(room, animate) {
     setTimeout(function () { media.classList.remove('is-walking'); }, 700);
   }
   var cfg = ROOMS[room], hot = $('#door-hotspot');
-  hot.style.left = cfg.hot[0] + '%';
-  hot.style.top = cfg.hot[1] + '%';
+  placeHot();
   setText($('#door-current'), roomLabel(room));
   setText($('#door-to'), roomLabel(cfg.to));
   setText($('#door-label'), roomLabel(cfg.to));
@@ -295,6 +294,34 @@ function setDoorRoom(room, animate) {
     b.classList.toggle('is-on', b.getAttribute('data-room') === room);
   });
 }
+
+/* the marker is measured on the photograph itself, not on the section, so it
+   stays on the door panel at every viewport, in both directions */
+function placeHot() {
+  var hot = $('#door-hotspot'), media = $('#door-media'), sec = document.querySelector('.door');
+  var img = document.querySelector('.door__img.is-on');
+  if (!hot || !media || !sec || !img) return;
+  var iw = img.naturalWidth, ih = img.naturalHeight;
+  if (!iw || !ih) return;
+  var mr = media.getBoundingClientRect(), sr = sec.getBoundingClientRect();
+  var cs = window.getComputedStyle(img);
+  var op = (cs.objectPosition || '50% 36%').replace(',', ' ').split(/\s+/);
+  var fx = parseFloat(op[0]) / 100, fy = parseFloat(op[1] !== undefined ? op[1] : op[0]) / 100;
+  if (isNaN(fx)) fx = .5;
+  if (isNaN(fy)) fy = .36;
+  var s = Math.max(mr.width / iw, mr.height / ih);
+  var pw = iw * s, ph = ih * s;
+  var hx = (ROOMS[currentRoom].hot[0] || 50) / 100, hy = (ROOMS[currentRoom].hot[1] || 50) / 100;
+  hot.style.left = ((mr.left - sr.left) + (mr.width - pw) * fx + hx * pw) + 'px';
+  hot.style.top = ((mr.top - sr.top) + (mr.height - ph) * fy + hy * ph) + 'px';
+}
+$$('.door__img').forEach(function (img) {
+  if (img.complete) return;
+  img.addEventListener('load', placeHot);
+});
+window.addEventListener('resize', placeHot);
+window.addEventListener('load', placeHot);
+placeHot();
 
 $$('#door-opts .opt').forEach(function (b) {
   b.addEventListener('click', function () { setDoorRoom(b.getAttribute('data-room'), true); });
