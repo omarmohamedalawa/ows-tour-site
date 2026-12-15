@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>OWS Tour — المشهد التجريبي ٣٦٠°</title>
 <meta name="theme-color" content="#0b0b0c" />
+<link rel="icon" href="favicon.ico" sizes="32x32" />
 <link rel="stylesheet" href="site.css" />
 <style>
   html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-family:var(--ar);overflow:hidden}
@@ -104,6 +105,8 @@
     {id:'kitchen', ar:'المطبخ',  en:'Kitchen',     yaw:300, pitch:-5}
   ];
   var yaw=62*Math.PI/180, pitch=-4*Math.PI/180, fov=75*Math.PI/180;
+  /* portrait screens get a wider vertical field so the view is not a narrow slice */
+  function fovFor(){ var a=window.innerWidth/Math.max(1,window.innerHeight); return (a<0.95?95:75)*Math.PI/180; }
   var active='living', anim=null, ready=false;
 
   var tex=gl.createTexture();
@@ -202,7 +205,8 @@
     e.preventDefault(); anim=null;
     fov=Math.max(50*Math.PI/180,Math.min(95*Math.PI/180,fov+e.deltaY*0.0009)); draw(); hintOff();
   },{passive:false});
-  window.addEventListener('resize',function(){ size(); draw(); });
+  fov=fovFor();
+  window.addEventListener('resize',function(){ size(); fov=fovFor(); draw(); });
 
   size(); draw(); requestAnimationFrame(frame);
   document.addEventListener('visibilitychange',function(){ if(!document.hidden) draw(); });
