@@ -49,7 +49,7 @@
   <!-- ============ hero ============ -->
   <section class="hero" id="hero">
     <div class="hero__media">
-      <img class="hero__img" id="hero-img" src="hero-dusk-2560.webp" srcset="hero-dusk-1280.webp 1280w, hero-dusk-2560.webp 2560w" sizes="100vw" alt="فيلا حديثة عند الغروب بنوافذ مضيئة" data-i18n-alt="hero.alt" fetchpriority="high" />
+      <img class="hero__img" id="hero-img" src="hero-wide-2400.webp" srcset="hero-wide-1200.webp 1200w, hero-wide-2400.webp 2400w" sizes="100vw" alt="فيلا حديثة عند الغروب بنوافذ مضيئة وحوض سباحة" data-i18n-alt="hero.alt" fetchpriority="high" />
       <div class="hero__scrim"></div>
     </div>
 
@@ -86,67 +86,93 @@
     <div class="beats" id="beats">
 
       <article class="beat" data-b="1">
-        <div class="beat__media"><img src="in-kitchen.webp" alt="مطبخ حقيقي بإضاءة دافئة" data-i18n-alt="st1.alt" /></div>
+        <div class="beat__media"><img src="room-ext.webp" alt="فيلا حديثة عند الغروب" data-i18n-alt="st1.alt" /></div>
         <div class="beat__scrim"></div>
         <div class="beat__copy">
           <p class="kicker"><span>01</span><span data-i18n="st1.k">الرندر</span></p>
           <h2 data-i18n="st1.h">رندر واحد، ٢:١، على الشاشة.</h2>
           <p data-i18n="st1.p">تصدّره من 3ds Max أو Corona زي ما هو، ترفعه، وكل صورة تبقى غرفة باسمها. مفيش قصّ ولا معالجة.</p>
           <p class="beat__meta" dir="ltr">3840 × 1920 · 2:1</p>
-          <button class="beat__go" type="button" data-goto="1"><span data-i18n="beat.go">ادخل أول غرفة</span><i aria-hidden="true">→</i></button>
+          <a class="beat__go" href="#walk"><span data-i18n="beat.go">ادخل أول غرفة</span><i aria-hidden="true">→</i></a>
         </div>
       </article>
 
-
       <article class="beat" data-b="2">
-        <div class="beat__media"><img src="in-headset.webp" alt="شخص لابس هيدست في غرفة معيشة حديثة" data-i18n-alt="vr.alt" loading="lazy" /></div>
+        <div class="beat__media"><img src="in-headset.webp" alt="شخص بيلبس هيدست في صالة فيلا حديثة" data-i18n-alt="vr.alt" loading="lazy" /></div>
         <div class="beat__scrim"></div>
         <div class="beat__copy">
           <p class="kicker"><span>02</span><span data-i18n="vr.k">الهيدست</span></p>
           <h2 data-i18n="vr.h">وبيلبس الهيدست… ويدخل الجولة.</h2>
           <p data-i18n="vr.p">من غير تطبيق يتحمّل ولا كابل. نفس الصفحة اللي بعتها بتفتح جوه الهيدست.</p>
-          <button class="beat__go" type="button" data-goto="3"><span data-i18n="beat.next">امشي للغرفة اللي بعدها</span><i aria-hidden="true">→</i></button>
+          <a class="beat__go" href="#walk"><span data-i18n="beat.walk">امشي في البيت</span><i aria-hidden="true">→</i></a>
         </div>
       </article>
 
+    </div>
+
+    <!-- the walk: scroll drives a camera into each frame and back out -->
+    <div class="walk" id="walk" aria-label="A scroll walk through the villa">
+      <div class="walk__track">
+        <div class="walk__pin">
+          <canvas class="walk__gl" id="walk-gl" aria-hidden="true"></canvas>
+          <div class="walk__fallback" aria-hidden="true"><img src="room-ext.webp" alt="" /></div>
+          <div class="walk__scrim"></div>
+
+          <div class="walk__copy" id="walk-copy">
+            <article class="wcopy is-on" data-s="0">
+              <p class="kicker"><span>01</span><span data-i18n="w1.k">الوصول</span></p>
+              <h2 data-i18n="w1.h">تبدأ من برة البيت.</h2>
+              <p data-i18n="w1.p">نفس الفيلا عند الغروب، والكاميرا واقفة على التراس. انزل شوية وهي تعدّي الباب.</p>
+            </article>
+            <article class="wcopy" data-s="1">
+              <p class="kicker"><span>02</span><span data-i18n="w2.k">المعيشة</span></p>
+              <h2 data-i18n="w2.h">وانزل… تلاقي نفسك جوّه.</h2>
+              <p data-i18n="w2.p">الحوائط القريبة بتتحرك أسرع من البحر البعيد، وده اللي بيدّي الإحساس بالعمق.</p>
+            </article>
+            <article class="wcopy" data-s="2">
+              <p class="kicker"><span>03</span><span data-i18n="w3.k">المطبخ</span></p>
+              <h2 data-i18n="w3.h">وتلف حوالين الترابيزة.</h2>
+              <p data-i18n="w3.p">كل لقطة بتتحرك جوّه نفسها، وبترجع لورا لو رجعت بالصفحة لفوق.</p>
+            </article>
+            <article class="wcopy" data-s="3">
+              <p class="kicker"><span>04</span><span data-i18n="w4.k">غرفة النوم</span></p>
+              <h2 data-i18n="w4.h">والباب المشبّك يودّي على السرير.</h2>
+              <p data-i18n="w4.p">خمس لقطات للمكان، كل واحدة ليها عمقها، ومفيش موديل 3D بيتحمّل في المتصفح.</p>
+            </article>
+            <article class="wcopy" data-s="4">
+              <p class="kicker"><span>05</span><span data-i18n="w5.k">الرجوع</span></p>
+              <h2 data-i18n="w5.h">وترجع تاني من الباب اللي دخلت منه.</h2>
+              <p data-i18n="w5.p">نفس الرندر اللي رفعته اتحوّل لمشهد تمشي فيه، ويرجعلك تاني رابط.</p>
+            </article>
+          </div>
+
+          <nav class="walk__nav" id="walk-nav" aria-label="Rooms">
+            <button type="button" data-s="0" class="is-on"><span>01</span><b data-i18n="w1.k">الوصول</b></button>
+            <button type="button" data-s="1"><span>02</span><b data-i18n="w2.k">المعيشة</b></button>
+            <button type="button" data-s="2"><span>03</span><b data-i18n="w3.k">المطبخ</b></button>
+            <button type="button" data-s="3"><span>04</span><b data-i18n="w4.k">غرفة النوم</b></button>
+            <button type="button" data-s="4"><span>05</span><b data-i18n="w5.k">الرجوع</b></button>
+          </nav>
+
+          <p class="walk__hint" data-i18n="walk.hint">انزل</p>
+          <div class="walk__rail"><i id="walk-rail"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="beats">
       <article class="beat" data-b="3">
-        <div class="beat__media"><img src="in-room.webp" alt="غرفة معيشة حديثة بباب زجاجي" data-i18n-alt="st3.alt" loading="lazy" /></div>
+        <div class="beat__media"><img src="room-living.webp" alt="غرفة معيشة بباب زجاجي على التراس" data-i18n-alt="st3.alt" loading="lazy" /></div>
         <div class="beat__scrim"></div>
         <div class="beat__copy">
-          <p class="kicker"><span>03</span><span data-i18n="st3.k">الدخول</span></p>
-          <h2 data-i18n="st3.h">الصورة بتكبر لحد ما تبقى إنت واقف جواها.</h2>
-          <p data-i18n="st3.p">الرندر المسطّح بيتحوّل لمشهد تتحرك فيه، من غير أي تطبيق على العميل.</p>
-          <button class="beat__go" type="button" data-goto="3"><span data-i18n="beat.next">امشي للغرفة اللي بعدها</span><i aria-hidden="true">→</i></button>
-        </div>
-      </article>
-
-      <article class="beat" data-b="4">
-        <div class="beat__media"><img src="in-bed.webp" alt="غرفة نوم بإضاءة شمس" data-i18n-alt="st2.alt" loading="lazy" /></div>
-        <div class="beat__scrim"></div>
-        <div class="beat__copy">
-          <p class="kicker"><span>04</span><span data-i18n="st4.k">المشي</span></p>
-          <h2 data-i18n="st4.h">الكاميرا تعدّي الباب… لغرفة، وبعدها التانية.</h2>
-          <p data-i18n="st4.p">كل باب مربوط بالغرفة اللي وراه، فالمشهد بيكمل من غير قطع.</p>
-          <button class="beat__go" type="button" data-goto="4"><span data-i18n="beat.link">كمّل للرابط</span><i aria-hidden="true">→</i></button>
-        </div>
-        <button class="pin" type="button" data-goto="4" aria-label="Next room">
-          <span class="pin__ring"></span><span class="pin__dot"></span>
-          <span class="pin__label" data-i18n="st4.next">الغرفة اللي بعدها</span>
-        </button>
-      </article>
-
-      <article class="beat" data-b="5">
-        <div class="beat__media"><img src="in-lounge.webp" alt="غرفة معيشة بإضاءة دافئة" data-i18n-alt="st5.alt" loading="lazy" /></div>
-        <div class="beat__scrim"></div>
-        <div class="beat__copy">
-          <p class="kicker"><span>05</span><span data-i18n="st5.k">الرابط</span></p>
+          <p class="kicker"><span>03</span><span data-i18n="st5.k">الرابط</span></p>
           <h2 data-i18n="st5.h">وترجع تاني رابط على الموبايل.</h2>
           <p data-i18n="st5.p">يفتحه عميلك على أي جهاز، من غير تسجيل، وبعلامتك التجارية.</p>
           <a class="beat__go" href="#doorway"><span data-i18n="beat.doors">جرّب الأبواب بنفسك</span><i aria-hidden="true">→</i></a>
         </div>
         <div class="phone" aria-hidden="true">
           <div class="phone__frame">
-            <img class="phone__shot" src="in-lounge.webp" alt="" />
+            <img class="phone__shot" src="phone-living.webp" alt="" />
             <div class="phone__notch"></div>
             <div class="phone__ui">
               <div class="phone__bar"><span>Apartment 4B</span><span class="phone__pill">360°</span></div>
@@ -158,17 +184,16 @@
           </div>
         </div>
       </article>
-
     </div>
   </section>
 
   <!-- ============ doorway: a working walk ============ -->
   <section class="door" id="doorway">
     <div class="door__media" id="door-media">
-      <img class="door__img is-on" data-room="entry" src="in-door.webp" alt="مدخل بباب حديث" data-i18n-alt="door.alt" />
-      <img class="door__img" data-room="living" src="in-room.webp" alt="غرفة معيشة حديثة" data-i18n-alt="st3.alt" loading="lazy" />
-      <img class="door__img" data-room="kitchen" src="in-kitchen.webp" alt="مطبخ حديث" data-i18n-alt="st1.alt" loading="lazy" />
-      <img class="door__img" data-room="bed" src="in-bed.webp" alt="غرفة نوم" data-i18n-alt="st2.alt" loading="lazy" />
+      <img class="door__img is-on" data-room="entry" src="room-hall.webp" alt="مدخل بباب خشب مفتوح على التراس" data-i18n-alt="door.alt" />
+      <img class="door__img" data-room="living" src="room-living.webp" alt="غرفة معيشة بباب زجاجي" data-i18n-alt="st3.alt" loading="lazy" />
+      <img class="door__img" data-room="kitchen" src="room-kitchen.webp" alt="مطبخ حديث" data-i18n-alt="st1.alt" loading="lazy" />
+      <img class="door__img" data-room="bed" src="room-bed.webp" alt="غرفة نوم بباب مشبّك" data-i18n-alt="st2.alt" loading="lazy" />
     </div>
     <div class="door__scrim"></div>
 
@@ -200,7 +225,7 @@
 
   <!-- ============ white label ============ -->
   <section class="white band" id="white">
-    <div class="band__media"><img src="in-room.webp" alt="غرفة معيشة حديثة" data-i18n-alt="st3.alt" loading="lazy" /></div>
+    <div class="band__media"><img src="room-living.webp" alt="غرفة معيشة حديثة" data-i18n-alt="st3.alt" loading="lazy" /></div>
     <div class="band__scrim"></div>
     <div class="white__head">
       <span class="num" aria-hidden="true">05</span>
@@ -221,7 +246,7 @@
             <div class="brandcard__tag" id="bc-tag">تشطيبات وديكور</div>
           </div>
           <div class="brandcard__view">
-            <img id="bc-img" src="in-kitchen.webp" alt="معاينة جولة الشقة" data-i18n-alt="white.alt" loading="lazy" />
+            <img id="bc-img" src="room-kitchen.webp" alt="معاينة جولة الشقة" data-i18n-alt="white.alt" loading="lazy" />
             <div class="brandcard__360">360°</div>
             <div class="brandcard__rooms"><span data-i18n="white.room1">مدخل</span><span data-i18n="white.room2">معيشة</span><span data-i18n="white.room3">مطبخ</span></div>
           </div>
@@ -362,5 +387,6 @@
 </footer>
 
 <script src="app.js" defer></script>
+  <script src="walk.js" defer></script>
 </body>
 </html>

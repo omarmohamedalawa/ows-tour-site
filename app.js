@@ -71,6 +71,23 @@ var T = {
   'beat.link': ['كمّل للرابط', 'Continue to the link'],
   'beat.doors': ['جرّب الأبواب بنفسك', 'Try the doorways yourself'],
   'st3.alt': ['غرفة معيشة حديثة بباب زجاجي', 'A modern living room with a glass doorway'],
+  'beat.walk': ['امشي في البيت', 'Walk through the house'],
+  'walk.hint': ['انزل', 'Scroll'],
+  'w1.k': ['الوصول', 'Arrival'],
+  'w1.h': ['تبدأ من برة البيت.', 'You start outside the house.'],
+  'w1.p': ['نفس الفيلا عند الغروب، والكاميرا واقفة على التراس. انزل شوية وهي تعدّي الباب.', 'The villa at dusk, the camera standing on the terrace. Scroll a little and it crosses the threshold.'],
+  'w2.k': ['المعيشة', 'Living room'],
+  'w2.h': ['وانزل… تلاقي نفسك جوّه.', 'Scroll, and you are inside.'],
+  'w2.p': ['الحوائط القريبة بتتحرك أسرع من البحر البعيد، وده اللي بيدّي الإحساس بالعمق.', 'Near walls move faster than the far sea. That is what makes it read as depth.'],
+  'w3.k': ['المطبخ', 'Kitchen'],
+  'w3.h': ['وتلف حوالين الترابيزة.', 'And turn past the island.'],
+  'w3.p': ['كل لقطة بتتحرك جوّه نفسها، وبترجع لورا لو رجعت بالصفحة لفوق.', 'Each frame moves inside itself, and runs backwards when you scroll back up.'],
+  'w4.k': ['غرفة النوم', 'Bedroom'],
+  'w4.h': ['والباب المشبّك يودّي على السرير.', 'The slatted door leads to the bed.'],
+  'w4.p': ['خمس لقطات للمكان، كل واحدة ليها عمقها، ومفيش موديل 3D بيتحمّل في المتصفح.', 'Five frames of the place, each with its own depth, and no 3D model downloading in the browser.'],
+  'w5.k': ['الرجوع', 'Back out'],
+  'w5.h': ['وترجع تاني من الباب اللي دخلت منه.', 'And back out through the door you came in by.'],
+  'w5.p': ['نفس الرندر اللي رفعته اتحوّل لمشهد تمشي فيه، ويرجعلك تاني رابط.', 'The same render you uploaded, turned into a scene you walk through, and back to a link.'],
   'vr.k': ['الهيدست', 'The headset'],
   'vr.h': ['وبيلبس الهيدست… ويدخل الجولة.', 'And they put the headset on, and walk in.'],
   'vr.p': ['من غير تطبيق يتحمّل ولا كابل. نفس الصفحة اللي بعتها بتفتح جوه الهيدست.', 'No app to install, no cable. The same page you sent opens inside the headset.'],
@@ -265,10 +282,10 @@ function storyFrame() {
 
 /* ---------------------------------------------------------------- doorway tour */
 var ROOMS = {
-  entry:   { to: 'living',  hot: [54, 40] },
-  living:  { to: 'kitchen', hot: [19, 34] },
-  kitchen: { to: 'bed',     hot: [19, 34] },
-  bed:     { to: 'living',  hot: [50, 50] }
+  entry:   { to: 'living',  hot: [46, 40] },
+  living:  { to: 'kitchen', hot: [71, 42] },
+  kitchen: { to: 'bed',     hot: [17, 40] },
+  bed:     { to: 'living',  hot: [17, 45] }
 };
 var currentRoom = 'entry';
 function roomLabel(room) { return T['room.' + room][lang === 'en' ? 1 : 0]; }
