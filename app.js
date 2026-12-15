@@ -205,6 +205,17 @@ function applyLang(next) {
   setBrand(brandIdx);
   setDoorRoom(currentRoom);
   try { localStorage.setItem('owstour-lang', lang); } catch (e) {}
+
+// Hand the site language to the studio app on the same origin. The studio reads
+// its own preference from localStorage 'ts.lang', so the sign-in form opens in
+// the language the visitor was already reading. Only on a deliberate click.
+(function () {
+  var acct = document.getElementById('acct-top');
+  if (!acct) return;
+  acct.addEventListener('click', function () {
+    try { localStorage.setItem('ts.lang', lang === 'en' ? 'en' : 'ar'); } catch (e) {}
+  });
+})();
 }
 
 /* ---------------------------------------------------------------- theme */
