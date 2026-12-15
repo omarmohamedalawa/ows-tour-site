@@ -796,3 +796,15 @@ html,body{overflow-x:clip!important;max-width:100%!important}
 .kicker,.glasscard__k{font-family:var(--ar)!important}
 *{transition-timing-function:var(--ease-out)!important;animation-timing-function:var(--ease-out)!important}
 .door__img:not(.is-on),.door__scrim,.panel.is-closing{transition-timing-function:var(--ease-in)!important}
+
+/* ===== header: account as an icon, controls as one cluster pinned right in both languages ===== */
+.top__end,.top__nav+.top__end{margin-inline-start:auto!important;margin-inline-end:0!important}
+.top__end{direction:ltr}
+.acct.icobtn{width:38px;height:38px;padding:0;display:grid;place-items:center;border-radius:999px;text-decoration:none;font-size:0}
+.acct.icobtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){
+  .top__end{gap:6px}
+  .top__end .icobtn,.top__end .lang{height:44px;min-height:44px}
+  .top__end .icobtn{width:44px;min-width:44px}
+  .top__end .lang{min-width:46px;padding:0 12px}
+}

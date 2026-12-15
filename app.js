@@ -194,6 +194,10 @@ function applyLang(next) {
     var pair = T[el.getAttribute('data-i18n-alt')];
     if (pair) el.setAttribute('alt', pair[i]);
   });
+  $$('[data-i18n-aria]').forEach(function (el) {
+    var pair = T[el.getAttribute('data-i18n-aria')];
+    if (pair) el.setAttribute('aria-label', pair[i]);
+  });
   setText($('#lang').firstElementChild, en ? 'AR' : 'EN');
   $('#lang').setAttribute('aria-label', en ? 'Switch to Arabic' : 'Switch to English');
   $('#theme').setAttribute('aria-label', en ? 'Switch to light mode' : 'التبديل إلى الوضع الفاتح');
