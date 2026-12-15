@@ -49,7 +49,10 @@
   <!-- ============ hero ============ -->
   <section class="hero" id="hero">
     <div class="hero__media">
-      <img class="hero__img" id="hero-img" src="hero-wide-2400.webp" srcset="hero-wide-1200.webp 1200w, hero-wide-2400.webp 2400w" sizes="100vw" alt="فيلا حديثة عند الغروب بنوافذ مضيئة وحوض سباحة" data-i18n-alt="hero.alt" fetchpriority="high" />
+      <picture>
+        <source media="(max-aspect-ratio: 1/1)" srcset="hero-mobile.webp" />
+        <img class="hero__img" id="hero-img" src="hero-wide-2400.webp" srcset="hero-wide-1200.webp 1200w, hero-wide-2400.webp 1916w" sizes="100vw" alt="فيلا حديثة عند الغروب بنوافذ مضيئة وحوض سباحة" data-i18n-alt="hero.alt" fetchpriority="high" />
+      </picture>
       <div class="hero__scrim"></div>
     </div>
 
@@ -86,7 +89,7 @@
     <div class="beats" id="beats">
 
       <article class="beat" data-b="1">
-        <div class="beat__media"><img src="room-ext.webp" alt="فيلا حديثة عند الغروب" data-i18n-alt="st1.alt" /></div>
+        <div class="beat__media"><picture><source media="(max-aspect-ratio: 1/1)" srcset="room-ext-m.webp" /><img src="room-ext.webp" alt="فيلا حديثة عند الغروب" data-i18n-alt="st1.alt" /></picture></div>
         <div class="beat__scrim"></div>
         <div class="beat__copy">
           <p class="kicker"><span>01</span><span data-i18n="st1.k">الرندر</span></p>
@@ -162,7 +165,7 @@
 
     <div class="beats">
       <article class="beat" data-b="3">
-        <div class="beat__media"><img src="room-living.webp" alt="غرفة معيشة بباب زجاجي على التراس" data-i18n-alt="st3.alt" loading="lazy" /></div>
+        <div class="beat__media"><picture><source media="(max-aspect-ratio: 1/1)" srcset="room-living-m.webp" /><img src="room-living.webp" alt="غرفة معيشة بباب زجاجي على التراس" data-i18n-alt="st3.alt" loading="lazy" /></picture></div>
         <div class="beat__scrim"></div>
         <div class="beat__copy">
           <p class="kicker"><span>03</span><span data-i18n="st5.k">الرابط</span></p>
@@ -170,17 +173,14 @@
           <p data-i18n="st5.p">يفتحه عميلك على أي جهاز، من غير تسجيل، وبعلامتك التجارية.</p>
           <a class="beat__go" href="#doorway"><span data-i18n="beat.doors">جرّب الأبواب بنفسك</span><i aria-hidden="true">→</i></a>
         </div>
-        <div class="phone" aria-hidden="true">
-          <div class="phone__frame">
-            <img class="phone__shot" src="phone-living.webp" alt="" />
-            <div class="phone__notch"></div>
-            <div class="phone__ui">
-              <div class="phone__bar"><span>Apartment 4B</span><span class="phone__pill">360°</span></div>
-              <div class="phone__share">
-                <div class="phone__link"><span>tour.el-nour.eg/4b</span></div>
-                <div class="phone__copy" data-i18n="s3.copy">انسخ الرابط</div>
-              </div>
-            </div>
+        <div class="devices" aria-hidden="true">
+          <div class="dev dev--desk">
+            <div class="dev__bar"><i></i><i></i><i></i><span class="dev__url">tour.el-nour.eg/apartment-4b</span></div>
+            <img src="device-desktop.webp" alt="" />
+          </div>
+          <div class="dev dev--phone">
+            <div class="dev__notch"></div>
+            <img src="device-mobile.webp" alt="" />
           </div>
         </div>
       </article>

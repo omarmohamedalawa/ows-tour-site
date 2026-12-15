@@ -15,12 +15,20 @@ var copyEls = [].slice.call(document.querySelectorAll('.wcopy'));
 var navEls = [].slice.call(document.querySelectorAll('#walk-nav button'));
 
 var SHOTS = [
-  { c: 'room-ext.webp',     d: 'depth-ext.webp',     amp: 0.62, dolly: 0.10 },
-  { c: 'room-living.webp',  d: 'depth-living.webp',  amp: 0.80, dolly: 0.13 },
-  { c: 'room-kitchen.webp', d: 'depth-kitchen.webp', amp: 0.80, dolly: 0.13 },
-  { c: 'room-bed.webp',     d: 'depth-bed.webp',     amp: 0.80, dolly: 0.13 },
-  { c: 'room-hall.webp',    d: 'depth-hall.webp',    amp: 0.74, dolly: 0.14 }
+  { k:'ext',     amp: 0.62, door: [0.47, 0.50], cx: 601 },
+  { k:'living',  amp: 0.80, door: [0.70, 0.50], cx: 501 },
+  { k:'kitchen', amp: 0.80, door: [0.18, 0.48], cx: 534 },
+  { k:'bed',     amp: 0.80, door: [0.18, 0.48], cx: 501 },
+  { k:'hall',    amp: 0.74, door: [0.46, 0.48], cx: 601 }
 ];
+var PORTRAIT = window.matchMedia('(max-aspect-ratio: 1/1)').matches;
+var SRCW = 1672, MOBW = 470;
+SHOTS.forEach(function (s) {
+  s.c = 'room-' + s.k + (PORTRAIT ? '-m' : '') + '.webp';
+  s.d = 'depth-' + s.k + (PORTRAIT ? '-m' : '') + '.webp';
+  s.ta = PORTRAIT ? (MOBW / 941) : (SRCW / 941);
+  s.doorUv = PORTRAIT ? [ (s.door[0] * SRCW - s.cx) / MOBW, s.door[1] ] : [ s.door[0], s.door[1] ];
+});
 var N = SHOTS.length;
 var FOV = 52 * Math.PI / 180;
 var TAN = Math.tan(FOV / 2);
@@ -33,6 +41,8 @@ try { gl = cv.getContext('webgl', { alpha: false, antialias: false, depth: false
              cv.getContext('experimental-webgl'); } catch (e) { gl = null; }
 
 function fallback() {
+  var fb = document.querySelector('.walk__fallback img');
+  if (fb) fb.src = PORTRAIT ? 'room-ext-m.webp' : 'room-ext.webp';
   document.documentElement.classList.add('no-gl');
   if (gl) { try { var l = gl.getExtension('WEBGL_lose_context'); if (l) l.loseContext(); } catch (e) {} }
   gl = null;
@@ -42,7 +52,7 @@ if (!gl) { fallback(); return; }
 var VS = [
   'attribute vec2 aPos;',
   'uniform sampler2D uDepth;',
-  'uniform float uCam, uAmp, uAspect, uTan;',
+  'uniform float uCam, uAmp, uAspect, uTan, uTexAspect;',
   'uniform vec2 uOff;',
   'varying vec2 vUv;',
   'void main(){',
@@ -53,7 +63,9 @@ var VS = [
   '  float z = (d - 0.55) * uAmp * edge;',
   '  float halfH = uTan * uCam;',
   '  float halfW = halfH * uAspect;',
-  '  vec3 p = vec3(aPos.x * halfW * 1.002 + uOff.x, aPos.y * halfH * 1.002 + uOff.y, z);',
+  '  float sx = 1.0, sy = 1.0;',
+  '  if (uTexAspect > uAspect) { sx = uTexAspect / uAspect; } else { sy = uAspect / uTexAspect; }',
+  '  vec3 p = vec3(aPos.x * halfW * sx * 1.002 + uOff.x, aPos.y * halfH * sy * 1.002 + uOff.y, z);',
   '  vec3 rel = p - vec3(0.0, 0.0, uCam);',
   '  float f = 1.0 / uTan;',
   '  gl_Position = vec4(rel.x * f / uAspect, rel.y * f, 0.0, -rel.z);',
@@ -99,7 +111,7 @@ gl.enableVertexAttribArray(aPos);
 gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
 
 var U = {};
-['uDepth','uCam','uAmp','uAspect','uTan','uOff','uTex','uAlpha'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+['uDepth','uCam','uAmp','uAspect','uTan','uTexAspect','uOff','uTex','uAlpha'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
 
 function tex() {
   var t = gl.createTexture();
@@ -169,13 +181,21 @@ function kick() {
 }
 
 function camFor(t, shot) {
-  var e = Math.sin(Math.PI * clamp(t, 0, 1));      /* 0 -> 1 -> 0 : in and back out */
-  var ee = e * e * (3 - 2 * e) * 0.35 + e * 0.65;  /* a touch of ease on the ends */
+  t = clamp(t, 0, 1);
+  var a = smooth(0.0, 0.55, t);
+  var b = smooth(0.55, 1.0, t);
+  var dolly = 0.045 * a + 0.34 * b;
+  var land = 1 - smooth(0.0, 0.16, t);
+  dolly += 0.26 * land;
+  var cam = BASE * (1 - dolly);
+  var du = (shot.doorUv[0] - 0.5), dv = (0.5 - shot.doorUv[1]);
+  var halfH = TAN * cam, halfW = halfH * (W / H);
+  var k = 0.85 * b;
   return {
-    cam: BASE * (1 - shot.dolly * ee),
-    amp: shot.amp * (0.45 + 0.55 * ee),
-    ox: 0.026 * ee * (shot._i % 2 ? -1 : 1),
-    oy: -0.018 * ee
+    cam: cam,
+    amp: shot.amp * (0.5 + 0.5 * a),
+    ox: -du * 2 * halfW * k + 0.02 * a,
+    oy: -dv * 2 * halfH * k
   };
 }
 
@@ -183,6 +203,7 @@ function drawShot(i, alpha, t) {
   var s = SHOTS[i];
   if (!s.ok || alpha <= 0.002) return;
   var c = camFor(t, s);
+  gl.uniform1f(U.uTexAspect, s.ta);
   gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, s.tc);
   gl.uniform1i(U.uTex, 0);
   gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, s.td);
