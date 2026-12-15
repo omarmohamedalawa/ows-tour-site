@@ -766,3 +766,19 @@ html,body{overflow-x:clip!important;max-width:100%!important}
 /* the mono stack has no Arabic face: put the Arabic face first so Arabic glyphs join,
    Latin digits still fall through to the mono face */
 .kicker,.glasscard__k{font-family:PlexAr,var(--mono)!important;letter-spacing:normal!important}
+
+/* ===== door paints again, white-label matches the beats, plan glow off, currency on its own row ===== */
+.door__media{z-index:0!important}
+.door__copy,.door__panel,.door__hint{position:relative!important;z-index:1!important}
+.white.band{display:block!important;min-height:0!important;padding:0!important;overflow:visible!important;isolation:auto!important}
+.white.band .band__media{position:relative!important;inset:auto!important;z-index:0!important;width:100%!important;max-width:100%!important;height:auto!important;aspect-ratio:16/9!important;overflow:hidden;background:#08080a}
+.white.band .band__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;filter:none!important}
+.white.band .band__scrim{display:none!important}
+.white.band .white__head{max-width:none!important;margin:0!important;text-align:start!important;padding:20px 18px 8px!important;background:var(--ground-2)!important}
+.white.band .white__head h2{color:#e9e6df!important}
+.white.band .white__head p{color:rgba(233,230,223,.82)!important;margin-inline:0!important;max-width:46ch}
+.white.band .num{color:rgba(236,232,225,.45)!important;-webkit-text-stroke:0!important}
+.white.band .white__stage,.white.band .white__ctrl{position:relative;z-index:1}
+.plan .btn,.plan .btn--gold,.plan .btn--gold:hover{box-shadow:none!important}
+.plans__head{display:block!important}
+.plans__head .cur{display:inline-flex!important;margin-top:12px!important}
