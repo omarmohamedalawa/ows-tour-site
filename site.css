@@ -521,6 +521,7 @@ html[dir="rtl"] .beat__go:hover i{transform:scaleX(-1) translateX(3px)}
 .band .kicker span:first-child{color:rgba(244,240,232,.5)}
 
 /* how: glass step cards on the band */
+.how.band{justify-content:center}
 .how.band .how__steps{border-top:0;padding-top:0;gap:clamp(12px,1.6vw,20px)}
 .how.band .how__steps li{background:rgba(12,12,16,.42);border:1px solid rgba(255,255,255,.14);border-radius:16px;
   padding:20px 18px;backdrop-filter:blur(16px) saturate(120%)}
