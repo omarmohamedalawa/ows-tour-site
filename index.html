@@ -131,38 +131,34 @@
   <!-- ============ doorway: a working walk ============ -->
   <section class="door" id="doorway">
     <div class="door__media" id="door-media">
-      <!-- the site's own VR render set (four rooms). Markers are measured on these
-           images; they are not derived from the Tour Studio tour. -->
-      <img class="door__img is-on" data-room="entry" src="room-ext.webp" alt="فيلا حديثة عند الغروب، الباب الزجاجي على التراس" data-i18n-alt="st1.alt" />
+      <!-- the site's own VR render set. room-ext, room-living, room-kitchen and
+           room-bed are the original renders; room-hall and room-bath were
+           generated in the same style and are declared in app.js. Markers are
+           measured on these images, not derived from the Tour Studio tour. -->
+      <img class="door__img is-on" data-room="out" src="room-ext.webp" alt="فيلا حديثة عند الغروب، الباب الزجاجي على التراس" data-i18n-alt="st1.alt" />
       <img class="door__img" data-room="living" src="room-living.webp" alt="غرفة معيشة بباب زجاجي على التراس" data-i18n-alt="st3.alt" loading="lazy" />
+      <img class="door__img" data-room="hall" src="room-hall2.webp" alt="ممر بثلاث أبواب" data-i18n-alt="door.altHall" loading="lazy" />
       <img class="door__img" data-room="kitchen" src="room-kitchen.webp" alt="مطبخ حديث" data-i18n-alt="st1.alt" loading="lazy" />
       <img class="door__img" data-room="bed" src="room-bed.webp" alt="غرفة نوم بباب خشب مفتوح" data-i18n-alt="st2.alt" loading="lazy" />
+      <img class="door__img" data-room="bath" src="room-bath.webp" alt="حمام بباب خشب مفتوح على الممر" data-i18n-alt="door.altBath" loading="lazy" />
     </div>
     <div class="door__scrim"></div>
+    <div class="door__hots" id="door-hots"></div>
 
     <div class="door__copy">
       <span class="num" aria-hidden="true">04</span>
       <p class="kicker"><span data-i18n="door.kicker">الأبواب</span></p>
       <h2 data-i18n="door.h">القرار الحقيقي هو الباب: يودّي فين؟</h2>
-      <p data-i18n="door.p">اضغط العلامة على الباب وهتعدّي للغرفة اللي وراه. كل باب مربوط بغرفته، والجولة بتبقى مشهد متصل.</p>
-      <p class="door__now"><span data-i18n="door.in">إنت دلوقتي في</span> <b id="door-current" data-i18n="room.entry">المدخل</b></p>
+      <p data-i18n="door.p">كل باب في الرندر له علامة، وكل علامة مربوطة بالغرفة اللي ورا الباب. من هنا الجولة بتبقى مشهد متصل، مش صور متفرقة.</p>
+      <p class="door__now"><span data-i18n="door.in">إنت دلوقتي في</span> <b id="door-current" data-i18n="room.out">الخارج</b></p>
     </div>
 
     <div class="door__panel">
-      <p class="door__q" data-i18n="door.q">هذا الباب يودّي فين؟</p>
-      <div class="door__opts" id="door-opts">
-        <button type="button" data-room="entry" class="opt is-on" data-i18n="room.entry">المدخل</button>
-        <button type="button" data-room="living" class="opt" data-i18n="room.living">غرفة المعيشة</button>
-        <button type="button" data-room="kitchen" class="opt" data-i18n="room.kitchen">المطبخ</button>
-        <button type="button" data-room="bed" class="opt" data-i18n="room.bed">غرفة النوم</button>
-      </div>
-      <p class="door__state"><span data-i18n="door.now">الباب ده بيودّي إلى</span> <b id="door-to" data-i18n="room.living">غرفة المعيشة</b></p>
+      <p class="door__q" data-i18n="door.q">الأبواب المتاحة من هنا</p>
+      <div class="door__opts" id="door-opts"></div>
+      <p class="door__state"><span data-i18n="door.now">من هنا توصل إلى</span> <b id="door-to"></b></p>
     </div>
 
-    <button class="hotspot" id="door-hotspot" type="button" aria-label="Doorway">
-      <span class="hotspot__ring"></span><span class="hotspot__dot"></span>
-      <span class="hotspot__label" id="door-label" data-i18n="room.living">غرفة المعيشة</span>
-    </button>
     <p class="door__hint" data-i18n="door.hint">اضغط الباب</p>
   </section>
 

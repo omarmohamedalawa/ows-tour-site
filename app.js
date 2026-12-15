@@ -58,17 +58,21 @@ var T = {
   'door.kicker': ['الأبواب', 'Doorways'],
   'door.h': ['القرار الحقيقي هو الباب: يودّي فين؟', 'The real decision is the doorway: where does it lead?'],
   'door.p': ['تحط علامة على كل باب في الرندر، وتختار الغرفة اللي وراه. من هنا الجولة بتبقى مشهد متصل، مش صور متفرقة.', 'Drop a marker on each doorway in the render and choose the room behind it. That is what turns separate images into one continuous scene.'],
-  'door.q': ['هذا الباب يودّي فين؟', 'Where does this doorway lead?'],
+  'door.q': ['الأبواب المتاحة من هنا', 'Doors available from here'],
   'door.opt1': ['غرفة المعيشة', 'Living room'],
   'door.opt2': ['المطبخ', 'Kitchen'],
   'door.opt3': ['غرفة النوم', 'Bedroom'],
-  'door.now': ['الباب دلوقتي بيودّي إلى', 'This doorway currently leads to'],
+  'door.now': ['من هنا توصل إلى', 'From here you can reach'],
   'door.hint': ['اضغط الباب', 'Tap the doorway'],
   'room.entry': ['المدخل', 'Entry'],
   'room.living': ['غرفة المعيشة', 'Living room'],
   'room.kitchen': ['المطبخ', 'Kitchen'],
   'room.bed': ['غرفة النوم', 'Bedroom'],
   'room.out': ['الخارج', 'Outside'],
+  'room.hall': ['الممر', 'Hallway'],
+  'room.bath': ['الحمام', 'Bathroom'],
+  'door.altHall': ['ممر بثلاث أبواب خشب وزجاج', 'A hallway with timber and glass doors'],
+  'door.altBath': ['حمام بباب خشب مفتوح على الممر', 'A bathroom with an open timber door onto the corridor'],
   'door.in': ['إنت دلوقتي في', 'You are in'],
   'beat.go': ['ادخل أول غرفة', 'Enter the first room'],
   'beat.next': ['امشي للغرفة اللي بعدها', 'Walk into the next room'],
@@ -300,32 +304,68 @@ function storyFrame() {
 }
 
 /* ---------------------------------------------------------------- doorway tour */
-/* Doorways section. These are the site's own four VR renders (room-ext,
-   room-living, room-kitchen, room-bed). The site and the Tour Studio tour are
-   two separate things; this section does not read the tour record.
-   `hot` is the ring position measured on that image, as a percentage of the
-   image's width and height. `to` is the label shown, `go` is the room the tap
-   lands in (they differ where the label is not itself a room in the panel).
-   The walk is outside -> living room -> kitchen -> outside:
-     entry   the villa exterior, ring on the lit glass slider into the living room
-     living  the glazed wall onto the pool terrace. There is no interior corridor
-             opening in this render; the ring is on the glazing because the
-             terrace it opens onto is the real connection to the kitchen, which
-             the exterior render shows sitting in the next bay along that terrace.
-             "Kitchen" here is a plausible reading, not a fact.
-     kitchen the corridor opening at the left, whose far end is a glazed door onto
-             the garden - the way out
-     bed     the open timber door on the left, onto the hall corridor - also the
-             way out. Kept as a fourth button, not part of the loop.
-   If a render is replaced, re-measure these against the new image. */
+/* Doorways section: a map, not a single path. Each room has a list of the doors
+   that are actually visible in its own render, and each door carries its own
+   position, its own label and its own destination.
+   Images: room-ext, room-living, room-kitchen and room-bed are the site's own
+   original VR renders. room-hall and room-bath (the hallway and the bathroom)
+   were GENERATED with an image model from the originals as references, to match
+   the set's dusk lighting, concrete and timber palette, camera height and 16:9
+   framing. They are not photographs and they are not part of the Tour Studio
+   tour record.
+   `hot` is measured on the rendered image, as a percentage of that image's width
+   and height, and every ring sits on a door that is visible in its own frame.
+   Two labels are inferences rather than facts, because a closed or glazed door
+   cannot be seen through: the hallway's centre door is labelled kitchen, and the
+   living room's second opening is labelled hallway. Everything else is visible
+   through its door (living room and bedroom from the hallway, the bedroom from
+   the bathroom).
+   The map: outside <-> living room, living room <-> hallway, hallway -> kitchen,
+   bedroom or bathroom, kitchen -> hallway, bathroom -> bedroom. */
 var ROOMS = {
-  entry:   { to: 'living',  go: 'living',  hot: [37, 36] },
-  living:  { to: 'kitchen', go: 'kitchen', hot: [62, 35] },
-  kitchen: { to: 'out',     go: 'entry',   hot: [12, 36] },
-  bed:     { to: 'out',     go: 'entry',   hot: [10, 34] }
+  out:     { hots: [{ to: 'living',  hot: [37, 36] }] },
+  living:  { hots: [{ to: 'hall',    hot: [43, 25] },
+                    { to: 'out',     hot: [62, 35] }] },
+  hall:    { hots: [{ to: 'living',  hot: [20.5, 40] },
+                    { to: 'kitchen', hot: [42, 39] },
+                    { to: 'bed',     hot: [62, 40] },
+                    { to: 'bath',    hot: [82, 39] }] },
+  kitchen: { hots: [{ to: 'hall',    hot: [12, 36] }] },
+  bed:     { hots: [{ to: 'hall',    hot: [10, 34] }] },
+  bath:    { hots: [{ to: 'bed',     hot: [13, 42] }] }
 };
-var currentRoom = 'entry';
+var currentRoom = 'out';
 function roomLabel(room) { return T['room.' + room][lang === 'en' ? 1 : 0]; }
+
+/* one marker and one panel button per door in the room the visitor stands in */
+function buildDoorUI() {
+  var hots = ROOMS[currentRoom].hots, box = $('#door-hots'), opts = $('#door-opts'), names = [];
+  if (box) {
+    box.innerHTML = '';
+    hots.forEach(function (h, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'hotspot'; b.setAttribute('data-hot', i);
+      b.setAttribute('aria-label', roomLabel(h.to));
+      b.innerHTML = '<span class="hotspot__ring"></span><span class="hotspot__dot"></span>' +
+                    '<span class="hotspot__label"></span>';
+      b.querySelector('.hotspot__label').textContent = roomLabel(h.to);
+      b.addEventListener('click', function () { setDoorRoom(h.to, true); });
+      box.appendChild(b);
+    });
+  }
+  if (opts) {
+    opts.innerHTML = '';
+    hots.forEach(function (h) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.setAttribute('data-to', h.to);
+      b.textContent = roomLabel(h.to);
+      b.addEventListener('click', function () { setDoorRoom(h.to, true); });
+      opts.appendChild(b);
+      names.push(roomLabel(h.to));
+    });
+  }
+  setText($('#door-to'), names.join(lang === 'en' ? ', ' : '، '));
+}
 
 function setDoorRoom(room, animate) {
   if (!ROOMS[room]) return;
@@ -338,25 +378,20 @@ function setDoorRoom(room, animate) {
     media.classList.add('is-walking');
     setTimeout(function () { media.classList.remove('is-walking'); }, 700);
   }
-  var cfg = ROOMS[room], hot = $('#door-hotspot');
-  placeHot();
-  setTimeout(placeHot, 60);
-  setTimeout(placeHot, 720);
+  buildDoorUI();
+  placeHots();
+  setTimeout(placeHots, 60);
+  setTimeout(placeHots, 720);
   setText($('#door-current'), roomLabel(room));
-  setText($('#door-to'), roomLabel(cfg.to));
-  setText($('#door-label'), roomLabel(cfg.to));
-  hot.setAttribute('aria-label', roomLabel(cfg.to));
-  $$('#door-opts .opt').forEach(function (b) {
-    b.classList.toggle('is-on', b.getAttribute('data-room') === room);
-  });
 }
 
-/* the marker is measured on the photograph itself, not on the section, so it
-   stays on the door panel at every viewport, in both directions */
-function placeHot() {
-  var hot = $('#door-hotspot'), media = $('#door-media'), sec = document.querySelector('.door');
+/* markers are measured on the photograph itself, so they stay on their doors at
+   every viewport and in both directions */
+function placeHots() {
+  var media = $('#door-media'), sec = document.querySelector('.door');
   var img = document.querySelector('.door__img.is-on');
-  if (!hot || !media || !sec || !img) return;
+  var box = $('#door-hots');
+  if (!media || !sec || !img || !box) return;
   var iw = img.naturalWidth, ih = img.naturalHeight;
   if (!iw || !ih) return;
   var mr = media.getBoundingClientRect(), sr = sec.getBoundingClientRect();
@@ -367,29 +402,27 @@ function placeHot() {
   if (isNaN(fy)) fy = .36;
   var s = Math.max(mr.width / iw, mr.height / ih);
   var pw = iw * s, ph = ih * s;
-  var hx = (ROOMS[currentRoom].hot[0] || 50) / 100, hy = (ROOMS[currentRoom].hot[1] || 50) / 100;
-  hot.style.left = ((mr.left - sr.left) + (mr.width - pw) * fx + hx * pw) + 'px';
-  hot.style.top = ((mr.top - sr.top) + (mr.height - ph) * fy + hy * ph) + 'px';
-  var lab = document.getElementById('door-label');
-  if (lab) {
-    var lr = lab.getBoundingClientRect();
-    hot.classList.toggle('is-edge', lr.right > window.innerWidth - 6);
-  }
+  var hots = ROOMS[currentRoom].hots;
+  $$('#door-hots .hotspot').forEach(function (el, i) {
+    var h = hots[i]; if (!h) return;
+    var hx = h.hot[0] / 100, hy = h.hot[1] / 100;
+    el.style.left = ((mr.left - sr.left) + (mr.width - pw) * fx + hx * pw) + 'px';
+    el.style.top = ((mr.top - sr.top) + (mr.height - ph) * fy + hy * ph) + 'px';
+    var lab = el.querySelector('.hotspot__label');
+    if (lab) {
+      var lr = lab.getBoundingClientRect();
+      el.classList.toggle('is-edge', lr.right > window.innerWidth - 6);
+    }
+  });
 }
 $$('.door__img').forEach(function (img) {
   if (img.complete) return;
-  img.addEventListener('load', placeHot);
+  img.addEventListener('load', placeHots);
 });
-window.addEventListener('resize', placeHot);
-window.addEventListener('load', placeHot);
-placeHot();
-
-$$('#door-opts .opt').forEach(function (b) {
-  b.addEventListener('click', function () { setDoorRoom(b.getAttribute('data-room'), true); });
-});
-($('#door-hotspot')||{addEventListener:function(){}}).addEventListener('click', function () {
-  setDoorRoom(ROOMS[currentRoom].go, true);
-});
+window.addEventListener('resize', placeHots);
+window.addEventListener('load', placeHots);
+buildDoorUI();
+placeHots();
 
 /* story: tap to walk, in step with scrolling */
 $$('[data-goto]').forEach(function (el) {
