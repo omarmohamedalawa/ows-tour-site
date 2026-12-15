@@ -184,10 +184,10 @@ try {
 } catch (e) {}
 
 var BRANDS = [
-  { logo: ['النور', 'EN'], name: ['النور للتشطيبات', 'El Nour Interiors'], tag: ['تشطيبات وديكور', 'Fit-out and décor'],
-    url: 'tour.el-nour.eg/apartment-4b', credit: ['النور للتشطيبات', 'El Nour Interiors'], color: ['#e0a45a', '#e0a45a'] },
-  { logo: ['الأثر', 'DA'], name: ['دار الأثر', 'Dar El Athar'], tag: ['تطوير عقاري', 'Property developer'],
-    url: 'tour.dar-elathar.eg/villa-12', credit: ['دار الأثر', 'Dar El Athar'], color: ['#8fb3a6', '#8fb3a6'] }
+  { logo: ['رواق', 'RQ'], name: ['رواق ستوديو', 'Riwaq Studio'], tag: ['تصميم داخلي وتنفيذ', 'Interior design and fit-out'],
+    url: 'riwaq.eg/apartment-4b', credit: ['رواق ستوديو', 'Riwaq Studio'], color: ['#e0a45a', '#e0a45a'] },
+  { logo: ['نواة', 'NW'], name: ['نواة للتطوير', 'Nawa Development'], tag: ['تطوير عقاري', 'Property development'],
+    url: 'nawa.eg/villa-12', credit: ['نواة للتطوير', 'Nawa Development'], color: ['#8fb3a6', '#8fb3a6'] }
 ];
 var brandIdx = 0;
 
