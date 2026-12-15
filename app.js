@@ -18,6 +18,7 @@ var T = {
   'nav.white': ['بعلامتك', 'White label'],
   'nav.plans': ['الأسعار', 'Pricing'],
   'cta.open': ['افتح الجولة', 'Open the tour'],
+  'cta.account': ['الحساب', 'Account'],
   'cta.open2': ['افتح جولة حقيقية', 'Open a real tour'],
   'cta.plans': ['شوف الأسعار', 'See pricing'],
   'hero.eyebrow': ['OWS TOUR · جولات ٣٦٠° للعقارات', 'OWS TOUR · 360° walkthroughs for property'],

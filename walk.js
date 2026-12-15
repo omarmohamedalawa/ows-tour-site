@@ -15,11 +15,11 @@ var copyEls = [].slice.call(document.querySelectorAll('.wcopy'));
 var navEls = [].slice.call(document.querySelectorAll('#walk-nav button'));
 
 var SHOTS = [
-  { k:'ext',     amp: 0.62, door: [0.47, 0.50], cx: 601 },
-  { k:'living',  amp: 0.80, door: [0.70, 0.50], cx: 501 },
-  { k:'kitchen', amp: 0.80, door: [0.18, 0.48], cx: 534 },
-  { k:'bed',     amp: 0.80, door: [0.18, 0.48], cx: 501 },
-  { k:'hall',    amp: 0.74, door: [0.46, 0.48], cx: 601 }
+  { k:'ext',     amp: 0.58, push: 0.45, door: [0.47, 0.50], cx: 601 },
+  { k:'living',  amp: 0.72, push: 0.55, door: [0.70, 0.50], cx: 501 },
+  { k:'kitchen', amp: 0.72, push: 0.55, door: [0.18, 0.48], cx: 534 },
+  { k:'bed',     amp: 0.72, push: 0.55, door: [0.18, 0.48], cx: 501 },
+  { k:'hall',    amp: 0.68, push: 0.50, door: [0.46, 0.48], cx: 601 }
 ];
 var PORTRAIT = window.matchMedia('(max-aspect-ratio: 1/1)').matches;
 var SRCW = 1672, MOBW = 470;
@@ -180,29 +180,31 @@ function kick() {
   requestAnimationFrame(frame);
 }
 
-function camFor(t, shot) {
+function camFor(t, shot, prevPush) {
   t = clamp(t, 0, 1);
   var a = smooth(0.0, 0.55, t);
-  var b = smooth(0.55, 1.0, t);
-  var dolly = 0.045 * a + 0.34 * b;
-  var land = 1 - smooth(0.0, 0.16, t);
-  dolly += 0.26 * land;
+  var b = smooth(0.42, 1.0, t);
+  var settle = smooth(0.0, 0.42, t);
+  var enter = prevPush + (0.03 - prevPush) * settle;
+  var dolly = enter + (shot.push - enter) * b;
   var cam = BASE * (1 - dolly);
   var du = (shot.doorUv[0] - 0.5), dv = (0.5 - shot.doorUv[1]);
   var halfH = TAN * cam, halfW = halfH * (W / H);
-  var k = 0.85 * b;
+  var k = smooth(0.5, 1.0, t);
+  var pan = Math.sin(Math.PI * a) * 0.030 * (shot._i % 2 ? 1 : -1);
+  var whip = smooth(0.86, 1.0, t);
   return {
     cam: cam,
-    amp: shot.amp * (0.5 + 0.5 * a),
-    ox: -du * 2 * halfW * k + 0.02 * a,
-    oy: -dv * 2 * halfH * k
+    amp: shot.amp,
+    ox: -du * 2 * halfW * k + pan + whip * 0.16 * (du >= 0 ? 1 : -1),
+    oy: -dv * 2 * halfH * k + whip * 0.05
   };
 }
 
 function drawShot(i, alpha, t) {
   var s = SHOTS[i];
   if (!s.ok || alpha <= 0.002) return;
-  var c = camFor(t, s);
+  var c = camFor(t, s, i > 0 ? SHOTS[i - 1].push : 0);
   gl.uniform1f(U.uTexAspect, s.ta);
   gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, s.tc);
   gl.uniform1i(U.uTex, 0);
@@ -220,7 +222,7 @@ function drawShot(i, alpha, t) {
 function frame() {
   running = false;
   var diff = target - cur;
-  if (Math.abs(diff) < 0.00035) { cur = target; } else { cur += diff * 0.16; }
+  cur = target;
   var p = cur;
   var f = p * N;
   var i = Math.min(Math.floor(f), N - 1);
@@ -233,7 +235,7 @@ function frame() {
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     drawShot(i, 1, t);
-    if (t > 0.88 && i + 1 < N) drawShot(i + 1, smooth(0.88, 1.0, t), 0);
+    if (t > 0.90 && i + 1 < N) drawShot(i + 1, smooth(0.90, 1.0, t), 0);
   }
 
   /* copy + nav */
