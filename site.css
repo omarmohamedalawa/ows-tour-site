@@ -749,7 +749,7 @@ html[dir="rtl"] .seg button,html[dir="rtl"] .top__nav a,html[dir="rtl"] .btn{let
   background:rgba(236,232,225,.55)!important;background-image:none!important}
 .plan,.plan--hero{box-shadow:none!important}
 .door{display:block!important;min-height:0!important;padding:0!important;overflow:visible!important;isolation:auto!important;background:var(--ground)!important}
-.door__media{position:relative!important;inset:auto!important;aspect-ratio:16/9!important;overflow:hidden}
+.door__media{position:relative!important;inset:auto!important;height:auto!important;width:100%!important;max-width:100%!important;aspect-ratio:16/9!important;overflow:hidden}
 .door__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
 .door__scrim{display:none!important}
 .door__copy{position:relative!important;max-width:none!important;padding:20px 18px 8px!important;background:var(--ground)!important;color:#e9e6df!important}
@@ -761,3 +761,5 @@ html[dir="rtl"] .seg button,html[dir="rtl"] .top__nav a,html[dir="rtl"] .btn{let
   margin:0 18px 24px!important;padding:0!important;background:transparent!important;border:0!important;
   color:rgba(233,230,223,.7)!important;font-size:13px!important}
 .kicker{font-size:13px!important;line-height:1.5!important}
+/* overflow guard: nothing may create horizontal panning on phones */
+html,body{overflow-x:clip!important;max-width:100%!important}
