@@ -299,11 +299,20 @@ function storyFrame() {
 }
 
 /* ---------------------------------------------------------------- doorway tour */
+/* Doorways section. Single source of truth is the live Tour Studio tour
+   r8zaheic ("Courtyard Villa", Supabase table `tours`, data.rooms / data.hotspots).
+   Its three rooms are Exterior (6-entrance-2560), Living Room (7-living-room-2560)
+   and Kitchen (2-kitchen); the images here are those files, resized to 1600x800.
+   `hot` is the door position as a fraction of the source image, measured on the
+   rendered frame. It is derived from the tour hotspot yaw/pitch with
+   f = 0.5 + (yaw - room.view)/360, then nudged onto the door panel because the
+   stored yaws do not sit exactly on the doors in the flat equirect crop
+   (the kitchen's stored yaw is about 35 degrees off its own door).
+   Update this table, and the three images, when the tour changes. */
 var ROOMS = {
-  entry:   { to: 'living',  hot: [46, 40] },
-  living:  { to: 'kitchen', hot: [71, 42] },
-  kitchen: { to: 'bed',     hot: [17, 40] },
-  bed:     { to: 'living',  hot: [17, 45] }
+  entry:   { to: 'living',  hot: [50.0, 45.6] },
+  living:  { to: 'kitchen', hot: [50.0, 46.6] },
+  kitchen: { to: 'living',  hot: [85.8, 43.3] }
 };
 var currentRoom = 'entry';
 function roomLabel(room) { return T['room.' + room][lang === 'en' ? 1 : 0]; }
@@ -321,6 +330,8 @@ function setDoorRoom(room, animate) {
   }
   var cfg = ROOMS[room], hot = $('#door-hotspot');
   placeHot();
+  setTimeout(placeHot, 60);
+  setTimeout(placeHot, 720);
   setText($('#door-current'), roomLabel(room));
   setText($('#door-to'), roomLabel(cfg.to));
   setText($('#door-label'), roomLabel(cfg.to));
@@ -349,6 +360,11 @@ function placeHot() {
   var hx = (ROOMS[currentRoom].hot[0] || 50) / 100, hy = (ROOMS[currentRoom].hot[1] || 50) / 100;
   hot.style.left = ((mr.left - sr.left) + (mr.width - pw) * fx + hx * pw) + 'px';
   hot.style.top = ((mr.top - sr.top) + (mr.height - ph) * fy + hy * ph) + 'px';
+  var lab = document.getElementById('door-label');
+  if (lab) {
+    var lr = lab.getBoundingClientRect();
+    hot.classList.toggle('is-edge', lr.right > window.innerWidth - 6);
+  }
 }
 $$('.door__img').forEach(function (img) {
   if (img.complete) return;

@@ -808,3 +808,6 @@ html,body{overflow-x:clip!important;max-width:100%!important}
   .top__end .icobtn{width:44px;min-width:44px}
   .top__end .lang{min-width:46px;padding:0 12px}
 }
+
+/* a door near the frame edge keeps its label inside the frame */
+.hotspot.is-edge .hotspot__label{left:auto;right:0}
