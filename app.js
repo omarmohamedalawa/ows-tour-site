@@ -68,6 +68,7 @@ var T = {
   'room.living': ['غرفة المعيشة', 'Living room'],
   'room.kitchen': ['المطبخ', 'Kitchen'],
   'room.bed': ['غرفة النوم', 'Bedroom'],
+  'room.out': ['الخارج', 'Outside'],
   'door.in': ['إنت دلوقتي في', 'You are in'],
   'beat.go': ['ادخل أول غرفة', 'Enter the first room'],
   'beat.next': ['امشي للغرفة اللي بعدها', 'Walk into the next room'],
@@ -299,23 +300,29 @@ function storyFrame() {
 }
 
 /* ---------------------------------------------------------------- doorway tour */
-/* Doorways section. These are the site's own four VR renders (room-hall,
-   room-living, room-kitchen, room-bed) - the site and the Tour Studio tour are
-   two separate things and this section does not read the tour record.
-   `hot` is the door position measured by eye on the rendered image, as a
-   percentage of that image's width and height. Each value sits on a door that
-   is visible in its own frame:
-     entry   the villa exterior at dusk, ring on the wide glass slider into the
-             living room
-     living  the glass wall onto the pool terrace             -> back outside
-     kitchen the corridor opening at the left                 -> back to the entrance
-     bed     the open timber door on the left                 -> back to the entrance
+/* Doorways section. These are the site's own four VR renders (room-ext,
+   room-living, room-kitchen, room-bed). The site and the Tour Studio tour are
+   two separate things; this section does not read the tour record.
+   `hot` is the ring position measured on that image, as a percentage of the
+   image's width and height. `to` is the label shown, `go` is the room the tap
+   lands in (they differ where the label is not itself a room in the panel).
+   The walk is outside -> living room -> kitchen -> outside:
+     entry   the villa exterior, ring on the lit glass slider into the living room
+     living  the glazed wall onto the pool terrace. There is no interior corridor
+             opening in this render; the ring is on the glazing because the
+             terrace it opens onto is the real connection to the kitchen, which
+             the exterior render shows sitting in the next bay along that terrace.
+             "Kitchen" here is a plausible reading, not a fact.
+     kitchen the corridor opening at the left, whose far end is a glazed door onto
+             the garden - the way out
+     bed     the open timber door on the left, onto the hall corridor - also the
+             way out. Kept as a fourth button, not part of the loop.
    If a render is replaced, re-measure these against the new image. */
 var ROOMS = {
-  entry:   { to: 'living', hot: [37, 36] },
-  living:  { to: 'entry',  hot: [62, 35] },
-  kitchen: { to: 'entry',  hot: [12, 36] },
-  bed:     { to: 'entry',  hot: [10, 34] }
+  entry:   { to: 'living',  go: 'living',  hot: [37, 36] },
+  living:  { to: 'kitchen', go: 'kitchen', hot: [62, 35] },
+  kitchen: { to: 'out',     go: 'entry',   hot: [12, 36] },
+  bed:     { to: 'out',     go: 'entry',   hot: [10, 34] }
 };
 var currentRoom = 'entry';
 function roomLabel(room) { return T['room.' + room][lang === 'en' ? 1 : 0]; }
@@ -381,7 +388,7 @@ $$('#door-opts .opt').forEach(function (b) {
   b.addEventListener('click', function () { setDoorRoom(b.getAttribute('data-room'), true); });
 });
 ($('#door-hotspot')||{addEventListener:function(){}}).addEventListener('click', function () {
-  setDoorRoom(ROOMS[currentRoom].to, true);
+  setDoorRoom(ROOMS[currentRoom].go, true);
 });
 
 /* story: tap to walk, in step with scrolling */
