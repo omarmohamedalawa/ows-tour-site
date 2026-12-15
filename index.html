@@ -217,9 +217,12 @@
         <p class="kicker"><span data-i18n="plans.kicker">الأسعار</span></p>
         <h2 data-i18n="plans.h">اختار على قد شغلك.</h2>
       </div>
-      <div class="cur" id="cur">
-        <button type="button" class="is-on" data-cur="egp">EGP</button>
-        <button type="button" data-cur="usd">USD</button>
+      <div class="currow">
+        <span class="cur__label" data-i18n="cur.label">العملة</span>
+        <div class="cur" id="cur">
+          <button type="button" class="is-on" data-cur="egp" aria-pressed="true">EGP</button>
+          <button type="button" data-cur="usd" aria-pressed="false">USD</button>
+        </div>
       </div>
     </div>
 
@@ -284,7 +287,7 @@
       <div class="payper__price"><b class="p-egp" dir="ltr">1,000 – 2,000</b><b class="p-usd" dir="ltr">$20 – $40</b><span class="plan__cur payper__cur" data-i18n="plan.cur">ج.م</span><span data-i18n="pay.unit">للجولة</span></div>
     </div>
 
-    <p class="plans__note" data-i18n="plans.note">الأسعار بالجنيه المصري (ج.م) شهريًا. الدولار على 50 ج.م.</p>
+    <p class="plans__note"><span class="p-egp" data-i18n="plans.note">الأسعار بالجنيه المصري (ج.م) شهريًا. الدولار على 50 ج.م.</span><span class="p-usd" data-i18n="plans.noteUsd">الأسعار بالدولار شهريًا. الدولار على 50 ج.م.</span></p>
   </section>
 </main>
 

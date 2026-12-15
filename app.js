@@ -155,6 +155,8 @@ var T = {
   'pay.p': ['من غير اشتراك. تدفع للجولة الواحدة وتسيبها منشورة.', 'No subscription. Pay for one tour and leave it published.'],
   'pay.unit': ['للجولة', 'per tour'],
   'plans.note': ['الأسعار بالجنيه المصري (ج.م) شهريًا. الدولار على 50 ج.م.', 'Prices are monthly in Egyptian pounds (EGP). One dollar is EGP 50.'],
+  'plans.noteUsd': ['الأسعار بالدولار شهريًا. الدولار على 50 ج.م.', 'Prices are monthly in US dollars. One dollar is EGP 50.'],
+  'cur.label': ['العملة', 'Currency'],
   'foot.tag': ['جولات ٣٦٠° للعقارات، من رندر واحد لرابط يفتحه عميلك.', '360° property walkthroughs, from one render to a link your client opens.'],
   'foot.c1': ['المنتج', 'Product'],
   'foot.c2': ['OWS', 'OWS'],
@@ -498,7 +500,10 @@ $$('#cur button').forEach(function (b) {
   b.addEventListener('click', function () {
     var cur = b.getAttribute('data-cur');
     document.documentElement.setAttribute('data-cur', cur);
-    $$('#cur button').forEach(function (x) { x.classList.toggle('is-on', x === b); });
+    $$('#cur button').forEach(function (x) {
+      x.classList.toggle('is-on', x === b);
+      x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+    });
   });
 });
 

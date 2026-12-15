@@ -632,7 +632,6 @@ html[dir="ltr"] .top__nav{direction:ltr}
 body{background:var(--ground)!important;color:#e9e6df}
 .hero,.story,.door,.white.band,.how.band,.plans,.foot{background:var(--ground)!important}
 .white.band,.how.band,.plans{background:var(--ground-2)!important}
-section+section,footer{border-top:1px solid var(--hair)!important}
 section{padding-top:clamp(38px,7vw,64px)!important;padding-bottom:clamp(38px,7vw,64px)!important}
 .plans{padding-top:clamp(38px,7vw,64px)!important}
 .foot{padding-top:34px!important;padding-bottom:34px!important}
@@ -776,7 +775,12 @@ html,body{overflow-x:clip!important;max-width:100%!important}
 .white.band .white__stage,.white.band .white__ctrl{position:relative;z-index:1}
 .plan .btn,.plan .btn--gold,.plan .btn--gold:hover{box-shadow:none!important}
 .plans__head{display:block!important}
-.plans__head .cur{display:inline-flex!important;margin-top:12px!important}
+.currow{display:flex;align-items:center;gap:10px;margin-top:12px}
+.cur__label{font-size:12px;color:var(--dim);letter-spacing:.02em}
+.plans__note .p-usd{display:none}
+html[data-cur="usd"] .plans__note .p-egp{display:none}
+html[data-cur="usd"] .plans__note .p-usd{display:inline}
+.plans__head .cur{display:inline-flex!important;margin-top:0!important}
 
 /* ===== one type system, one motion scale ===== */
 :root{
