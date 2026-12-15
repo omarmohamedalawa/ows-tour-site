@@ -811,3 +811,4 @@ html,body{overflow-x:clip!important;max-width:100%!important}
 
 /* a door near the frame edge keeps its label inside the frame */
 .hotspot.is-edge .hotspot__label{left:auto;right:0}
+

@@ -131,11 +131,12 @@
   <!-- ============ doorway: a working walk ============ -->
   <section class="door" id="doorway">
     <div class="door__media" id="door-media">
-      <!-- same three renders the live Tour Studio tour uses (tour r8zaheic, rooms
-           Exterior / Living Room / Kitchen). Do not swap these for older set images. -->
-      <img class="door__img is-on" data-room="entry" src="door-ext.webp" alt="مدخل الفيلا بباب أمامي مفتوح" data-i18n-alt="door.alt" />
-      <img class="door__img" data-room="living" src="door-living.webp" alt="غرفة معيشة بباب أبيض على المدخل" data-i18n-alt="st3.alt" loading="lazy" />
-      <img class="door__img" data-room="kitchen" src="door-kitchen.webp" alt="مطبخ بباب أبيض على غرفة المعيشة" data-i18n-alt="st1.alt" loading="lazy" />
+      <!-- the site's own VR render set (four rooms). Markers are measured on these
+           images; they are not derived from the Tour Studio tour. -->
+      <img class="door__img is-on" data-room="entry" src="room-ext.webp" alt="فيلا حديثة عند الغروب، الباب الزجاجي على التراس" data-i18n-alt="st1.alt" />
+      <img class="door__img" data-room="living" src="room-living.webp" alt="غرفة معيشة بباب زجاجي على التراس" data-i18n-alt="st3.alt" loading="lazy" />
+      <img class="door__img" data-room="kitchen" src="room-kitchen.webp" alt="مطبخ حديث" data-i18n-alt="st1.alt" loading="lazy" />
+      <img class="door__img" data-room="bed" src="room-bed.webp" alt="غرفة نوم بباب خشب مفتوح" data-i18n-alt="st2.alt" loading="lazy" />
     </div>
     <div class="door__scrim"></div>
 
@@ -153,6 +154,7 @@
         <button type="button" data-room="entry" class="opt is-on" data-i18n="room.entry">المدخل</button>
         <button type="button" data-room="living" class="opt" data-i18n="room.living">غرفة المعيشة</button>
         <button type="button" data-room="kitchen" class="opt" data-i18n="room.kitchen">المطبخ</button>
+        <button type="button" data-room="bed" class="opt" data-i18n="room.bed">غرفة النوم</button>
       </div>
       <p class="door__state"><span data-i18n="door.now">الباب ده بيودّي إلى</span> <b id="door-to" data-i18n="room.living">غرفة المعيشة</b></p>
     </div>

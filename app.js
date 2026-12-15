@@ -299,20 +299,23 @@ function storyFrame() {
 }
 
 /* ---------------------------------------------------------------- doorway tour */
-/* Doorways section. Single source of truth is the live Tour Studio tour
-   r8zaheic ("Courtyard Villa", Supabase table `tours`, data.rooms / data.hotspots).
-   Its three rooms are Exterior (6-entrance-2560), Living Room (7-living-room-2560)
-   and Kitchen (2-kitchen); the images here are those files, resized to 1600x800.
-   `hot` is the door position as a fraction of the source image, measured on the
-   rendered frame. It is derived from the tour hotspot yaw/pitch with
-   f = 0.5 + (yaw - room.view)/360, then nudged onto the door panel because the
-   stored yaws do not sit exactly on the doors in the flat equirect crop
-   (the kitchen's stored yaw is about 35 degrees off its own door).
-   Update this table, and the three images, when the tour changes. */
+/* Doorways section. These are the site's own four VR renders (room-hall,
+   room-living, room-kitchen, room-bed) - the site and the Tour Studio tour are
+   two separate things and this section does not read the tour record.
+   `hot` is the door position measured by eye on the rendered image, as a
+   percentage of that image's width and height. Each value sits on a door that
+   is visible in its own frame:
+     entry   the villa exterior at dusk, ring on the wide glass slider into the
+             living room
+     living  the glass wall onto the pool terrace             -> back outside
+     kitchen the corridor opening at the left                 -> back to the entrance
+     bed     the open timber door on the left                 -> back to the entrance
+   If a render is replaced, re-measure these against the new image. */
 var ROOMS = {
-  entry:   { to: 'living',  hot: [50.0, 45.6] },
-  living:  { to: 'kitchen', hot: [50.0, 46.6] },
-  kitchen: { to: 'living',  hot: [85.8, 43.3] }
+  entry:   { to: 'living', hot: [37, 36] },
+  living:  { to: 'entry',  hot: [62, 35] },
+  kitchen: { to: 'entry',  hot: [12, 36] },
+  bed:     { to: 'entry',  hot: [10, 34] }
 };
 var currentRoom = 'entry';
 function roomLabel(room) { return T['room.' + room][lang === 'en' ? 1 : 0]; }
