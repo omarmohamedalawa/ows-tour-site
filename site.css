@@ -506,3 +506,40 @@ html[dir="rtl"] .beat__go:hover i{transform:scaleX(-1) translateX(3px)}
   .door__img{position:absolute;inset:0}
   .beat__go{height:42px;padding:0 16px;font-size:13px;margin-top:16px}
 }
+
+/* ================= v5: photographic bands ================= */
+.band{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;
+  justify-content:center;background:#08080a;color:#f4f0e8}
+.band__media{position:absolute;inset:0;z-index:-2}
+.band__media img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.band__scrim{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(to top,rgba(8,8,10,.97) 0%,rgba(8,8,10,.92) 30%,rgba(8,8,10,.8) 64%,rgba(8,8,10,.62) 100%)}
+.band h2{color:#fff}
+.band p{color:rgba(244,240,232,.82)}
+.band .num{-webkit-text-stroke:1px rgba(224,164,90,.5)}
+.band .kicker{color:var(--gold)}
+.band .kicker span:first-child{color:rgba(244,240,232,.5)}
+
+/* how: glass step cards on the band */
+.how.band .how__steps{border-top:0;padding-top:0;gap:clamp(12px,1.6vw,20px)}
+.how.band .how__steps li{background:rgba(12,12,16,.42);border:1px solid rgba(255,255,255,.14);border-radius:16px;
+  padding:20px 18px;backdrop-filter:blur(16px) saturate(120%)}
+.how.band .how__steps h3{color:#fff}
+.how.band .how__steps p{color:rgba(244,240,232,.78);max-width:none}
+.how.band .how__n{color:var(--gold-hi)}
+
+/* white label on the band */
+.white.band .white__ctrl p{color:rgba(244,240,232,.8)}
+.white.band .brandcard{background:rgba(14,14,18,.5);backdrop-filter:blur(20px) saturate(120%);border-color:rgba(255,255,255,.16)}
+.white.band .brandcard__bar{border-bottom-color:rgba(255,255,255,.12)}
+.white.band .brandcard__url,.white.band .brandcard__foot{color:rgba(244,240,232,.6)}
+.white.band .brandcard__name{color:#fff}
+.white.band .brandcard__foot b{color:rgba(244,240,232,.85)}
+.white.band .seg{background:rgba(14,14,18,.5);border-color:rgba(255,255,255,.18)}
+.white.band .seg button{color:rgba(244,240,232,.8)}
+.white.band .seg button.is-on{background:var(--gold);color:var(--on-gold)}
+
+@media (max-width:900px){
+  .band{min-height:auto;padding-top:clamp(60px,9vh,90px);padding-bottom:clamp(60px,9vh,90px)}
+  .how.band .how__steps li{padding:16px 14px}
+}

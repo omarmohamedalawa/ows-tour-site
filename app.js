@@ -74,7 +74,7 @@ var T = {
   'vr.k': ['الهيدست', 'The headset'],
   'vr.h': ['وبيلبس الهيدست… ويدخل الجولة.', 'And they put the headset on, and walk in.'],
   'vr.p': ['من غير تطبيق يتحمّل ولا كابل. نفس الصفحة اللي بعتها بتفتح جوه الهيدست.', 'No app to install, no cable. The same page you sent opens inside the headset.'],
-  'vr.alt': ['شخص لابس هيدست في غرفة', 'A person wearing a headset in a room'],
+  'vr.alt': ['شخص لابس هيدست في غرفة معيشة حديثة', 'A person wearing a headset in a modern living room'],
   'door.badge': ['باب مربوط · غرفة واحدة', 'One linked doorway'],
   'door.alt': ['باب مفتوح بيودّي على غرفة', 'An open doorway leading into a room'],
   'white.kicker': ['بعلامتك', 'White label'],
