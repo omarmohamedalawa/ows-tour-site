@@ -62,7 +62,8 @@ var T = {
   'door.opt1': ['غرفة المعيشة', 'Living room'],
   'door.opt2': ['المطبخ', 'Kitchen'],
   'door.opt3': ['غرفة النوم', 'Bedroom'],
-  'door.now': ['من هنا توصل إلى', 'From here you can reach'],
+  'door.now': ['الباب ده بيودّي إلى', 'This door leads to'],
+  'door.pick': ['اضغط على أي باب في الصورة', 'Tap any door in the picture'],
   'door.hint': ['اضغط الباب', 'Tap the doorway'],
   'room.entry': ['المدخل', 'Entry'],
   'room.living': ['غرفة المعيشة', 'Living room'],
@@ -335,9 +336,9 @@ var ROOMS = {
                     { to: 'bed',     hot: [62, 40] },
                     { to: 'guest',   hot: [82, 39] }] },
   kitchen: { hots: [{ to: 'hall',    hot: [12, 36] }] },
-  bed:     { hots: [{ to: 'hall',    hot: [5, 45] },
-                    { to: 'ensuite', hot: [13, 28] },
-                    { to: 'dress',   hot: [18, 52] }] },
+  bed:     { hots: [{ to: 'hall',    hot: [9.5, 35] },
+                    { to: 'ensuite', hot: [27.5, 35] },
+                    { to: 'dress',   hot: [42, 35] }] },
   guest:   { hots: [{ to: 'hall',    hot: [83, 45] }] },
   ensuite: { hots: [{ to: 'bed',     hot: [13, 42] }] },
   dress:   { hots: [{ to: 'bed',     hot: [13, 45] }] }
@@ -347,7 +348,21 @@ function roomLabel(room) { return T['room.' + room][lang === 'en' ? 1 : 0]; }
 
 /* one marker and one panel button per door in the room the visitor stands in */
 function buildDoorUI() {
-  var hots = ROOMS[currentRoom].hots, box = $('#door-hots'), opts = $('#door-opts'), names = [];
+  var hots = ROOMS[currentRoom].hots, box = $('#door-hots'), opts = $('#door-opts');
+  var line = $('#door-to');
+  var lead = document.getElementById('door-lead');
+  function showDoor(h) {
+    if (line) setText(line, roomLabel(h.to));
+    if (line && line.parentNode) line.parentNode.setAttribute('data-lead', '1');
+    if (lead) setText(lead, T['door.now'][lang === 'en' ? 1 : 0]);
+  }
+  function clearDoor() {
+    if (line && line.parentNode) {
+      line.parentNode.removeAttribute('data-lead');
+      setText(line, '');
+    }
+    if (lead) setText(lead, T['door.pick'][lang === 'en' ? 1 : 0]);
+  }
   if (box) {
     box.innerHTML = '';
     hots.forEach(function (h, i) {
@@ -358,21 +373,29 @@ function buildDoorUI() {
                     '<span class="hotspot__label"></span>';
       b.querySelector('.hotspot__label').textContent = roomLabel(h.to);
       b.addEventListener('click', function () { setDoorRoom(h.to, true); });
+      b.addEventListener('mouseenter', function () { showDoor(h); });
+      b.addEventListener('focus', function () { showDoor(h); });
+      b.addEventListener('mouseleave', clearDoor);
+      b.addEventListener('blur', clearDoor);
       box.appendChild(b);
     });
   }
   if (opts) {
     opts.innerHTML = '';
+    opts.setAttribute('data-n', hots.length);
     hots.forEach(function (h) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'opt'; b.setAttribute('data-to', h.to);
       b.textContent = roomLabel(h.to);
       b.addEventListener('click', function () { setDoorRoom(h.to, true); });
+      b.addEventListener('mouseenter', function () { showDoor(h); });
+      b.addEventListener('focus', function () { showDoor(h); });
+      b.addEventListener('mouseleave', clearDoor);
+      b.addEventListener('blur', clearDoor);
       opts.appendChild(b);
-      names.push(roomLabel(h.to));
     });
   }
-  setText($('#door-to'), names.join(lang === 'en' ? ', ' : '، '));
+  clearDoor();
 }
 
 function setDoorRoom(room, animate) {

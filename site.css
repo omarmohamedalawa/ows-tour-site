@@ -815,8 +815,16 @@ html,body{overflow-x:clip!important;max-width:100%!important}
 .hotspot.is-edge .hotspot__label{left:auto;right:0}
 
 /* the four room buttons sit as an even 2x2 block on a phone instead of 3+1 */
+/* the room buttons sit as an even block at every door count: one across for a
+   single door, two for two, three across for three, 2x2 for four */
+.door__panel .door__opts{display:grid;gap:8px;grid-template-columns:repeat(2,1fr)}
+.door__panel .door__opts[data-n="1"]{grid-template-columns:1fr}
+.door__panel .door__opts[data-n="3"]{grid-template-columns:repeat(3,1fr)}
+.door__panel .door__opts .opt{padding:9px 10px;text-align:center;justify-self:stretch;white-space:nowrap}
 @media (max-width:560px){
-  .door__panel .door__opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .door__panel .door__opts .opt{padding:9px 10px;text-align:center;white-space:nowrap;justify-self:stretch}
-  .door__panel .door__opts .opt:only-child{grid-column:1/-1}
+  .door__panel .door__opts[data-n="3"] .opt{font-size:11px;padding:9px 4px;letter-spacing:0}
 }
+/* the line under the buttons names the door you are pointing at, or tells you
+   what to do when none is */
+.door__state[data-lead] b{color:var(--gold-hi)}
+.door__state:not([data-lead]) b{display:none}
