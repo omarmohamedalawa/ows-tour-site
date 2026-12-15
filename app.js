@@ -45,7 +45,9 @@ var T = {
   'st4.h': ['الكاميرا تعدّي الباب… لغرفة، وبعدها التانية.', 'The camera passes through a doorway, into a room, then another.'],
   'st4.p': ['كل باب مربوط بالغرفة اللي وراه، فالمشهد بيكمل من غير قطع.', 'Every doorway is linked to the room behind it, so the scene keeps going without a cut.'],
   'st4.next': ['الغرفة اللي بعدها', 'The next room'],
-  'st4.alt': ['غرفة نوم بإضاءة شمس', 'A sunlit bedroom'],
+  'st2.alt': ['غرفة نوم بإضاءة شمس', 'A sunlit bedroom'],
+  'st4.alt': ['غرفة معيشة حديثة بباب زجاجي', 'A modern living room with a glass doorway'],
+  'st5.alt': ['غرفة معيشة بإضاءة دافئة', 'A warm living room'],
   'st5.k': ['الرابط', 'The link'],
   'st5.h': ['وترجع تاني رابط على الموبايل.', 'And it comes back as a link on a phone.'],
   'st5.p': ['يفتحه عميلك على أي جهاز، من غير تسجيل، وبعلامتك التجارية.', 'Your client opens it on any device, with no signup, under your brand.'],
@@ -59,6 +61,20 @@ var T = {
   'door.opt3': ['غرفة النوم', 'Bedroom'],
   'door.now': ['الباب دلوقتي بيودّي إلى', 'This doorway currently leads to'],
   'door.hint': ['اضغط الباب', 'Tap the doorway'],
+  'room.entry': ['المدخل', 'Entry'],
+  'room.living': ['غرفة المعيشة', 'Living room'],
+  'room.kitchen': ['المطبخ', 'Kitchen'],
+  'room.bed': ['غرفة النوم', 'Bedroom'],
+  'door.in': ['إنت دلوقتي في', 'You are in'],
+  'beat.go': ['ادخل أول غرفة', 'Enter the first room'],
+  'beat.next': ['امشي للغرفة اللي بعدها', 'Walk into the next room'],
+  'beat.link': ['كمّل للرابط', 'Continue to the link'],
+  'beat.doors': ['جرّب الأبواب بنفسك', 'Try the doorways yourself'],
+  'st3.alt': ['غرفة معيشة حديثة بباب زجاجي', 'A modern living room with a glass doorway'],
+  'vr.k': ['الهيدست', 'The headset'],
+  'vr.h': ['وبيلبس الهيدست… ويدخل الجولة.', 'And they put the headset on, and walk in.'],
+  'vr.p': ['من غير تطبيق يتحمّل ولا كابل. نفس الصفحة اللي بعتها بتفتح جوه الهيدست.', 'No app to install, no cable. The same page you sent opens inside the headset.'],
+  'vr.alt': ['شخص لابس هيدست في غرفة', 'A person wearing a headset in a room'],
   'door.badge': ['باب مربوط · غرفة واحدة', 'One linked doorway'],
   'door.alt': ['باب مفتوح بيودّي على غرفة', 'An open doorway leading into a room'],
   'white.kicker': ['بعلامتك', 'White label'],
@@ -233,96 +249,69 @@ $$('a[href^="#"]').forEach(function (a) {
 });
 
 /* ---------------------------------------------------------------- story */
-var story = $('#story'), track = $('#story-track'), pin = $('#story-pin');
-var frameEl = $('#frame'), frameImg = $('#frame-img'), frameMeta = $('.frame__meta');
-var scenes = $$('.scene');
-var pinEl = $('#pin'), flashEl = $('#flash'), phoneEl = $('#phone'), barEl = $('#story-bar');
-var SWAPPED = false;
-var geo = { vw: 0, vh: 0, top: 0, h: 0, fw: 0, fh: 0 };
-
-function measure() {
-  geo.vw = window.innerWidth;
-  geo.vh = window.innerHeight;
-  var r = track.getBoundingClientRect();
-  geo.top = r.top + window.scrollY;
-  geo.h = track.offsetHeight;
-  geo.fw = frameEl.offsetWidth;
-  geo.fh = frameEl.offsetHeight;
-}
+var beats = $$('.beat');
 
 function storyFrame() {
-  var vw = geo.vw, vh = geo.vh;
-  var p = clamp((window.scrollY - geo.top) / Math.max(1, geo.h - vh), 0, 1);
-  var cover = Math.max(vw / geo.fw, vh / geo.fh) * 1.02;
-  var grow = smooth(0.34, 0.50, p);
-  var out = smooth(0.72, 0.84, p);
-  var s = lerp(1, cover, grow) * lerp(1, 0.92, out);
-
-  if (p > 0.47 && !SWAPPED) {
-    SWAPPED = true;
-    frameImg.src = 'in-bed.webp';
-    frameImg.setAttribute('data-i18n-alt', 'st4.alt');
-    frameImg.alt = lang === 'en' ? 'A sunlit bedroom' : 'غرفة نوم بإضاءة شمس';
-  } else if (p <= 0.47 && SWAPPED) {
-    SWAPPED = false;
-    frameImg.src = 'in-kitchen.webp';
-    frameImg.setAttribute('data-i18n-alt', 'st1.alt');
-    frameImg.alt = lang === 'en' ? 'A real kitchen in natural light' : 'مطبخ حقيقي بإضاءة طبيعية';
+  var vh = window.innerHeight;
+  for (var i = 0; i < beats.length; i++) {
+    var media = beats[i].querySelector('.beat__media');
+    if (!media) continue;
+    var next = beats[i + 1];
+    var cover = next ? clamp(1 - next.getBoundingClientRect().top / vh, 0, 1) : 0;
+    media.style.transform = 'scale(' + (1 + 0.05 * cover).toFixed(4) + ')';
+    media.style.filter = 'brightness(' + (1 - 0.45 * cover).toFixed(3) + ')';
   }
-
-  frameEl.style.transform = 'translate(-50%,-50%) scale(' + s.toFixed(4) + ')';
-  frameEl.style.borderRadius = (3 * (1 - grow)).toFixed(1) + 'px';
-  frameMeta.style.opacity = (1 - smooth(0.30, 0.40, p)).toFixed(3);
-  frameMeta.style.transform = 'translateX(-50%) scale(' + (1 / Math.max(1, s * 0.92)).toFixed(3) + ')';
-
-  var o = [
-    smooth(0.02, 0.06, p) * (1 - smooth(0.13, 0.19, p)),
-    smooth(0.16, 0.22, p) * (1 - smooth(0.29, 0.35, p)),
-    smooth(0.32, 0.38, p) * (1 - smooth(0.45, 0.50, p)),
-    smooth(0.52, 0.58, p) * (1 - smooth(0.68, 0.73, p)),
-    smooth(0.78, 0.86, p)
-  ];
-  for (var k = 0; k < scenes.length; k++) {
-    scenes[k].style.opacity = o[k].toFixed(3);
-    scenes[k].style.transform = 'translateY(' + ((1 - o[k]) * 14).toFixed(1) + 'px)';
-  }
-
-  var pinVis = smooth(0.53, 0.59, p) * (1 - smooth(0.65, 0.71, p));
-  pinEl.style.opacity = pinVis.toFixed(3);
-  pinEl.style.transform = 'translate(-50%,-50%) scale(' + (0.8 + pinVis * 0.25).toFixed(3) + ')';
-
-  var f = Math.max(0, 1 - Math.abs(p - 0.505) / 0.022);
-  flashEl.style.opacity = (f * 0.9).toFixed(3);
-
-  var po = smooth(0.76, 0.86, p);
-  phoneEl.style.opacity = po.toFixed(3);
-  phoneEl.style.transform = 'translate(-50%,-50%) scale(' + (0.9 + po * 0.1).toFixed(3) + ')';
-
-  barEl.style.width = (p * 100).toFixed(1) + '%';
 }
 
-/* ---------------------------------------------------------------- doorway */
-var ROOMS = ['living', 'kitchen', 'bed'];
-var currentRoom = 'living';
-function roomKey(room) { return room === 'kitchen' ? 'door.opt2' : room === 'bed' ? 'door.opt3' : 'door.opt1'; }
-function setDoorRoom(room) {
+/* ---------------------------------------------------------------- doorway tour */
+var ROOMS = {
+  entry:   { to: 'living',  hot: [52, 44] },
+  living:  { to: 'kitchen', hot: [64, 56] },
+  kitchen: { to: 'bed',     hot: [71, 47] },
+  bed:     { to: 'living',  hot: [29, 46] }
+};
+var currentRoom = 'entry';
+function roomLabel(room) { return T['room.' + room][lang === 'en' ? 1 : 0]; }
+
+function setDoorRoom(room, animate) {
+  if (!ROOMS[room]) return;
   currentRoom = room;
-  var key = roomKey(room);
-  var label = T[key][lang === 'en' ? 1 : 0];
-  setText($('#door-label'), label);
-  setText($('#door-to'), label);
+  var media = $('#door-media');
+  $$('.door__img').forEach(function (img) {
+    img.classList.toggle('is-on', img.getAttribute('data-room') === room);
+  });
+  if (animate && media) {
+    media.classList.add('is-walking');
+    setTimeout(function () { media.classList.remove('is-walking'); }, 700);
+  }
+  var cfg = ROOMS[room], hot = $('#door-hotspot');
+  hot.style.left = cfg.hot[0] + '%';
+  hot.style.top = cfg.hot[1] + '%';
+  setText($('#door-current'), roomLabel(room));
+  setText($('#door-to'), roomLabel(cfg.to));
+  setText($('#door-label'), roomLabel(cfg.to));
+  hot.setAttribute('aria-label', roomLabel(cfg.to));
   $$('#door-opts .opt').forEach(function (b) {
     b.classList.toggle('is-on', b.getAttribute('data-room') === room);
   });
-  var hot = $('#door-hotspot');
-  hot.setAttribute('aria-label', label);
 }
+
 $$('#door-opts .opt').forEach(function (b) {
-  b.addEventListener('click', function () { setDoorRoom(b.getAttribute('data-room')); });
+  b.addEventListener('click', function () { setDoorRoom(b.getAttribute('data-room'), true); });
 });
 $('#door-hotspot').addEventListener('click', function () {
-  var i = ROOMS.indexOf(currentRoom);
-  setDoorRoom(ROOMS[(i + 1) % ROOMS.length]);
+  setDoorRoom(ROOMS[currentRoom].to, true);
+});
+
+/* story: tap to walk, in step with scrolling */
+$$('[data-goto]').forEach(function (el) {
+  el.addEventListener('click', function (e) {
+    var i = +el.getAttribute('data-goto');
+    var target = beats[i];
+    if (!target) return;
+    e.preventDefault();
+    window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY, behavior: REDUCED ? 'auto' : 'smooth' });
+  });
 });
 
 /* ---------------------------------------------------------------- brand */
@@ -379,7 +368,7 @@ function onScroll() {
   }
 }
 window.addEventListener('scroll', onScroll, { passive: true });
-window.addEventListener('resize', function () { measure(); storyFrame(); });
+window.addEventListener('resize', function () { storyFrame(); });
 
 /* ---------------------------------------------------------------- boot */
 $('#theme').addEventListener('click', toggleTheme);
@@ -390,11 +379,10 @@ $('#foot-theme').addEventListener('click', function (e) { e.preventDefault(); to
 applyTheme(theme);
 applyLang(lang);
 startIntro();
-measure();
 initReveal();
 onScrollHeader();
 storyFrame();
 
-window.addEventListener('load', function () { measure(); storyFrame(); });
-setTimeout(function () { measure(); storyFrame(); }, 300);
+window.addEventListener('load', function () { storyFrame(); });
+setTimeout(function () { storyFrame(); }, 300);
 })();

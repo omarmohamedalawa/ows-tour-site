@@ -81,107 +81,121 @@
     <div class="hero__scroll"><span data-i18n="hero.scroll">انزل</span><i></i></div>
   </section>
 
-  <!-- ============ story ============ -->
+  <!-- ============ story: the walk ============ -->
   <section class="story" id="story" aria-label="From one render to a link">
-    <div class="story__track" id="story-track">
-      <div class="story__pin" id="story-pin">
+    <div class="beats" id="beats">
 
-        <div class="stage" id="stage">
-          <figure class="frame" id="frame">
-            <img id="frame-img" src="in-kitchen.webp" alt="مطبخ حقيقي بإضاءة طبيعية" data-i18n-alt="st1.alt" />
-            <span class="frame__corner frame__corner--tl"></span>
-            <span class="frame__corner frame__corner--br"></span>
-          </figure>
-          <div class="frame__meta" dir="ltr"><span>3840 × 1920</span><span>2:1</span></div>
-          <div class="pin" id="pin" aria-hidden="true"><span class="pin__ring"></span><span class="pin__dot"></span><span class="pin__label" data-i18n="st4.next">الغرفة اللي بعدها</span></div>
-          <div class="flash" id="flash" aria-hidden="true"></div>
-          <div class="phone" id="phone" aria-hidden="true">
-            <div class="phone__frame">
-              <img class="phone__shot" src="in-lounge.webp" alt="" />
-              <div class="phone__notch"></div>
-              <div class="phone__ui">
-                <div class="phone__bar"><span>Apartment 4B</span><span class="phone__pill">360°</span></div>
-                <div class="phone__share">
-                  <div class="phone__link"><span>tour.el-nour.eg/4b</span></div>
-                  <div class="phone__copy" data-i18n="s3.copy">انسخ الرابط</div>
-                </div>
+      <article class="beat" data-b="1">
+        <div class="beat__media"><img src="in-kitchen.webp" alt="مطبخ حقيقي بإضاءة دافئة" data-i18n-alt="st1.alt" /></div>
+        <div class="beat__scrim"></div>
+        <div class="beat__copy">
+          <p class="kicker"><span>01</span><span data-i18n="st1.k">الرندر</span></p>
+          <h2 data-i18n="st1.h">رندر واحد، ٢:١، على الشاشة.</h2>
+          <p data-i18n="st1.p">تصدّره من 3ds Max أو Corona زي ما هو، ترفعه، وكل صورة تبقى غرفة باسمها. مفيش قصّ ولا معالجة.</p>
+          <p class="beat__meta" dir="ltr">3840 × 1920 · 2:1</p>
+          <button class="beat__go" type="button" data-goto="1"><span data-i18n="beat.go">ادخل أول غرفة</span><i aria-hidden="true">→</i></button>
+        </div>
+      </article>
+
+
+      <article class="beat" data-b="2">
+        <div class="beat__media"><img src="in-headset.webp" alt="شخص لابس هيدست في غرفة" data-i18n-alt="vr.alt" loading="lazy" /></div>
+        <div class="beat__scrim"></div>
+        <div class="beat__copy">
+          <p class="kicker"><span>02</span><span data-i18n="vr.k">الهيدست</span></p>
+          <h2 data-i18n="vr.h">وبيلبس الهيدست… ويدخل الجولة.</h2>
+          <p data-i18n="vr.p">من غير تطبيق يتحمّل ولا كابل. نفس الصفحة اللي بعتها بتفتح جوه الهيدست.</p>
+          <button class="beat__go" type="button" data-goto="3"><span data-i18n="beat.next">امشي للغرفة اللي بعدها</span><i aria-hidden="true">→</i></button>
+        </div>
+      </article>
+
+      <article class="beat" data-b="3">
+        <div class="beat__media"><img src="in-room.webp" alt="غرفة معيشة حديثة بباب زجاجي" data-i18n-alt="st3.alt" loading="lazy" /></div>
+        <div class="beat__scrim"></div>
+        <div class="beat__copy">
+          <p class="kicker"><span>03</span><span data-i18n="st3.k">الدخول</span></p>
+          <h2 data-i18n="st3.h">الصورة بتكبر لحد ما تبقى إنت واقف جواها.</h2>
+          <p data-i18n="st3.p">الرندر المسطّح بيتحوّل لمشهد تتحرك فيه، من غير أي تطبيق على العميل.</p>
+          <button class="beat__go" type="button" data-goto="3"><span data-i18n="beat.next">امشي للغرفة اللي بعدها</span><i aria-hidden="true">→</i></button>
+        </div>
+      </article>
+
+      <article class="beat" data-b="4">
+        <div class="beat__media"><img src="in-bed.webp" alt="غرفة نوم بإضاءة شمس" data-i18n-alt="st2.alt" loading="lazy" /></div>
+        <div class="beat__scrim"></div>
+        <div class="beat__copy">
+          <p class="kicker"><span>04</span><span data-i18n="st4.k">المشي</span></p>
+          <h2 data-i18n="st4.h">الكاميرا تعدّي الباب… لغرفة، وبعدها التانية.</h2>
+          <p data-i18n="st4.p">كل باب مربوط بالغرفة اللي وراه، فالمشهد بيكمل من غير قطع.</p>
+          <button class="beat__go" type="button" data-goto="4"><span data-i18n="beat.link">كمّل للرابط</span><i aria-hidden="true">→</i></button>
+        </div>
+        <button class="pin" type="button" data-goto="4" aria-label="Next room">
+          <span class="pin__ring"></span><span class="pin__dot"></span>
+          <span class="pin__label" data-i18n="st4.next">الغرفة اللي بعدها</span>
+        </button>
+      </article>
+
+      <article class="beat" data-b="5">
+        <div class="beat__media"><img src="in-lounge.webp" alt="غرفة معيشة بإضاءة دافئة" data-i18n-alt="st5.alt" loading="lazy" /></div>
+        <div class="beat__scrim"></div>
+        <div class="beat__copy">
+          <p class="kicker"><span>05</span><span data-i18n="st5.k">الرابط</span></p>
+          <h2 data-i18n="st5.h">وترجع تاني رابط على الموبايل.</h2>
+          <p data-i18n="st5.p">يفتحه عميلك على أي جهاز، من غير تسجيل، وبعلامتك التجارية.</p>
+          <a class="beat__go" href="#doorway"><span data-i18n="beat.doors">جرّب الأبواب بنفسك</span><i aria-hidden="true">→</i></a>
+        </div>
+        <div class="phone" aria-hidden="true">
+          <div class="phone__frame">
+            <img class="phone__shot" src="in-lounge.webp" alt="" />
+            <div class="phone__notch"></div>
+            <div class="phone__ui">
+              <div class="phone__bar"><span>Apartment 4B</span><span class="phone__pill">360°</span></div>
+              <div class="phone__share">
+                <div class="phone__link"><span>tour.el-nour.eg/4b</span></div>
+                <div class="phone__copy" data-i18n="s3.copy">انسخ الرابط</div>
               </div>
             </div>
           </div>
         </div>
+      </article>
 
-        <div class="scene" data-s="1">
-          <div class="scene__copy">
-            <p class="kicker"><span>01</span><span data-i18n="st1.k">الرندر</span></p>
-            <h2 data-i18n="st1.h">رندر واحد، ٢:١، على الشاشة.</h2>
-            <p data-i18n="st1.p">تصدّره من 3ds Max أو Corona زي ما هو. مفيش قصّ ولا معالجة.</p>
-          </div>
-        </div>
-        <div class="scene" data-s="2">
-          <div class="scene__copy">
-            <p class="kicker"><span>02</span><span data-i18n="st2.k">الرفع</span></p>
-            <h2 data-i18n="st2.h">ترفعه، وكل صورة تبقى غرفة.</h2>
-            <p data-i18n="st2.p">اسحب كل الرندرات مرة واحدة، وسمّي كل غرفة باسمها. مفيش إعداد معقّد.</p>
-          </div>
-        </div>
-        <div class="scene" data-s="3">
-          <div class="scene__copy scene__copy--c">
-            <p class="kicker"><span>03</span><span data-i18n="st3.k">الدخول</span></p>
-            <h2 data-i18n="st3.h">الصورة بتكبر لحد ما تبقى إنت واقف جواها.</h2>
-            <p data-i18n="st3.p">الرندر المسطّح بيتحوّل لمشهد تتحرك فيه، من غير أي تطبيق على العميل.</p>
-          </div>
-        </div>
-        <div class="scene" data-s="4">
-          <div class="scene__copy">
-            <p class="kicker"><span>04</span><span data-i18n="st4.k">المشي</span></p>
-            <h2 data-i18n="st4.h">الكاميرا تعدّي الباب… لغرفة، وبعدها التانية.</h2>
-            <p data-i18n="st4.p">كل باب مربوط بالغرفة اللي وراه، فالمشهد بيكمل من غير قطع.</p>
-          </div>
-        </div>
-        <div class="scene" data-s="5">
-          <div class="scene__copy">
-            <p class="kicker"><span>05</span><span data-i18n="st5.k">الرابط</span></p>
-            <h2 data-i18n="st5.h">وترجع تاني رابط على الموبايل.</h2>
-            <p data-i18n="st5.p">يفتحه عميلك على أي جهاز، من غير تسجيل، وبعلامتك التجارية.</p>
-          </div>
-        </div>
-
-        <div class="story__rail"><i id="story-bar"></i></div>
-      </div>
     </div>
   </section>
 
-  <!-- ============ doorway ============ -->
+  <!-- ============ doorway: a working walk ============ -->
   <section class="door" id="doorway">
-    <div class="door__inner">
-      <div class="door__copy">
-        <span class="num" aria-hidden="true">04</span>
-        <p class="kicker"><span data-i18n="door.kicker">الأبواب</span></p>
-        <h2 data-i18n="door.h">القرار الحقيقي هو الباب: يودّي فين؟</h2>
-        <p data-i18n="door.p">تحط علامة على كل باب في الرندر، وتختار الغرفة اللي وراه. من هنا الجولة بتبقى مشهد متصل، مش صور متفرقة.</p>
-
-        <div class="door__panel">
-          <p class="door__q" data-i18n="door.q">هذا الباب يودّي فين؟</p>
-          <div class="door__opts" id="door-opts">
-            <button type="button" data-room="living" class="opt is-on" data-i18n="door.opt1">غرفة المعيشة</button>
-            <button type="button" data-room="kitchen" class="opt" data-i18n="door.opt2">المطبخ</button>
-            <button type="button" data-room="bed" class="opt" data-i18n="door.opt3">غرفة النوم</button>
-          </div>
-          <p class="door__state"><span data-i18n="door.now">الباب دلوقتي بيودّي إلى</span> <b id="door-to" data-i18n="door.opt1">غرفة المعيشة</b></p>
-        </div>
-      </div>
-
-      <div class="door__shot">
-        <img id="door-img" src="in-door.webp" alt="باب مفتوح بيودّي على غرفة" data-i18n-alt="door.alt" loading="lazy" />
-        <div class="door__scrim"></div>
-        <span class="door__badge" data-i18n="door.badge">باب مربوط · غرفة واحدة</span>
-        <button class="hotspot" id="door-hotspot" type="button" aria-label="Doorway">
-          <span class="hotspot__ring"></span><span class="hotspot__dot"></span>
-          <span class="hotspot__label" id="door-label" data-i18n="door.opt1">غرفة المعيشة</span>
-        </button>
-        <p class="door__hint" data-i18n="door.hint">اضغط الباب</p>
-      </div>
+    <div class="door__media" id="door-media">
+      <img class="door__img is-on" data-room="entry" src="in-door.webp" alt="مدخل بباب حديث" data-i18n-alt="door.alt" />
+      <img class="door__img" data-room="living" src="in-room.webp" alt="غرفة معيشة حديثة" data-i18n-alt="st3.alt" loading="lazy" />
+      <img class="door__img" data-room="kitchen" src="in-kitchen.webp" alt="مطبخ حديث" data-i18n-alt="st1.alt" loading="lazy" />
+      <img class="door__img" data-room="bed" src="in-bed.webp" alt="غرفة نوم" data-i18n-alt="st2.alt" loading="lazy" />
     </div>
+    <div class="door__scrim"></div>
+
+    <div class="door__copy">
+      <span class="num" aria-hidden="true">04</span>
+      <p class="kicker"><span data-i18n="door.kicker">الأبواب</span></p>
+      <h2 data-i18n="door.h">القرار الحقيقي هو الباب: يودّي فين؟</h2>
+      <p data-i18n="door.p">اضغط العلامة على الباب وهتعدّي للغرفة اللي وراه. كل باب مربوط بغرفته، والجولة بتبقى مشهد متصل.</p>
+      <p class="door__now"><span data-i18n="door.in">إنت دلوقتي في</span> <b id="door-current" data-i18n="room.entry">المدخل</b></p>
+    </div>
+
+    <div class="door__panel">
+      <p class="door__q" data-i18n="door.q">هذا الباب يودّي فين؟</p>
+      <div class="door__opts" id="door-opts">
+        <button type="button" data-room="entry" class="opt is-on" data-i18n="room.entry">المدخل</button>
+        <button type="button" data-room="living" class="opt" data-i18n="room.living">غرفة المعيشة</button>
+        <button type="button" data-room="kitchen" class="opt" data-i18n="room.kitchen">المطبخ</button>
+        <button type="button" data-room="bed" class="opt" data-i18n="room.bed">غرفة النوم</button>
+      </div>
+      <p class="door__state"><span data-i18n="door.now">الباب ده بيودّي إلى</span> <b id="door-to" data-i18n="room.living">غرفة المعيشة</b></p>
+    </div>
+
+    <button class="hotspot" id="door-hotspot" type="button" aria-label="Doorway">
+      <span class="hotspot__ring"></span><span class="hotspot__dot"></span>
+      <span class="hotspot__label" id="door-label" data-i18n="room.living">غرفة المعيشة</span>
+    </button>
+    <p class="door__hint" data-i18n="door.hint">اضغط الباب</p>
   </section>
 
   <!-- ============ white label ============ -->
