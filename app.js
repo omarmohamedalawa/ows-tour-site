@@ -25,17 +25,17 @@ var T = {
   'cta.plans': ['شوف الأسعار', 'See pricing'],
   'hero.eyebrow': ['OWS TOUR · جولات ٣٦٠° للعقارات', 'OWS TOUR · 360° walkthroughs for property'],
   'hero.h1': ['حوِّل رندرك إلى جولة ٣٦٠° يفتحها عميلك برابط.', 'Turn your render into a 360° walkthrough your client opens with a link.'],
-  'hero.sub': ['ارفع رندر ٢:١، اربط الأبواب، أرسل الرابط. بلا تطبيق على العميل.', 'Upload a 2:1 render, link the doorways, send the link. Nothing for your client to install.'],
+  'hero.sub': ['ارفع رندر ‎2:1‎، اربط الأبواب، أرسل الرابط. بلا تطبيق على العميل.', 'Upload a 2:1 render, link the doorways, send the link. Nothing for your client to install.'],
   'hero.scroll': ['انزل', 'Scroll'],
   'hero.alt': ['فيلا حديثة عند الغروب بنوافذ مضيئة', 'A modern villa at dusk with warm lit windows'],
   'card.k': ['من الرندر للرابط', 'Render to link'],
-  'card.s1': ['ارفع رندر ٢:١', 'Upload a 2:1 render'],
+  'card.s1': ['ارفع رندر ‎2:1‎', 'Upload a 2:1 render'],
   'card.s2': ['اربط كل باب بغرفته', 'Link each doorway to its room'],
   'card.s3': ['ابعت الرابط باسمك', 'Send the link under your name'],
   'card.meta': ['٣ دقائق للشقة', 'Three minutes per flat'],
   'card.cta': ['شوف إزاي', 'See how'],
   'st1.k': ['الرندر', 'The render'],
-  'st1.h': ['رندر واحد، ٢:١، على الشاشة.', 'One render, 2:1, on the screen.'],
+  'st1.h': ['رندر واحد، ‎2:1‎، على الشاشة.', 'One render, 2:1, on the screen.'],
   'st1.p': ['تصدّره من 3ds Max أو Corona زي ما هو. مفيش قصّ ولا معالجة.', 'Straight out of 3ds Max or Corona, as it is. No cropping, no processing.'],
   'st1.alt': ['مطبخ حقيقي بإضاءة طبيعية', 'A real kitchen in natural light'],
   'st2.k': ['الرفع', 'The upload'],
@@ -109,7 +109,7 @@ var T = {
   'how.kicker': ['الطريقة', 'The workflow'],
   'how.h': ['أربع خطوات من الملف للرابط.', 'Four steps from file to link.'],
   'how.s1h': ['صدّر الرندر', 'Export the render'],
-  'how.s1p': ['من 3ds Max أو Corona، بكاميرا 360، مقاس ٢:١. يفضّل ٤٠٩٦×٢٠٤٨.', 'From 3ds Max or Corona with a 360 camera, 2:1. 4096×2048 is the sweet spot.'],
+  'how.s1p': ['من 3ds Max أو Corona، بكاميرا 360، مقاس ‎2:1‎. يفضّل ٤٠٩٦×٢٠٤٨.', 'From 3ds Max or Corona with a 360 camera, 2:1. 4096×2048 is the sweet spot.'],
   'how.s2h': ['ارفع الغرف', 'Upload the rooms'],
   'how.s2p': ['اسحب الصور كلها مرة واحدة. كل صورة بتبقى غرفة باسمها.', 'Drop every image at once. Each one becomes a room with its name.'],
   'how.s3h': ['اربط الأبواب', 'Link the doorways'],
@@ -160,7 +160,7 @@ var TITLE = {
   en: 'OWS Tour — a 360° walkthrough from your render, opened with a link'
 };
 var DESC = {
-  ar: 'OWS Tour يحوّل رندر ٢:١ من 3ds Max أو Corona إلى جولة ثلاثية الأبعاد يفتحها عميلك برابط واحد، بعلامتك التجارية، من غير تطبيق.',
+  ar: 'OWS Tour يحوّل رندر ‎2:1‎ من 3ds Max أو Corona إلى جولة ثلاثية الأبعاد يفتحها عميلك برابط واحد، بعلامتك التجارية، من غير تطبيق.',
   en: 'OWS Tour turns a 2:1 render from 3ds Max or Corona into a 3D walkthrough your client opens with a single link, under your own brand, with nothing to install.'
 };
 
@@ -200,7 +200,7 @@ function applyLang(next) {
   document.title = TITLE[lang];
   var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', DESC[lang]);
   var ogt = document.querySelector('meta[property="og:title"]'); if (ogt) ogt.setAttribute('content', en ? 'OWS Tour — a 360° walkthrough from your render' : 'OWS Tour — جولة ٣٦٠° من رندرك إلى رابط');
-  var ogd = document.querySelector('meta[property="og:description"]'); if (ogd) ogd.setAttribute('content', en ? 'Upload a 2:1 render, link the doorways, send the link. Your client walks the flat with nothing to install.' : 'ارفع رندر ٢:١، اربط الأبواب، وأرسل الرابط. العميل يمشي في الشقة من غير تطبيق.');
+  var ogd = document.querySelector('meta[property="og:description"]'); if (ogd) ogd.setAttribute('content', en ? 'Upload a 2:1 render, link the doorways, send the link. Your client walks the flat with nothing to install.' : 'ارفع رندر ‎2:1‎، اربط الأبواب، وأرسل الرابط. العميل يمشي في الشقة من غير تطبيق.');
   setText($('#foot-lang'), en ? 'Arabic' : 'English');
   updateThemeLabel();
   $$('#bc-switch button').forEach(function (b) { setText(b, BRANDS[+b.getAttribute('data-brand')].name[i]); });
@@ -275,7 +275,7 @@ $$('a[href^="#"]').forEach(function (a) {
     var t = document.getElementById(href.slice(1));
     if (!t) return;
     e.preventDefault();
-    window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY, behavior: REDUCED ? 'auto' : 'smooth' });
+    window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY, behavior: 'auto' });
   });
 });
 
@@ -368,7 +368,7 @@ $$('[data-goto]').forEach(function (el) {
     var target = beats[i];
     if (!target) return;
     e.preventDefault();
-    window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY, behavior: REDUCED ? 'auto' : 'smooth' });
+    window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY, behavior: 'auto' });
   });
 });
 
@@ -425,7 +425,7 @@ function onScroll() {
     requestAnimationFrame(function () { storyFrame(); ticking = false; });
   }
 }
-window.addEventListener('scroll', onScroll, { passive: true });
+/* scroll-linked beat motion removed: the beats no longer pin */
 window.addEventListener('resize', function () { storyFrame(); });
 
 /* ---------------------------------------------------------------- boot */
