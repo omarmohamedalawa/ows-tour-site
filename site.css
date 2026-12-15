@@ -147,7 +147,7 @@ html[data-theme="light"] .glasscard{color:var(--text);background:var(--glass)}
 .glasscard__meta{font-size:11.5px;opacity:.7}
 
 /* ===== story ===== */
-.story{position:relative;background:#08080a}
+.story{position:relative;background:var(--media-bg)}
 .stage::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(52% 52% at 50% 50%,rgba(224,164,90,.07),transparent 72%)}
 .story__track{height:520vh;position:relative}
 .story__pin{position:sticky;top:0;height:100svh;overflow:hidden}
@@ -388,7 +388,7 @@ html[data-cur="usd"] .plan__price .p-usd,html[data-cur="usd"] .payper__price .p-
 }
 
 /* ================= v3: full-bleed beats ================= */
-.story{background:#08080a}
+.story{background:var(--media-bg)}
 .beats{position:relative}
 .beat{position:sticky;top:0;height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;
   padding:clamp(88px,13vh,150px) var(--pad) clamp(56px,9vh,96px);
@@ -414,7 +414,7 @@ html[dir="ltr"] .beat__scrim{background:linear-gradient(to top,rgba(8,8,10,.95) 
 
 /* doorway: full bleed */
 .door{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;
-  padding:clamp(90px,14vh,160px) var(--pad) clamp(56px,9vh,90px);background:#08080a}
+  padding:clamp(90px,14vh,160px) var(--pad) clamp(56px,9vh,90px);background:var(--media-bg)}
 .door__media{position:absolute;inset:0;z-index:-2}
 .door__media img{width:100%;height:100%;object-fit:cover;object-position:50% 36%}
 .door__scrim{position:absolute;inset:0;z-index:-1;pointer-events:none;
@@ -485,7 +485,7 @@ html[dir="rtl"] .beat__go:hover i{transform:scaleX(-1) translateX(3px)}
 .beat .pin:hover .pin__ring{animation-duration:var(--d5)}
 
 /* doorway: stacked rooms that you walk through */
-.door__media{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#08080a}
+.door__media{position:absolute;inset:0;z-index:-2;overflow:hidden;background:var(--media-bg)}
 .door__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 36%;
   opacity:0;transform:scale(1.06);transition:opacity var(--d4) cubic-bezier(.16,1,.3,1),transform var(--d5) cubic-bezier(.16,1,.3,1)}
 .door__img.is-on{opacity:1;transform:scale(1)}
@@ -504,7 +504,7 @@ html[dir="rtl"] .beat__go:hover i{transform:scaleX(-1) translateX(3px)}
 
 /* ================= v5: photographic bands ================= */
 .band{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;
-  justify-content:center;background:#08080a;color:#f4f0e8}
+  justify-content:center;background:var(--media-bg);color:#f4f0e8}
 .band__media{position:absolute;inset:0;z-index:-2}
 .band__media img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;filter:brightness(.7) saturate(1.06)}
 .band__scrim{position:absolute;inset:0;z-index:-1;pointer-events:none;
@@ -541,7 +541,7 @@ html[dir="rtl"] .beat__go:hover i{transform:scaleX(-1) translateX(3px)}
 }
 
 /* ================= v4: the depth walk ================= */
-.walk{position:relative;background:#08080a}
+.walk{position:relative;background:var(--media-bg)}
 .walk__track{height:520vh;position:relative}
 .walk__pin{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
 .walk__gl{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
@@ -628,8 +628,15 @@ html[dir="ltr"] .top__nav{direction:ltr}
 }
 
 /* ===== 2026-12-15 rework: one ground tone, phone-legible type, calm motion ===== */
-:root{--ground:#1a1b1e;--ground-2:#1f2024;--hair:rgba(255,255,255,.09)}
-body{background:var(--ground)!important;color:#e9e6df}
+/* the ground, the ink and the hairlines are theme values, not constants: light
+   mode sets its own here and every rule below reads them */
+html[data-theme="dark"]{--ground:#1a1b1e;--ground-2:#1f2024;--hair:rgba(255,255,255,.09);
+  --ink:#e9e6df;--ink-2:rgba(233,230,223,.82);--ink-3:rgba(233,230,223,.62);--ink-4:rgba(236,232,225,.45);
+  --chip:#202126;--media-bg:#08080a}
+html[data-theme="light"]{--ground:#f5f0e8;--ground-2:#efe9df;--hair:rgba(23,20,15,.10);
+  --ink:#17140f;--ink-2:rgba(23,20,15,.74);--ink-3:rgba(23,20,15,.58);--ink-4:rgba(23,20,15,.36);
+  --chip:#ffffff;--media-bg:#e8e1d5}
+body{background:var(--ground)!important;color:var(--ink)}
 .hero,.story,.door,.white.band,.how.band,.plans,.foot{background:var(--ground)!important}
 .white.band,.how.band,.plans{background:var(--ground-2)!important}
 section{padding-top:clamp(38px,7vw,64px)!important;padding-bottom:clamp(38px,7vw,64px)!important}
@@ -714,18 +721,18 @@ section{padding-top:clamp(26px,5vw,44px)!important;padding-bottom:clamp(26px,5vw
 .beat__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .beat__scrim{display:none!important}
 .beat__copy{position:relative!important;z-index:2!important;max-width:none!important;margin:0!important;
-  padding:20px 18px 26px!important;background:var(--ground)!important;color:#e9e6df!important;text-align:start!important}
+  padding:20px 18px 26px!important;background:var(--ground)!important;color:var(--ink)!important;text-align:start!important}
 .beat__copy h2{font-size:clamp(21px,6vw,30px)!important;line-height:1.28!important;text-shadow:none!important;letter-spacing:0!important}
-.beat__copy p{color:rgba(233,230,223,.82)!important;text-shadow:none!important;max-width:46ch!important;margin-top:12px!important;font-size:16px!important}
+.beat__copy p{color:var(--ink-2)!important;text-shadow:none!important;max-width:46ch!important;margin-top:12px!important;font-size:16px!important}
 .beat:nth-child(even) .beat__copy{margin-inline-start:0!important;text-align:start!important}
 .beat:nth-child(even) .kicker{justify-content:flex-start!important}
 .beat .pin,.beat .phone{display:none!important}
-.beat__meta{color:rgba(233,230,223,.55)!important;text-shadow:none!important}
+.beat__meta{color:var(--ink-4)!important;text-shadow:none!important}
 .story{background:var(--ground)!important}
 .story__pin{display:none!important}
 .top,.top.is-solid{background:var(--ground)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
   border-bottom:1px solid var(--hair)!important}
-.door__panel{background:#202126!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-color:var(--hair)!important}
+.door__panel{background:var(--chip)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-color:var(--hair)!important}
 section,footer,.beat,.door,.white,.plans,.story{scroll-margin-top:84px!important}
 html{scroll-behavior:auto!important}
 
@@ -734,26 +741,26 @@ html[dir="rtl"] .kicker,html[dir="rtl"] .kicker span,html[dir="rtl"] .eyebrow,ht
 html[dir="rtl"] .num,html[dir="rtl"] .plan li,html[dir="rtl"] .foot h4,html[dir="rtl"] .foot a,
 html[dir="rtl"] .opt,html[dir="rtl"] .door__q,html[dir="rtl"] .door__state,html[dir="rtl"] .plan__flag,
 html[dir="rtl"] .seg button,html[dir="rtl"] .top__nav a,html[dir="rtl"] .btn{letter-spacing:normal!important}
-.kicker{color:rgba(236,232,225,.92)!important;font-weight:500!important}
+.kicker{color:var(--ink)!important;font-weight:500!important}
 .kicker span:first-child{color:var(--gold)!important;opacity:1!important}
-.band .kicker span:first-child{color:rgba(236,232,225,.8)!important}
+.band .kicker span:first-child{color:var(--ink-2)!important}
 .plan li{padding-inline-start:16px!important;font-size:13.5px!important}
 .plan li::before{content:""!important;position:absolute!important;inset-inline-start:0!important;top:.62em!important;
   width:6px!important;height:6px!important;border-radius:50%!important;border:0!important;
-  background:rgba(236,232,225,.55)!important;background-image:none!important}
+  background:var(--ink-4)!important;background-image:none!important}
 .plan,.plan--hero{box-shadow:none!important}
 .door{display:block!important;min-height:0!important;padding:0!important;overflow:visible!important;isolation:auto!important;background:var(--ground)!important}
 .door__media{position:relative!important;inset:auto!important;height:auto!important;width:100%!important;max-width:100%!important;aspect-ratio:16/9!important;overflow:hidden}
 .door__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
 .door__scrim{display:none!important}
-.door__copy{position:relative!important;max-width:none!important;padding:20px 18px 8px!important;background:var(--ground)!important;color:#e9e6df!important}
-.door__copy h2{color:#e9e6df!important;font-size:clamp(21px,6vw,30px)!important;line-height:1.28!important;letter-spacing:normal!important}
-.door__copy p{color:rgba(233,230,223,.82)!important;font-size:16px!important;max-width:46ch!important}
-.door__now{color:rgba(233,230,223,.66)!important}
-.door__panel{position:relative!important;inset:auto!important;width:auto!important;margin:12px 18px 10px!important;background:#202126!important}
+.door__copy{position:relative!important;max-width:none!important;padding:20px 18px 8px!important;background:var(--ground)!important;color:var(--ink)!important}
+.door__copy h2{color:var(--ink)!important;font-size:clamp(21px,6vw,30px)!important;line-height:1.28!important;letter-spacing:normal!important}
+.door__copy p{color:var(--ink-2)!important;font-size:16px!important;max-width:46ch!important}
+.door__now{color:var(--ink-3)!important}
+.door__panel{position:relative!important;inset:auto!important;width:auto!important;margin:12px 18px 10px!important;background:var(--chip)!important}
 .door__hint{position:relative!important;inset:auto!important;bottom:auto!important;display:inline-block!important;
   margin:0 18px 24px!important;padding:0!important;background:transparent!important;border:0!important;
-  color:rgba(233,230,223,.7)!important;font-size:13px!important}
+  color:var(--ink-3)!important;font-size:13px!important}
 .kicker{font-size:13px!important;line-height:1.5!important}
 /* overflow guard: nothing may create horizontal panning on phones */
 html,body{overflow-x:clip!important;max-width:100%!important}
@@ -765,13 +772,13 @@ html,body{overflow-x:clip!important;max-width:100%!important}
 .door__media{z-index:0!important}
 .door__copy,.door__panel,.door__hint{position:relative!important;z-index:1!important}
 .white.band{display:block!important;min-height:0!important;padding:0!important;overflow:visible!important;isolation:auto!important}
-.white.band .band__media{position:relative!important;inset:auto!important;z-index:0!important;width:100%!important;max-width:100%!important;height:auto!important;aspect-ratio:16/9!important;overflow:hidden;background:#08080a}
+.white.band .band__media{position:relative!important;inset:auto!important;z-index:0!important;width:100%!important;max-width:100%!important;height:auto!important;aspect-ratio:16/9!important;overflow:hidden;background:var(--media-bg)}
 .white.band .band__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;filter:none!important}
 .white.band .band__scrim{display:none!important}
 .white.band .white__head{max-width:none!important;margin:0!important;text-align:start!important;padding:20px 18px 8px!important;background:var(--ground-2)!important}
-.white.band .white__head h2{color:#e9e6df!important}
-.white.band .white__head p{color:rgba(233,230,223,.82)!important;margin-inline:0!important;max-width:46ch}
-.white.band .num{color:rgba(236,232,225,.45)!important;-webkit-text-stroke:0!important}
+.white.band .white__head h2{color:var(--ink)!important}
+.white.band .white__head p{color:var(--ink-2)!important;margin-inline:0!important;max-width:46ch}
+.white.band .num{color:var(--ink-4)!important;-webkit-text-stroke:0!important}
 .white.band .white__stage,.white.band .white__ctrl{position:relative;z-index:1}
 .plan .btn,.plan .btn--gold,.plan .btn--gold:hover{box-shadow:none!important}
 .plans__head{display:block!important}
@@ -833,3 +840,28 @@ section:not(.hero){padding-top:clamp(40px,6.5vw,68px)!important;padding-bottom:c
 .plans__grid{gap:clamp(10px,1.4vw,16px)!important}
 .plans__head{margin-bottom:18px!important}
 .plans__note{margin-top:16px!important}
+
+/* ===== light mode: dim text and the mock browser bar need their own values ===== */
+html[data-theme="light"] .plans__note,html[data-theme="light"] .foot__legal,
+html[data-theme="light"] .plan__desc,html[data-theme="light"] .door__q,
+html[data-theme="light"] .door__state,html[data-theme="light"] .brandcard__url,
+html[data-theme="light"] .beat__meta{color:#6a645c!important}
+html[data-theme="light"] .white.band .brandcard__bar{border-bottom-color:rgba(23,20,15,.10)!important}
+html[data-theme="light"] .hotspot__label{color:#fffaf0!important}
+html[data-theme="light"] .plan:hover{background:color-mix(in srgb,var(--gold) 8%,#fff)}
+/* light mode: the mock browser card and its switch are surfaces, not glass on a photo */
+html[data-theme="light"] .white.band .brandcard{background:#ffffff;border-color:rgba(23,20,15,.12);
+  box-shadow:0 24px 60px -46px rgba(60,45,25,.45)}
+html[data-theme="light"] .white.band .brandcard__bar{background:#f3eee6;border-bottom-color:rgba(23,20,15,.10)}
+html[data-theme="light"] .white.band .brandcard__url,html[data-theme="light"] .white.band .brandcard__foot{color:#6a645c}
+html[data-theme="light"] .white.band .brandcard__name{color:#17140f}
+html[data-theme="light"] .white.band .brandcard__foot b{color:#3f3a33}
+html[data-theme="light"] .white.band .white__ctrl p{color:#5d564c}
+html[data-theme="light"] .white.band .seg{background:#ffffff;border-color:rgba(23,20,15,.12)}
+html[data-theme="light"] .white.band .seg button{color:#5d564c}
+html[data-theme="light"] .white.band .seg button.is-on{color:var(--on-gold)}
+html[data-theme="light"] .door__panel .opt{color:#3f3a33;background:#fff;border-color:rgba(23,20,15,.12)}
+html[data-theme="light"] .door__panel .opt:hover{background:#f7f2ea}
+html[data-theme="light"] .door__panel .opt.is-on{background:var(--gold);color:var(--on-gold);border-color:var(--gold)}
+html[data-theme="light"] .cur__label{color:#6a645c}
+html[data-theme="light"] .door__hint{color:#6a645c}
