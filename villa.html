@@ -69,7 +69,9 @@
   fs.text=[
   'precision highp float;',
   'varying vec2 v;',
-  'uniform sampler2D tex;',
+  'uniform sampler2D texA;',
+  'uniform sampler2D texB;',
+  'uniform float mixv;',
   'uniform float yaw,pitch,fov,aspect;',
   'const float PI=3.14159265359;',
   'void main(){',
@@ -82,7 +84,7 @@
   '  float lon=atan(d.x,d.z);',
   '  float lat=asin(clamp(d.y,-1.0,1.0));',
   '  vec2 tuv=vec2(lon/(2.0*PI)+0.5,0.5-lat/PI);',
-  '  gl_FragColor=texture2D(tex,tuv);',
+  '  gl_FragColor=mix(texture2D(texA,tuv),texture2D(texB,tuv),mixv);',
   '}'].join('\n');
 
   function sh(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
@@ -97,46 +99,61 @@
   gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
   var U={yaw:gl.getUniformLocation(prog,'yaw'),pitch:gl.getUniformLocation(prog,'pitch'),
          fov:gl.getUniformLocation(prog,'fov'),aspect:gl.getUniformLocation(prog,'aspect'),
-         tex:gl.getUniformLocation(prog,'tex')};
+         texA:gl.getUniformLocation(prog,'texA'),texB:gl.getUniformLocation(prog,'texB'),
+         mixv:gl.getUniformLocation(prog,'mixv')};
 
   var VIEWS=[
-    {id:'living',  ar:'الصالة',  en:'Living room', yaw:180, pitch:-22},
-    {id:'terrace', ar:'التراس',  en:'Terrace view', yaw:205, pitch:-26},
-    {id:'kitchen', ar:'المطبخ',  en:'Kitchen',     yaw:270, pitch:-10, fov:70}
+    {id:'living',  ar:'الصالة',  en:'Living room', pano:'living',  yaw:50,  pitch:-6},
+    {id:'terrace', ar:'التراس',  en:'Terrace',     pano:'terrace', yaw:180, pitch:-18, fov:58},
+    {id:'kitchen', ar:'المطبخ',  en:'Kitchen',     pano:'kitchen', yaw:0,   pitch:-8,  fov:70}
   ];
-  var yaw=180*Math.PI/180, pitch=-22*Math.PI/180, fov=75*Math.PI/180;
+  var PANOS={living:'villa-pano.webp',terrace:'villa-pano-terrace.webp',kitchen:'villa-pano-kitchen.webp'};
+  var JPG  ={living:'villa-pano.jpg', terrace:'villa-pano-terrace.jpg', kitchen:'villa-pano-kitchen.jpg'};
+  var yaw=50*Math.PI/180, pitch=-6*Math.PI/180, fov=75*Math.PI/180;
   /* portrait screens get a wider vertical field so the view is not a narrow slice */
   function fovFor(){ var a=window.innerWidth/Math.max(1,window.innerHeight); return (a<0.95?95:75)*Math.PI/180; }
   function fovOf(id){ for(var i=0;i<VIEWS.length;i++){ if(VIEWS[i].id===id&&VIEWS[i].fov) return VIEWS[i].fov*Math.PI/180; } return fovFor(); }
   var active='living', anim=null, ready=false;
 
-  var tex=gl.createTexture();
-  gl.bindTexture(gl.TEXTURE_2D,tex);
-  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([12,12,14,255]));
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  /* three rooms, three viewpoints: each preset owns a panorama, and moving
+     between them dissolves rather than jumping, because the eye changes */
+  var texs={}, panoCur='living', panoTo=null, mixv=0, fadeAnim=null;
 
-  var img=new Image();
-  img.onload=function(){
-    gl.bindTexture(gl.TEXTURE_2D,tex);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+  function blankTex(){
+    var t=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([12,12,14,255]));
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-    /* no mipmaps: at the equirect wrap the uv derivative jumps and mipmapping
-       picks a coarse level there, drawing a visible dashed line down the seam */
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-    ready=true;
-    document.getElementById('vload').classList.add('gone');
-    draw();
-    window.__villaReady=true;
-  };
-  img.onerror=function(){ if(!/\.jpg$/.test(img.src)){ img.src='villa-pano.jpg'; }
-    else { document.getElementById('vload').textContent='الصورة مش راضية تتحمّل.'; } };
-  var tq=new URLSearchParams(location.search).get('tex');
-  img.src = tq==='2k' ? 'villa-pano-2k.webp' : 'villa-pano.webp';
+    return t;
+  }
+  function loadPano(id,cb){
+    if(texs[id]&&texs[id].ready){ if(cb) cb(); return; }
+    if(texs[id]&&texs[id].img){ if(cb) texs[id].cbs.push(cb); return; }
+    var e={tex:blankTex(),ready:false,img:new Image(),cbs:cb?[cb]:[]};
+    texs[id]=e;
+    e.img.onload=function(){
+      gl.bindTexture(gl.TEXTURE_2D,e.tex);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,e.img);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      /* no mipmaps: at the equirect wrap the uv derivative jumps and mipmapping
+         picks a coarse level there, drawing a visible dashed line down the seam */
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+      e.ready=true;
+      var c=e.cbs; e.cbs=[]; for(var i=0;i<c.length;i++) c[i]();
+      if(id===panoCur&&!ready){ ready=true;
+        document.getElementById('vload').classList.add('gone');
+        draw(); window.__villaReady=true; }
+    };
+    e.img.onerror=function(){ if(!/\.jpg$/.test(e.img.src)){ e.img.src=JPG[id]||'villa-pano.jpg'; }
+      else { document.getElementById('vload').textContent='الصورة مش راضية تتحمّل.'; } };
+    var tq=new URLSearchParams(location.search).get('tex');
+    e.img.src = (id==='living'&&tq==='2k') ? 'villa-pano-2k.webp' : PANOS[id];
+  }
+  loadPano('living');
 
   function size(){
     var dpr=Math.min(window.devicePixelRatio||1,2);
@@ -147,8 +164,11 @@
     if(!ready) return;
     gl.uniform1f(U.yaw,yaw); gl.uniform1f(U.pitch,pitch);
     gl.uniform1f(U.fov,fov); gl.uniform1f(U.aspect,cv.width/cv.height);
-    gl.uniform1i(U.tex,0);
-    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,tex);
+    var a=(texs[panoCur]&&texs[panoCur].tex)||blankTex();
+    var b=(panoTo&&texs[panoTo])?texs[panoTo].tex:a;
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,a); gl.uniform1i(U.texA,0);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D,b); gl.uniform1i(U.texB,1);
+    gl.uniform1f(U.mixv,mixv);
     gl.drawArrays(gl.TRIANGLES,0,3);
   }
 
@@ -170,13 +190,22 @@
   function goTo(v){
     if(!ready) return;
     setActive(v.id);
-    var ty=v.yaw*Math.PI/180, tp=v.pitch*Math.PI/180;
-    var d=ty-yaw;
-    while(d>Math.PI) d-=2*Math.PI;
-    while(d<-Math.PI) d+=2*Math.PI;
-    var tf=fovOf(v.id);
-    anim={t0:performance.now(),dur:1300,y0:yaw,p0:pitch,dy:d,dp:tp-pitch,f0:fov,df:tf-fov};
-    hintOff();
+    var ty=v.yaw*Math.PI/180, tp=v.pitch*Math.PI/180, tf=fovOf(v.id);
+    function start(){
+      var d=ty-yaw;
+      while(d>Math.PI) d-=2*Math.PI;
+      while(d<-Math.PI) d+=2*Math.PI;
+      anim={t0:performance.now(),dur:1300,y0:yaw,p0:pitch,dy:d,dp:tp-pitch,f0:fov,df:tf-fov};
+      if(v.pano&&v.pano!==panoCur){ panoTo=v.pano; mixv=0; fadeAnim={t0:performance.now()+200,dur:620}; }
+      hintOff();
+    }
+    if(v.pano&&v.pano!==panoCur&&!(texs[v.pano]&&texs[v.pano].ready)){
+      var el=document.getElementById('vload');
+      el.textContent='بنجهّز المشهد…'; el.classList.remove('gone');
+      loadPano(v.pano,function(){ el.classList.add('gone'); start(); });
+      return;
+    }
+    start();
   }
   function hintOff(){ var h=document.getElementById('vhint'); if(h) h.classList.add('gone'); }
 
@@ -186,6 +215,12 @@
       yaw=anim.y0+anim.dy*e; pitch=anim.p0+anim.dp*e; fov=anim.f0+anim.df*e;
       draw();
       if(t>=1){ anim=null; }
+    }
+    if(fadeAnim){
+      var ft=Math.max(0,Math.min(1,(now-fadeAnim.t0)/fadeAnim.dur));
+      mixv=ft*ft*(3-2*ft);
+      draw();
+      if(ft>=1){ panoCur=panoTo; panoTo=null; mixv=0; fadeAnim=null; draw(); }
     }
     requestAnimationFrame(frame);
   }
@@ -215,6 +250,10 @@
   window.__villaDraw=draw;
   window.__villaGoTo=goTo;
   window.__villaViews=VIEWS.map(function(v){return v.id;});
+  window.__villaSetCam=function(y,p,f){ if(y!==undefined) yaw=y*Math.PI/180; if(p!==undefined) pitch=p*Math.PI/180;
+    if(f!==undefined) fov=f*Math.PI/180; draw(); };
+  window.__villaPano=function(id,cb){ if(texs[id]&&texs[id].ready){ panoCur=id; panoTo=null; mixv=0; draw(); if(cb)cb(); return; }
+    loadPano(id,function(){ panoCur=id; panoTo=null; mixv=0; draw(); if(cb)cb(); }); };
 })();
 </script>
 </body>
