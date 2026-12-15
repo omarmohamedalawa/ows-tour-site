@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>OWS Tour — المشهد التجريبي ٣٦٠°</title>
+<meta name="theme-color" content="#0b0b0c" />
+<link rel="stylesheet" href="site.css" />
+<style>
+  html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-family:var(--ar);overflow:hidden}
+  #gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+  #gl.drag{cursor:grabbing}
+  .vtop{position:fixed;inset-inline:0;top:0;display:flex;align-items:center;justify-content:space-between;
+    padding:14px var(--pad);z-index:5;pointer-events:none;
+    background:linear-gradient(180deg,rgba(8,8,10,.72),rgba(8,8,10,0))}
+  .vtop a,.vtop span{pointer-events:auto}
+  .vbrand{font-family:var(--lat);letter-spacing:.14em;font-size:15px;font-weight:700;color:var(--text);text-decoration:none}
+  .vbrand i{font-style:normal;color:var(--gold)}
+  .vbadge{font-size:12px;letter-spacing:.04em;color:var(--gold-hi);border:1px solid var(--line);
+    border-radius:999px;padding:6px 12px;background:rgba(12,12,14,.5);backdrop-filter:blur(8px)}
+  .vback{font-size:13px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-2)}
+  .vback:hover{color:var(--gold)}
+  .vbottom{position:fixed;inset-inline:0;bottom:0;z-index:5;padding:16px var(--pad) calc(18px + env(safe-area-inset-bottom));
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;
+    background:linear-gradient(0deg,rgba(8,8,10,.82),rgba(8,8,10,0))}
+  .vchip{font:inherit;font-size:13px;color:var(--text);background:rgba(16,16,19,.6);border:1px solid var(--line);
+    border-radius:999px;padding:9px 16px;cursor:pointer;backdrop-filter:blur(10px);transition:border-color .3s var(--ease),color .3s var(--ease)}
+  .vchip:hover{border-color:var(--gold);color:var(--gold-hi)}
+  .vchip[aria-pressed="true"]{border-color:var(--gold);color:var(--on-gold);background:var(--gold)}
+  .vhint{position:fixed;inset-inline:0;bottom:74px;text-align:center;font-size:12px;color:var(--dim);z-index:4;
+    transition:opacity .6s var(--ease)}
+  .vhint.gone{opacity:0}
+  .vload{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:9;
+    font-size:13px;color:var(--muted);transition:opacity .5s var(--ease)}
+  .vload.gone{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-label="360 panorama"></canvas>
+
+<div class="vtop">
+  <a class="vbrand" href="index.html">OWS<i>TOUR</i></a>
+  <span class="vbadge" id="vbadge">مشهد تجريبي · فيلا</span>
+  <a class="vback" href="index.html" id="vback">رجوع للموقع</a>
+</div>
+
+<div class="vhint" id="vhint">اسحب لتلفّ حول الغرفة · عجلة الماوس للتقريب</div>
+
+<div class="vbottom" id="vchips"></div>
+<div class="vload" id="vload">بنجهّز المشهد…</div>
+
+<script>
+(function(){
+  var cv=document.getElementById('gl');
+  var lost=false;
+  cv.addEventListener('webglcontextlost',function(e){ e.preventDefault(); lost=true;
+    if(new URLSearchParams(location.search).get('tex')!=='2k'){
+      location.replace('villa.html?tex=2k'); return;
+    }
+    var l=document.getElementById('vload');
+    l.textContent='المتصفح وقف تسريع الرسم. افتح الصفحة تاني.'; l.classList.remove('gone'); });
+  var gl=cv.getContext('webgl',{antialias:true,alpha:false});
+  if(!gl){document.getElementById('vload').textContent='WebGL مش متاح على المتصفح ده.';return;}
+
+  var vs=document.createElement('script'); vs.type='x-shader/x-vertex';
+  vs.text='attribute vec2 a;varying vec2 v;void main(){v=a;gl_Position=vec4(a,0.0,1.0);}';
+  var fs=document.createElement('script'); fs.type='x-shader/x-fragment';
+  fs.text=[
+  'precision highp float;',
+  'varying vec2 v;',
+  'uniform sampler2D tex;',
+  'uniform float yaw,pitch,fov,aspect;',
+  'const float PI=3.14159265359;',
+  'void main(){',
+  '  float th=tan(fov*0.5);',
+  '  vec2 p=v; p.x*=aspect;',
+  '  vec3 f=vec3(sin(yaw)*cos(pitch),sin(pitch),cos(yaw)*cos(pitch));',
+  '  vec3 r=normalize(cross(vec3(0.0,1.0,0.0),f));',
+  '  vec3 u=cross(f,r);',
+  '  vec3 d=normalize(f+r*(p.x*th)+u*(p.y*th));',
+  '  float lon=atan(d.x,d.z);',
+  '  float lat=asin(clamp(d.y,-1.0,1.0));',
+  '  vec2 tuv=vec2(lon/(2.0*PI)+0.5,0.5-lat/PI);',
+  '  gl_FragColor=texture2D(tex,tuv);',
+  '}'].join('\n');
+
+  function sh(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){console.error(gl.getShaderInfoLog(s));} return s;}
+  var prog=gl.createProgram();
+  gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs.text));
+  gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs.text));
+  gl.linkProgram(prog); gl.useProgram(prog);
+  var buf=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  var loc=gl.getAttribLocation(prog,'a'); gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  var U={yaw:gl.getUniformLocation(prog,'yaw'),pitch:gl.getUniformLocation(prog,'pitch'),
+         fov:gl.getUniformLocation(prog,'fov'),aspect:gl.getUniformLocation(prog,'aspect'),
+         tex:gl.getUniformLocation(prog,'tex')};
+
+  var VIEWS=[
+    {id:'living',  ar:'الصالة',  en:'Living room', yaw:62,  pitch:-4},
+    {id:'terrace', ar:'التراس',  en:'Terrace',     yaw:168, pitch:-14},
+    {id:'kitchen', ar:'المطبخ',  en:'Kitchen',     yaw:300, pitch:-5}
+  ];
+  var yaw=62*Math.PI/180, pitch=-4*Math.PI/180, fov=75*Math.PI/180;
+  var active='living', anim=null, ready=false;
+
+  var tex=gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([12,12,14,255]));
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+
+  var img=new Image();
+  img.onload=function(){
+    gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    /* no mipmaps: at the equirect wrap the uv derivative jumps and mipmapping
+       picks a coarse level there, drawing a visible dashed line down the seam */
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    ready=true;
+    document.getElementById('vload').classList.add('gone');
+    draw();
+    window.__villaReady=true;
+  };
+  img.onerror=function(){ if(!/\.jpg$/.test(img.src)){ img.src='villa-pano.jpg'; }
+    else { document.getElementById('vload').textContent='الصورة مش راضية تتحمّل.'; } };
+  var tq=new URLSearchParams(location.search).get('tex');
+  img.src = tq==='2k' ? 'villa-pano-2k.webp' : 'villa-pano.webp';
+
+  function size(){
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    cv.width=Math.round(cv.clientWidth*dpr); cv.height=Math.round(cv.clientHeight*dpr);
+    gl.viewport(0,0,cv.width,cv.height);
+  }
+  function draw(){
+    if(!ready) return;
+    gl.uniform1f(U.yaw,yaw); gl.uniform1f(U.pitch,pitch);
+    gl.uniform1f(U.fov,fov); gl.uniform1f(U.aspect,cv.width/cv.height);
+    gl.uniform1i(U.tex,0);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+  }
+
+  var chips=document.getElementById('vchips');
+  VIEWS.forEach(function(v){
+    var b=document.createElement('button');
+    b.className='vchip'; b.type='button'; b.dataset.id=v.id;
+    b.textContent=v.ar; b.setAttribute('aria-pressed',v.id===active?'true':'false');
+    b.addEventListener('click',function(){ goTo(v); });
+    chips.appendChild(b);
+  });
+  function setActive(id){
+    active=id;
+    Array.prototype.forEach.call(chips.children,function(b){
+      b.setAttribute('aria-pressed',b.dataset.id===id?'true':'false');
+    });
+  }
+  function ease(t){ return t<0.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2; }
+  function goTo(v){
+    if(!ready) return;
+    setActive(v.id);
+    var ty=v.yaw*Math.PI/180, tp=v.pitch*Math.PI/180;
+    var d=ty-yaw;
+    while(d>Math.PI) d-=2*Math.PI;
+    while(d<-Math.PI) d+=2*Math.PI;
+    anim={t0:performance.now(),dur:1300,y0:yaw,p0:pitch,dy:d,dp:tp-pitch};
+    hintOff();
+  }
+  function hintOff(){ var h=document.getElementById('vhint'); if(h) h.classList.add('gone'); }
+
+  function frame(now){
+    if(anim){
+      var t=Math.min(1,(now-anim.t0)/anim.dur), e=ease(t);
+      yaw=anim.y0+anim.dy*e; pitch=anim.p0+anim.dp*e;
+      draw();
+      if(t>=1){ anim=null; }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  var down=false, lx=0, ly=0, moved=0;
+  cv.addEventListener('pointerdown',function(e){ down=true; moved=0; lx=e.clientX; ly=e.clientY;
+    cv.classList.add('drag'); cv.setPointerCapture(e.pointerId); anim=null; });
+  cv.addEventListener('pointermove',function(e){
+    if(!down) return;
+    var dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY; moved+=Math.abs(dx)+Math.abs(dy);
+    yaw-=dx*0.0042; pitch=Math.max(-0.9,Math.min(0.9,pitch+dy*0.0032));
+    if(moved>6) hintOff();
+    draw();
+  });
+  cv.addEventListener('pointerup',function(e){ down=false; cv.classList.remove('drag');
+    if(cv.hasPointerCapture&&cv.hasPointerCapture(e.pointerId)) cv.releasePointerCapture(e.pointerId); });
+  cv.addEventListener('pointercancel',function(){ down=false; cv.classList.remove('drag'); });
+  cv.addEventListener('wheel',function(e){
+    e.preventDefault(); anim=null;
+    fov=Math.max(50*Math.PI/180,Math.min(95*Math.PI/180,fov+e.deltaY*0.0009)); draw(); hintOff();
+  },{passive:false});
+  window.addEventListener('resize',function(){ size(); draw(); });
+
+  size(); draw(); requestAnimationFrame(frame);
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) draw(); });
+  window.__villaDraw=draw;
+  window.__villaGoTo=goTo;
+  window.__villaViews=VIEWS.map(function(v){return v.id;});
+})();
+</script>
+</body>
+</html>
