@@ -130,6 +130,7 @@ var T = {
   'plans.h': ['اختار على قد شغلك.', 'Pick what fits the work you do.'],
   'plan.free.d': ['جرّب على شقة واحدة قبل ما تدفع.', 'Try it on one flat before you pay.'],
   'plan.permonth': ['/شهر', '/mo'],
+  'plan.cur': ['ج.م', 'EGP'],
   'plan.free.f1': ['جولة واحدة', 'One tour'],
   'plan.free.f2': ['٦ غرف', '6 rooms'],
   'plan.free.f3': ['رابط مشاركة', 'Shareable link'],
@@ -153,7 +154,7 @@ var T = {
   'pay.h': ['أو ادفع للجولة', 'Or pay per tour'],
   'pay.p': ['من غير اشتراك. تدفع للجولة الواحدة وتسيبها منشورة.', 'No subscription. Pay for one tour and leave it published.'],
   'pay.unit': ['للجولة', 'per tour'],
-  'plans.note': ['الأسعار بالجنيه المصري شهريًا. أسعار الدولار تقريبية على ٥٤٫٠٩ ج.م للدولار (١٤ ديسمبر ٢٠٢٦).', 'Prices are monthly in Egyptian pounds. Dollar figures are approximate at EGP 54.09 per USD (14 December 2026).'],
+  'plans.note': ['الأسعار بالجنيه المصري (ج.م) شهريًا. الدولار على 50 ج.م.', 'Prices are monthly in Egyptian pounds (EGP). One dollar is EGP 50.'],
   'foot.tag': ['جولات ٣٦٠° للعقارات، من رندر واحد لرابط يفتحه عميلك.', '360° property walkthroughs, from one render to a link your client opens.'],
   'foot.c1': ['المنتج', 'Product'],
   'foot.c2': ['OWS', 'OWS'],
@@ -312,12 +313,16 @@ function storyFrame() {
 /* Doorways section: a map, not a single path. Each room has a list of the doors
    that are actually visible in its own render, and each door carries its own
    position, its own label and its own destination.
-   Images: room-ext, room-living, room-kitchen and room-bed are the site's own
-   original VR renders. room-hall and room-bath (the hallway and the bathroom)
-   were GENERATED with an image model from the originals as references, to match
-   the set's dusk lighting, concrete and timber palette, camera height and 16:9
-   framing. They are not photographs and they are not part of the Tour Studio
-   tour record.
+   Images: room-ext, room-living and room-kitchen are the site's own original VR
+   renders. The other five were GENERATED with an image model from the originals
+   as references, to match the set's dusk lighting, concrete and timber palette,
+   camera height and 16:9 framing: the hallway (room-hall2), the guest bathroom
+   (room-guestbath), the ensuite (room-bath), the dressing room (room-dress) and
+   the bedroom (room-bed3, regenerated from the original bedroom render so that
+   three separate doorways are visible in one frame). They are not photographs
+   and they are not part of the Tour Studio tour record. The original bedroom
+   render (room-bed.webp) is the reference for that one and is no longer used on
+   any page.
    `hot` is measured on the rendered image, as a percentage of that image's width
    and height, and every ring sits on a door that is visible in its own frame.
    Two labels are inferences rather than facts, because a closed or glazed door

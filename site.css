@@ -141,8 +141,7 @@ html[data-theme="light"] .icobtn__moon{display:block}
 html[data-theme="light"] .glasscard{color:var(--text);background:var(--glass)}
 .glasscard__k{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
 .glasscard__steps{margin-top:14px;display:grid;gap:10px}
-.glasscard__steps li{display:flex;align-items:center;gap:12px;font-size:13.5px;padding-bottom:10px;border-bottom:1px solid var(--glass-line)}
-.glasscard__steps li:last-child{border-bottom:0;padding-bottom:0}
+.glasscard__steps li{display:flex;align-items:center;gap:12px;font-size:13.5px}
 .glasscard__n{font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:.1em}
 .glasscard__foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
 .glasscard__meta{font-size:11.5px;opacity:.7}
@@ -223,7 +222,7 @@ html[data-theme="light"] .num{-webkit-text-stroke:1px rgba(23,20,15,.22)}
 .door{background:var(--bg-2)}
 .door__inner{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,72px);align-items:center}
 .door__copy{max-width:520px}
-.door__panel{margin-top:26px;border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--panel)}
+.door__panel{margin-top:26px;border-radius:16px;padding:16px;background:var(--panel)}
 .door__q{font-size:12px;color:var(--dim);margin:0;letter-spacing:.02em}
 .door__opts{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
 .opt{border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:12.5px;color:var(--muted);transition:var(--d2);background:transparent}
@@ -292,13 +291,13 @@ html[data-theme="light"] .num{-webkit-text-stroke:1px rgba(23,20,15,.22)}
 .cur{display:inline-flex;padding:4px;border:1px solid var(--line);border-radius:999px;gap:4px;background:var(--panel)}
 .cur button{padding:8px 16px;border-radius:999px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--muted);transition:var(--d2)}
 .cur button.is-on{background:var(--gold);color:var(--on-gold)}
+/* the plans read as four blocks by spacing and a soft surface, not by rules */
 .plans__grid{max-width:var(--maxw);margin:clamp(28px,5vh,52px) auto 0;display:grid;grid-template-columns:repeat(4,1fr);
-  gap:0;border-top:1px solid var(--line)}
-.plan{position:relative;display:flex;flex-direction:column;padding:28px clamp(14px,1.6vw,24px) 32px;
-  border-inline-start:1px solid var(--line);transition:background var(--d3)}
-.plan:first-child{border-inline-start:0}
-.plan:hover{background:var(--panel)}
-.plan--hero{background:color-mix(in srgb,var(--gold) 8%,transparent);border-top:1px solid var(--gold);margin-top:-1px}
+  gap:clamp(10px,1.2vw,16px)}
+.plan{position:relative;display:flex;flex-direction:column;padding:clamp(20px,2vw,26px);
+  border-radius:16px;background:var(--panel);transition:background var(--d3)}
+.plan:hover{background:color-mix(in srgb,var(--gold) 7%,var(--panel))}
+.plan--hero{background:color-mix(in srgb,var(--gold) 11%,var(--panel))}
 .plan__flag{display:inline-block;align-self:flex-start;margin-bottom:12px;font-size:10px;font-weight:600;color:var(--on-gold);
   background:var(--gold);border-radius:999px;padding:4px 11px}
 .plan h3{font-family:var(--lat);font-size:19px;letter-spacing:.01em}
@@ -306,15 +305,16 @@ html[data-theme="light"] .num{-webkit-text-stroke:1px rgba(23,20,15,.22)}
 .plan__price{display:flex;align-items:baseline;gap:6px;margin:16px 0 18px;flex-wrap:wrap}
 .plan__price b{font-family:var(--lat);font-size:clamp(26px,2.6vw,36px);font-weight:600;letter-spacing:-.02em;line-height:1}
 .plan__price span{font-size:12px;color:var(--dim)}
-.plan__price .p-usd{display:none}
-html[data-cur="usd"] .plan__price .p-egp{display:none}
-html[data-cur="usd"] .plan__price .p-usd{display:inline}
+.plan__price .p-usd,.payper__price .p-usd{display:none}
+html[data-cur="usd"] .plan__price .p-egp,html[data-cur="usd"] .plan__price .plan__cur,
+html[data-cur="usd"] .payper__price .p-egp,html[data-cur="usd"] .payper__price .plan__cur{display:none}
+html[data-cur="usd"] .plan__price .p-usd,html[data-cur="usd"] .payper__price .p-usd{display:inline}
 .plan ul{display:grid;gap:9px;flex:1;margin-bottom:22px}
 .plan li{position:relative;padding-inline-start:18px;font-size:13px;color:var(--muted)}
 .plan li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:7px;height:7px;border-radius:2px;
   border:1px solid var(--gold);transform:rotate(45deg)}
 .payper{max-width:var(--maxw);margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;
-  border:1px solid var(--line);border-top:0;padding:22px 24px;background:var(--panel)}
+  padding:22px 24px;border-radius:16px;background:var(--panel)}
 .payper h3{font-family:var(--lat);font-size:17px}
 .payper p{font-size:13px;color:var(--muted);margin-top:5px}
 .payper__price{display:flex;align-items:baseline;gap:9px}
@@ -323,7 +323,7 @@ html[data-cur="usd"] .plan__price .p-usd{display:inline}
 .plans__note{max-width:var(--maxw);margin:18px auto 0;font-size:11.5px;color:var(--dim);line-height:1.7}
 
 /* ===== footer ===== */
-.foot{background:var(--bg-3);padding:clamp(44px,7vh,80px) var(--pad) 34px;border-top:1px solid var(--line-2)}
+.foot{background:var(--bg-3);padding:clamp(44px,7vh,80px) var(--pad) 34px}
 .foot__row{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .foot__brand{display:flex;direction:ltr;align-items:baseline;gap:.16em;font-family:var(--lat);font-weight:600;letter-spacing:.16em;font-size:17px}
 .foot__tag{font-size:13px;color:var(--dim);max-width:36ch}
@@ -332,8 +332,7 @@ html[data-cur="usd"] .plan__price .p-usd{display:inline}
 .foot__cols h4{font-size:12px;letter-spacing:.1em;color:var(--dim);font-weight:600;margin-bottom:12px}
 .foot__cols a{display:block;font-size:13.5px;color:var(--muted);padding:4px 0;transition:color var(--d2)}
 .foot__cols a:hover{color:var(--gold)}
-.foot__legal{max-width:var(--maxw);margin:clamp(26px,4vh,44px) auto 0;padding-top:18px;border-top:1px solid var(--line-2);
-  font-size:11.5px;color:var(--dim)}
+.foot__legal{max-width:var(--maxw);margin:clamp(30px,5vh,52px) auto 0;font-size:11.5px;color:var(--dim)}
 
 /* ===== reveal ===== */
 .rv{opacity:0;transform:translateY(24px);transition:opacity var(--d4) var(--ease),transform var(--d4) var(--ease)}
@@ -349,10 +348,7 @@ html[data-cur="usd"] .plan__price .p-usd{display:inline}
   .white__ctrl{text-align:center}
   .how__steps{grid-template-columns:repeat(2,1fr)}
   .plans__grid{grid-template-columns:repeat(2,1fr)}
-  .plan{border-top:1px solid var(--line);padding:24px clamp(12px,3vw,20px) 26px}
-  .plan:nth-child(-n+2){border-top:0}
-  .plan:nth-child(odd){border-inline-start:0}
-  .plan--hero{margin-top:0}
+  .plan{padding:24px clamp(14px,3vw,20px) 26px}
   .top__nav{display:none}
   .top__cta{display:none}
 }
@@ -377,9 +373,7 @@ html[data-cur="usd"] .plan__price .p-usd{display:inline}
   .how__steps li{border-top:1px solid var(--line-2);padding-top:16px}
   .how__steps li:first-child{border-top:0;padding-top:0}
   .plans__grid{grid-template-columns:1fr}
-  .plan{border-inline-start:0;border-top:1px solid var(--line);padding:22px 0 24px}
-  .plan:nth-child(-n+2){border-top:1px solid var(--line)}
-  .plan:first-child{border-top:0}
+  .plan{padding:22px 18px 24px}
   .payper{padding:18px}
   .foot__cols{grid-template-columns:1fr 1fr}
   .foot__row .btn{margin-inline-start:0;width:100%}
@@ -453,9 +447,8 @@ html[dir="ltr"] .door__scrim{background:linear-gradient(to top,rgba(8,8,10,.96) 
 .plan__price{margin:20px 0 24px}
 .plan__price b{font-size:clamp(30px,3vw,44px)}
 .plan__price span{font-size:13px}
-.plan ul{gap:0;margin-bottom:26px}
-.plan li{font-size:14px;padding-top:11px;padding-bottom:11px;padding-inline-start:20px;border-bottom:1px solid var(--line-2);color:var(--text)}
-.plan li:last-child{border-bottom:0}
+.plan ul{gap:11px;margin-bottom:26px}
+.plan li{font-size:14px;padding-top:0;padding-bottom:0;padding-inline-start:20px;color:var(--text)}
 .plan .btn{height:48px;font-size:14px}
 .payper{padding:26px clamp(18px,2vw,30px)}
 .payper h3{font-size:19px}
@@ -648,7 +641,7 @@ section{padding-top:clamp(38px,7vw,64px)!important;padding-bottom:clamp(38px,7vw
 p,li{font-size:16px!important;line-height:1.6!important}
 .kicker,.beat__meta,.plans__note,.foot__legal,.opt,.brandcard__url,.how__n,.num,
 .plan p,.plan li,.plan__note,.foot a,.foot h4,.foot__tag,.door__hint,.walk__hint,
-.seg button,.cur button,.btn--sm,.top__nav a,.foot__brand{font-size:13px!important;line-height:1.55!important}
+.seg button,.btn--sm,.top__nav a,.foot__brand{font-size:13px!important;line-height:1.55!important}
 h2{font-size:clamp(21px,6vw,30px)!important;line-height:1.28!important}
 h3{font-size:clamp(17px,4.4vw,20px)!important;line-height:1.35!important}
 .kicker span,.beat__meta{letter-spacing:.02em}
@@ -666,7 +659,7 @@ h3{font-size:clamp(17px,4.4vw,20px)!important;line-height:1.35!important}
 
 /* motion: quick and finished, nothing keeps moving */
 .beat__copy>*,.beat__media img,.band__media img,.plan,.foot__cols>div,.door__img,.brandcard__body,
-.top,.icobtn,.btn,.seg button,.cur button{transition-duration:var(--d3)!important;transition-timing-function:var(--ease-out)!important}
+.top,.icobtn,.btn,.seg button{transition-duration:var(--d3)!important;transition-timing-function:var(--ease-out)!important}
 .pin__ring,.hotspot__ring{animation:none!important}
 .hero__scroll i{animation-duration:var(--d5)!important}
 html{scroll-behavior:auto!important}
@@ -793,7 +786,7 @@ html,body{overflow-x:clip!important;max-width:100%!important}
   --ease-io:cubic-bezier(.65,0,.35,1);
 }
 .kicker,.glasscard__k,.glasscard__n,.scene__meta,.phone__pill,.phone__link,.door__badge,
-.brandcard__url,.cur button,.num,.beat__meta,.how__n,.foot__legal,.intro__mark,.top__brand,
+.brandcard__url,.num,.beat__meta,.how__n,.foot__legal,.intro__mark,.top__brand,
 .foot__brand,.foot__tag{font-family:var(--num)!important;font-variant-numeric:tabular-nums}
 .kicker,.glasscard__k{font-family:var(--ar)!important}
 *{transition-timing-function:var(--ease-out)!important;animation-timing-function:var(--ease-out)!important}
@@ -828,3 +821,11 @@ html,body{overflow-x:clip!important;max-width:100%!important}
    what to do when none is */
 .door__state[data-lead] b{color:var(--gold-hi)}
 .door__state:not([data-lead]) b{display:none}
+
+/* ===== fewer rules: the page carries its structure with space and tone, not hairlines ===== */
+section:not(.hero){padding-top:clamp(40px,6.5vw,68px)!important;padding-bottom:clamp(40px,6.5vw,68px)!important}
+.door{padding-top:26px!important;padding-bottom:30px!important}
+.foot{padding-top:52px!important}
+.plans__grid{gap:clamp(10px,1.4vw,16px)!important}
+.plans__head{margin-bottom:18px!important}
+.plans__note{margin-top:16px!important}
