@@ -70,7 +70,11 @@ var T = {
   'room.bed': ['غرفة النوم', 'Bedroom'],
   'room.out': ['الخارج', 'Outside'],
   'room.hall': ['الممر', 'Hallway'],
-  'room.bath': ['الحمام', 'Bathroom'],
+  'room.guest': ['حمام الضيوف', 'Guest bathroom'],
+  'room.ensuite': ['حمام غرفة النوم', 'Ensuite'],
+  'room.dress': ['غرفة الملابس', 'Dressing room'],
+  'door.altGuest': ['حمام ضيوف بباب خشب', 'A guest bathroom with a timber door'],
+  'door.altDress': ['غرفة ملابس بباب خشب مفتوح على غرفة النوم', 'A dressing room with an open timber door onto the bedroom'],
   'door.altHall': ['ممر بثلاث أبواب خشب وزجاج', 'A hallway with timber and glass doors'],
   'door.altBath': ['حمام بباب خشب مفتوح على الممر', 'A bathroom with an open timber door onto the corridor'],
   'door.in': ['إنت دلوقتي في', 'You are in'],
@@ -329,10 +333,14 @@ var ROOMS = {
   hall:    { hots: [{ to: 'living',  hot: [20.5, 40] },
                     { to: 'kitchen', hot: [42, 39] },
                     { to: 'bed',     hot: [62, 40] },
-                    { to: 'bath',    hot: [82, 39] }] },
+                    { to: 'guest',   hot: [82, 39] }] },
   kitchen: { hots: [{ to: 'hall',    hot: [12, 36] }] },
-  bed:     { hots: [{ to: 'hall',    hot: [10, 34] }] },
-  bath:    { hots: [{ to: 'bed',     hot: [13, 42] }] }
+  bed:     { hots: [{ to: 'hall',    hot: [5, 45] },
+                    { to: 'ensuite', hot: [13, 28] },
+                    { to: 'dress',   hot: [18, 52] }] },
+  guest:   { hots: [{ to: 'hall',    hot: [83, 45] }] },
+  ensuite: { hots: [{ to: 'bed',     hot: [13, 42] }] },
+  dress:   { hots: [{ to: 'bed',     hot: [13, 45] }] }
 };
 var currentRoom = 'out';
 function roomLabel(room) { return T['room.' + room][lang === 'en' ? 1 : 0]; }
@@ -344,7 +352,7 @@ function buildDoorUI() {
     box.innerHTML = '';
     hots.forEach(function (h, i) {
       var b = document.createElement('button');
-      b.type = 'button'; b.className = 'hotspot'; b.setAttribute('data-hot', i);
+      b.type = 'button'; b.className = 'hotspot' + (i % 2 ? ' alt' : ''); b.setAttribute('data-hot', i);
       b.setAttribute('aria-label', roomLabel(h.to));
       b.innerHTML = '<span class="hotspot__ring"></span><span class="hotspot__dot"></span>' +
                     '<span class="hotspot__label"></span>';
