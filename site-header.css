@@ -18,22 +18,24 @@
    ============================================================ */
 
 .hdr {
-  --hdr-line: var(--line, rgba(128, 128, 128, .25));
-  --hdr-line-2: var(--line-2, rgba(128, 128, 128, .12));
+  /* three names for the same tokens: the site's, the studio's --site- copies
+     of them, and a plain value so a page that carries none still reads */
+  --hdr-line: var(--line, var(--site-line, rgba(128, 128, 128, .25)));
+  --hdr-line-2: var(--line-2, var(--site-line-2, rgba(128, 128, 128, .12)));
   --hdr-hair: var(--hair, var(--hdr-line-2));
-  --hdr-gold: var(--gold, #e0a45a);
-  --hdr-on-gold: var(--on-gold, #171207);
-  --hdr-text: var(--text, inherit);
-  --hdr-muted: var(--muted, currentColor);
-  --hdr-dim: var(--dim, currentColor);
-  --hdr-bg: var(--bg, #0b0b0c);
-  --hdr-pad: var(--pad, clamp(18px, 4vw, 64px));
-  --hdr-font: var(--lat, var(--font-ui, system-ui));
+  --hdr-gold: var(--gold, var(--site-gold, #e0a45a));
+  --hdr-on-gold: var(--on-gold, var(--site-on-gold, #171207));
+  --hdr-text: var(--text, var(--site-text, #f4f0e8));
+  --hdr-muted: var(--muted, var(--site-muted, #a9a29a));
+  --hdr-dim: var(--dim, var(--site-dim, #77716a));
+  --hdr-bg: var(--bg, var(--site-bg, #0b0b0c));
+  --hdr-pad: var(--pad, var(--site-pad, clamp(18px, 4vw, 64px)));
+  --hdr-font: var(--lat, var(--site-lat, var(--font-ui, system-ui)));
   --hdr-d2: var(--d2, var(--dur-2, 240ms));
   --hdr-ease: var(--ease-out, cubic-bezier(.16, 1, .3, 1));
-  /* the ground the bar sits on: the site's own lifted tone where it defines
-     one, the same lift off the page ground everywhere else */
-  --hdr-ground: var(--ground, color-mix(in srgb, var(--hdr-bg) 86%, var(--hdr-text) 14%));
+  /* the bar sits on the page's own ground, separated by a hairline: the site
+     names that tone --ground, everywhere else it is the page background */
+  --hdr-ground: var(--ground, var(--hdr-bg));
 
   /* 13 + 40 + 13: one height on every surface, whatever controls it holds */
   min-height: 66px;
