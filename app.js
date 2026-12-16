@@ -151,11 +151,8 @@ var T = {
   'plan.agency.f2': ['غرف غير محدودة', 'Unlimited rooms'],
   'plan.agency.f3': ['عدة مستخدمين', 'Multiple users'],
   'plan.agency.f4': ['دومين خاص', 'Your own domain'],
-  'pay.h': ['أو ادفع للجولة', 'Or pay per tour'],
-  'pay.p': ['من غير اشتراك. تدفع للجولة الواحدة وتسيبها منشورة.', 'No subscription. Pay for one tour and leave it published.'],
-  'pay.unit': ['للجولة', 'per tour'],
-  'plans.note': ['أسعار الخطط شهرية بالجنيه المصري (ج.م). سعر الجولة الواحدة يُدفع مرة واحدة. الدولار على 50 ج.م.', 'Plan prices are monthly, in Egyptian pounds (EGP). A single tour is a one-off price. One dollar is EGP 50.'],
-  'plans.noteUsd': ['أسعار الخطط شهرية بالدولار. سعر الجولة الواحدة يُدفع مرة واحدة. الدولار على 50 ج.م.', 'Plan prices are monthly, in US dollars. A single tour is a one-off price. One dollar is EGP 50.'],
+  'plans.note': ['أسعار الخطط شهرية بالجنيه المصري (ج.م). الدولار على 50 ج.م.', 'Plan prices are monthly, in Egyptian pounds (EGP). One dollar is EGP 50.'],
+  'plans.noteUsd': ['أسعار الخطط شهرية بالدولار. الدولار على 50 ج.م.', 'Plan prices are monthly, in US dollars. One dollar is EGP 50.'],
   'cur.label': ['العملة', 'Currency'],
   'foot.tag': ['جولات ٣٦٠° للعقارات، من رندر واحد لرابط يفتحه عميلك.', '360° property walkthroughs, from one render to a link your client opens.'],
   'foot.c1': ['المنتج', 'Product'],
@@ -583,7 +580,7 @@ $$('#cur button').forEach(function (b) {
 
 /* ---------------------------------------------------------------- reveal */
 function initReveal() {
-  var els = $$('.how__steps li, .plan, .payper, .white__head, .how__head, .plans__head, .door__copy, .door__shot, .brandcard, .white__ctrl');
+  var els = $$('.how__steps li, .plan, .white__head, .how__head, .plans__head, .door__copy, .door__shot, .brandcard, .white__ctrl');
   if (REDUCED || !('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('rv', 'in'); }); return; }
   els.forEach(function (e) { e.classList.add('rv'); });
   var io = new IntersectionObserver(function (entries) {
