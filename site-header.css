@@ -1,0 +1,304 @@
+/* ============================================================
+   One header, three surfaces.
+
+   The OWS Tour site loads this file as site-header.css. Tour Studio
+   loads the same file across the origin as ../ows-tour-site/site-header.css,
+   so there is one header in the product, not three copies of one.
+
+   Everything below is shared: the height, the padding, where the lockup
+   sits, the order of the controls, the hairline round buttons, the type
+   and its tracking, the ground it settles on. Only what sits inside
+   .hdr__id changes per surface, because that is what says who you are
+   looking at: the product on the site, the company inside the studio,
+   the client's brand on the tour.
+
+   Tokens come from whichever stylesheet the surface already carries
+   (site.css on the site, assets/site-tokens.css inside the studio), with
+   a fallback on each so the bar holds together if one is missing.
+   ============================================================ */
+
+.hdr {
+  --hdr-line: var(--line, rgba(128, 128, 128, .25));
+  --hdr-line-2: var(--line-2, rgba(128, 128, 128, .12));
+  --hdr-hair: var(--hair, var(--hdr-line-2));
+  --hdr-gold: var(--gold, #e0a45a);
+  --hdr-on-gold: var(--on-gold, #171207);
+  --hdr-text: var(--text, inherit);
+  --hdr-muted: var(--muted, currentColor);
+  --hdr-dim: var(--dim, currentColor);
+  --hdr-bg: var(--bg, #0b0b0c);
+  --hdr-pad: var(--pad, clamp(18px, 4vw, 64px));
+  --hdr-font: var(--lat, var(--font-ui, system-ui));
+  --hdr-d2: var(--d2, var(--dur-2, 240ms));
+  --hdr-ease: var(--ease-out, cubic-bezier(.16, 1, .3, 1));
+  /* the ground the bar sits on: the site's own lifted tone where it defines
+     one, the same lift off the page ground everywhere else */
+  --hdr-ground: var(--ground, color-mix(in srgb, var(--hdr-bg) 86%, var(--hdr-text) 14%));
+
+  /* 13 + 40 + 13: one height on every surface, whatever controls it holds */
+  min-height: 66px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2.4vw, 32px);
+  padding: 13px var(--hdr-pad);
+  z-index: 60;
+  background: var(--hdr-ground);
+  border-bottom: 1px solid var(--hdr-hair);
+}
+
+/* where the bar sits: the site scrolls under it, the studio pages hold it on
+   their own scroll, the tour draws it over the room */
+.hdr--fixed { position: fixed; top: 0; inset-inline: 0; }
+.hdr--sticky { position: sticky; top: 0; }
+.hdr--over { position: absolute; top: 0; left: 0; right: 0; }
+
+/* ---------- the lockup ---------- */
+.hdr__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 auto;
+  color: inherit;
+  text-decoration: none;
+}
+.hdr__mark {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--hdr-line);
+  background: transparent;
+  color: var(--hdr-gold);
+  font-family: var(--hdr-font);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  line-height: 1;
+}
+.hdr__mark img { width: 100%; height: 100%; object-fit: contain; border-radius: inherit; display: block; }
+.hdr__id { min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+.hdr__name {
+  margin: 0;
+  font-family: var(--hdr-font);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: .01em;
+  color: var(--hdr-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* the product's own wordmark keeps the brand's wide tracking: it is the one
+   name line that is set as a mark rather than as a name */
+.hdr__name--wordmark {
+  display: flex;
+  direction: ltr;
+  align-items: baseline;
+  gap: .16em;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.hdr__sub {
+  margin: 3px 0 0;
+  font-family: var(--hdr-font);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--hdr-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[dir="rtl"] .hdr__sub { letter-spacing: 0; }
+[dir="rtl"] .hdr__brand, [dir="rtl"] .hdr__id { text-align: right; }
+
+/* ---------- the controls ---------- */
+.hdr__nav {
+  display: flex;
+  gap: clamp(14px, 2vw, 28px);
+  margin-inline-start: auto;
+  font-size: 14px;
+  color: var(--hdr-muted);
+}
+.hdr__nav a { position: relative; padding: 4px 0; color: inherit; text-decoration: none; transition: color var(--hdr-d2); }
+.hdr__nav a::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 0;
+  height: 1px;
+  width: 0;
+  background: var(--hdr-gold);
+  transition: width var(--hdr-d2) var(--hdr-ease);
+}
+.hdr__nav a:hover { color: var(--hdr-text); }
+.hdr__nav a:hover::after { width: 100%; }
+
+/* one cluster, pinned to the end of the bar, in the same order in both
+   languages: theme, language, then the surface's own actions */
+.hdr__end {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  direction: ltr;
+  margin-inline-start: auto;
+  margin-inline-end: 0;
+}
+.hdr__nav + .hdr__end { margin-inline-start: 0; }
+
+/* the round hairline icon button: the theme, and the account glyph on the site */
+.hdr__ico {
+  appearance: none;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--hdr-line);
+  background: transparent;
+  color: var(--hdr-text);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: border-color var(--hdr-d2), color var(--hdr-d2);
+}
+.hdr__ico:hover { border-color: var(--hdr-gold); color: var(--hdr-gold); }
+.hdr__ico:focus-visible { outline: 2px solid var(--hdr-gold); outline-offset: 3px; }
+.hdr__ico svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* the sun is the theme you would move to, so the moon shows while it is light */
+html[data-theme="dark"] .ico-sun { display: block; }
+html[data-theme="dark"] .ico-moon { display: none; }
+html[data-theme="light"] .ico-sun { display: none; }
+html[data-theme="light"] .ico-moon { display: block; }
+
+/* the language pill: the same hairline ring as the icon buttons, holding the
+   language you would move to */
+.hdr__lang,
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  min-width: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--hdr-line);
+  background: transparent;
+  color: var(--hdr-text);
+  font-family: var(--hdr-font);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  cursor: pointer;
+  transition: border-color var(--hdr-d2), color var(--hdr-d2);
+}
+.hdr__lang:hover, .lang-toggle:hover { border-color: var(--hdr-gold); color: var(--hdr-gold); }
+.hdr__lang:focus-visible, .lang-toggle:focus-visible { outline: 2px solid var(--hdr-gold); outline-offset: 3px; }
+/* the studio builds the pill as two buttons and hides the language you are in */
+.lang-toggle { padding: 0; overflow: hidden; }
+.lang-toggle .lang-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  min-width: 44px;
+  height: 100%;
+  padding: 0 12px;
+  cursor: pointer;
+  transition: color var(--hdr-d2);
+}
+.lang-toggle .lang-btn:hover { color: var(--hdr-gold); }
+.lang-toggle .lang-btn.on { display: none; }
+
+/* the surface's own action, in the same pill the site uses */
+.hdr__end .btn,
+.hdr__end .btn--gold,
+.hdr__end .btn--ghost,
+.hdr__end .btn--sm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform var(--hdr-d2) var(--hdr-ease), border-color var(--hdr-d2), color var(--hdr-d2), background var(--hdr-d2), box-shadow var(--hdr-d2);
+}
+.hdr__end .btn:active { transform: scale(.98); }
+.hdr__end .btn--gold,
+.hdr__end .btn.gold {
+  background: var(--hdr-gold);
+  color: var(--hdr-on-gold);
+  border-color: transparent;
+  box-shadow: 0 14px 34px -18px color-mix(in srgb, var(--hdr-gold) 80%, transparent);
+}
+.hdr__end .btn--gold:hover,
+.hdr__end .btn.gold:hover { box-shadow: 0 20px 44px -18px color-mix(in srgb, var(--hdr-gold) 90%, transparent); }
+.hdr__end .btn--ghost,
+.hdr__end .btn.ghost {
+  border-color: var(--hdr-line);
+  color: var(--hdr-text);
+  background: transparent;
+}
+.hdr__end .btn--ghost:hover,
+.hdr__end .btn.ghost:hover { border-color: var(--hdr-gold); color: var(--hdr-gold); }
+
+/* the sub bar inside the builder: same metrics, a title where the lockup
+   sits, so a step never looks like it belongs to another product */
+.hdr--sub {
+  position: relative;
+  z-index: 20;
+  min-height: 60px;
+  padding: 10px var(--hdr-pad);
+  background: transparent;
+  border-bottom: 1px solid var(--hdr-line-2);
+}
+.hdr--sub .hdr__name { font-size: 14px; }
+.hdr__subtitle { min-width: 0; display: flex; flex-direction: column; justify-content: center; text-align: center; flex: 1 1 auto; }
+.hdr__subtitle .hdr__sub { margin: 2px 0 0; }
+
+/* ---------- the same bar on a phone ---------- */
+@media (max-width: 1000px) {
+  .hdr__nav { display: none; }
+}
+@media (max-width: 430px) {
+  .hdr { min-height: 60px; padding: 11px var(--hdr-pad); gap: 8px; }
+  .hdr__brand { gap: 9px; }
+  .hdr__mark { width: 32px; height: 32px; font-size: 9px; }
+  .hdr__name { font-size: 14.5px; }
+  .hdr__sub { display: none; }
+  .hdr__end { gap: 6px; }
+  .hdr__ico { width: 38px; height: 38px; }
+  .hdr__ico svg { width: 16px; height: 16px; }
+  .hdr__lang, .lang-toggle { height: 38px; min-width: 42px; padding: 0 10px; font-size: 12px; }
+  .lang-toggle .lang-btn { min-width: 42px; padding: 0 10px; }
+  .hdr__end .btn,
+  .hdr__end .btn--gold,
+  .hdr__end .btn--ghost,
+  .hdr__end .btn--sm { height: 36px; min-height: 36px; padding: 0 13px; font-size: 12.5px; }
+  .hdr--sub { min-height: 54px; padding: 9px var(--hdr-pad); }
+}
+@media (max-width: 360px) {
+  .hdr__mark { display: none; }
+  .hdr__name { font-size: 13.5px; }
+}
