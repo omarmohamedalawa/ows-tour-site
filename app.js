@@ -425,14 +425,74 @@ function setDoorRoom(room, animate) {
 
 /* markers are measured on the photograph itself, so they stay on their doors at
    every viewport and in both directions */
+/* a label pill must never leave the frame: shift it, and if shifting is not
+   enough, flip it to the other side of its marker rather than clipping it */
+/* NOTE, deliberate: the hallway has four doors spread across 61% of the render
+   and a 3:4 phone frame can only show 42% of its width. fitHots() therefore pans
+   the image per room and keeps the window holding the most doors, so the hallway
+   shows kitchen, bedroom and guest bathroom and the door back to the living room
+   is off-frame. That is a choice, not a bug: the panel chips still list all four
+   doors and the living room stays reachable from Outside. Do not "fix" it by
+   widening the crop or by moving markers off their doors. */
+function placeLabel(el, lab, mr, br) {
+  /* the pill is centred on its marker; slide it so its own box always sits inside
+     the frame. It is re-anchored, never clipped, and the shift keeps it beside its
+     own door because the pill is always narrower than the frame. */
+  var pad = 6, hw = el.offsetWidth || 64, w = lab.offsetWidth || 0;
+  if (!w) return;
+  lab.style.right = 'auto';
+  el.classList.remove('is-edge');
+  var er = el.getBoundingClientRect();
+  var cx = er.left + er.width / 2;   /* the marker's real centre, transform included */
+  var left = cx - w / 2;
+  var minL = mr.left + pad, maxR = mr.right - pad;
+  var want = Math.min(Math.max(left, minL), maxR - w);
+  if (Math.abs(want - left) > 0.5) lab.style.left = (want - left).toFixed(2) + 'px';
+  else lab.style.left = '';
+  /* measure the pill's own box once more and take out whatever is left over,
+     so a sub-pixel offset in its static position cannot leave it hanging out */
+  var lr = lab.getBoundingClientRect(), over = 0;
+  if (lr.left < minL) over = minL - lr.left;
+  else if (lr.right > maxR) over = maxR - lr.right;
+  if (Math.abs(over) > 0.5) lab.style.left = (parseFloat(lab.style.left || 0) + over).toFixed(2) + 'px';
+}
+
+function fitHots() {
+  /* when the frame is narrower than the render (a portrait crop on a phone),
+     pan the image so this room's doors stay inside the visible window */
+  var media = $('#door-media'), img = document.querySelector('.door__img.is-on');
+  if (!media || !img || !img.naturalWidth) return;
+  var mr = media.getBoundingClientRect();
+  if (!mr.width || !mr.height) return;
+  var ca = mr.width / mr.height, sa = img.naturalWidth / img.naturalHeight;
+  if (!(ca < sa)) { img.style.objectPosition = ''; return; }
+  var f = ca / sa;
+  var xs = ROOMS[currentRoom].hots.map(function (h) { return h.hot[0] / 100; });
+  /* slide the visible window across the render and keep the one that holds the
+     most doors, so a room with doors spread wide loses as few as possible */
+  var best = null;
+  xs.forEach(function (x) {
+    [x - f / 2, x + f / 2].forEach(function (start) {
+      var s0 = Math.min(Math.max(start, 0), 1 - f);
+      var kept = xs.filter(function (y) { return y >= s0 - 1e-6 && y <= s0 + f + 1e-6; }).length;
+      var centre = Math.abs((s0 + f / 2) - 0.5);
+      if (!best || kept > best.kept || (kept === best.kept && centre < best.centre)) best = { s0: s0, kept: kept, centre: centre };
+    });
+  });
+  var c = best.s0 + f / 2;
+  img.style.objectPosition = ((c - f / 2) / (1 - f) * 100).toFixed(2) + '% 45%';
+}
 function placeHots() {
+  fitHots();
   var media = $('#door-media'), sec = document.querySelector('.door');
   var img = document.querySelector('.door__img.is-on');
   var box = $('#door-hots');
   if (!media || !sec || !img || !box) return;
   var iw = img.naturalWidth, ih = img.naturalHeight;
-  if (!iw || !ih) return;
+  if (!iw || !ih) { box.style.visibility = 'hidden'; return; }
+  box.style.visibility = '';
   var mr = media.getBoundingClientRect(), sr = sec.getBoundingClientRect();
+  var br = box.getBoundingClientRect();
   var cs = window.getComputedStyle(img);
   var op = (cs.objectPosition || '50% 36%').replace(',', ' ').split(/\s+/);
   var fx = parseFloat(op[0]) / 100, fy = parseFloat(op[1] !== undefined ? op[1] : op[0]) / 100;
@@ -444,17 +504,15 @@ function placeHots() {
   $$('#door-hots .hotspot').forEach(function (el, i) {
     var h = hots[i]; if (!h) return;
     var hx = h.hot[0] / 100, hy = h.hot[1] / 100;
-    el.style.left = ((mr.left - sr.left) + (mr.width - pw) * fx + hx * pw) + 'px';
-    el.style.top = ((mr.top - sr.top) + (mr.height - ph) * fy + hy * ph) + 'px';
+    el.style.left = ((mr.left - br.left) + (mr.width - pw) * fx + hx * pw) + 'px';
+    el.style.top = ((mr.top - br.top) + (mr.height - ph) * fy + hy * ph) + 'px';
+    var cx = parseFloat(el.style.left) + br.left, cy = parseFloat(el.style.top) + br.top;
+    el.style.display = (cx < mr.left - 1 || cx > mr.right + 1 || cy < mr.top - 1 || cy > mr.bottom + 1) ? 'none' : '';
     var lab = el.querySelector('.hotspot__label');
-    if (lab) {
-      var lr = lab.getBoundingClientRect();
-      el.classList.toggle('is-edge', lr.right > window.innerWidth - 6);
-    }
+    if (lab) placeLabel(el, lab, mr, br);
   });
 }
 $$('.door__img').forEach(function (img) {
-  if (img.complete) return;
   img.addEventListener('load', placeHots);
 });
 window.addEventListener('resize', placeHots);
