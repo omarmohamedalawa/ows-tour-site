@@ -335,20 +335,20 @@ function storyFrame() {
    The map: outside <-> living room, living room <-> hallway, hallway -> kitchen,
    bedroom or bathroom, kitchen -> hallway, bathroom -> bedroom. */
 var ROOMS = {
-  out:     { hots: [{ to: 'living',  hot: [37, 36] }] },
-  living:  { hots: [{ to: 'hall',    hot: [43, 25] },
-                    { to: 'out',     hot: [62, 35] }] },
-  hall:    { hots: [{ to: 'living',  hot: [20.5, 40] },
-                    { to: 'kitchen', hot: [42, 39] },
-                    { to: 'bed',     hot: [62, 40] },
-                    { to: 'guest',   hot: [82, 39] }] },
-  kitchen: { hots: [{ to: 'hall',    hot: [12, 36] }] },
-  bed:     { hots: [{ to: 'hall',    hot: [9.5, 35] },
-                    { to: 'ensuite', hot: [27.5, 35] },
-                    { to: 'dress',   hot: [42, 35] }] },
-  guest:   { hots: [{ to: 'hall',    hot: [83, 45] }] },
-  ensuite: { hots: [{ to: 'bed',     hot: [13, 42] }] },
-  dress:   { hots: [{ to: 'bed',     hot: [13, 45] }] }
+  out:     { hots: [{ to: 'living',  hot: [35, 49] }] },
+  living:  { hots: [{ to: 'hall',    hot: [36, 39] },
+                    { to: 'out',     hot: [68, 40] }] },
+  hall:    { hots: [{ to: 'living',  hot: [20, 43] },
+                    { to: 'kitchen', hot: [41, 43] },
+                    { to: 'bed',     hot: [60.5, 43] },
+                    { to: 'guest',   hot: [82, 43] }] },
+  kitchen: { hots: [{ to: 'hall',    hot: [13, 46] }] },
+  bed:     { hots: [{ to: 'hall',    hot: [10, 40] },
+                    { to: 'ensuite', hot: [25.5, 41] },
+                    { to: 'dress',   hot: [41, 41] }] },
+  guest:   { hots: [{ to: 'hall',    hot: [79, 45] }] },
+  ensuite: { hots: [{ to: 'bed',     hot: [12, 41] }] },
+  dress:   { hots: [{ to: 'bed',     hot: [13, 39] }] }
 };
 var currentRoom = 'out';
 function roomLabel(room) { return T['room.' + room][lang === 'en' ? 1 : 0]; }
