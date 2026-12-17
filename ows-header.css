@@ -347,4 +347,7 @@ html[data-theme="light"] .site-header .ico-moon { display: none; }
    The wordmark and every control stay, and the bar keeps its height. */
 @media (max-width: 420px) {
   .site-header .brand-name { display: none; }
+  /* A short name is not what gets squeezed: "OWS Tour" is four letters and the
+     bar has room for it, so the name stays and only the long ones come off. */
+  .site-header .brand--short .brand-name { display: inline; }
 }
