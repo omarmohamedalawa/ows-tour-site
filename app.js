@@ -330,7 +330,7 @@ function storyFrame() {
    The map: outside <-> living room, living room <-> hallway, hallway -> kitchen,
    bedroom or bathroom, kitchen -> hallway, bathroom -> bedroom. */
 var ROOMS = {
-  out:     { hots: [{ to: 'living',  hot: [35, 49] }] },
+  out:     { hots: [{ to: 'living',  hot: [45, 50] }] },
   living:  { hots: [{ to: 'hall',    hot: [36, 39] },
                     { to: 'out',     hot: [68, 40] }] },
   hall:    { hots: [{ to: 'living',  hot: [20, 43] },
@@ -369,7 +369,9 @@ function buildDoorUI() {
     box.innerHTML = '';
     hots.forEach(function (h, i) {
       var b = document.createElement('button');
-      b.type = 'button'; b.className = 'hotspot' + (i % 2 ? ' alt' : ''); b.setAttribute('data-hot', i);
+      /* the exterior render has one door low on the facade, so its label sits above the ring
+         instead of hanging down into the pool */
+      b.type = 'button'; b.className = 'hotspot' + (i % 2 || currentRoom === 'out' ? ' alt' : ''); b.setAttribute('data-hot', i);
       b.setAttribute('aria-label', roomLabel(h.to));
       b.innerHTML = '<span class="hotspot__ring"></span><span class="hotspot__dot"></span>' +
                     '<span class="hotspot__label"></span>';
