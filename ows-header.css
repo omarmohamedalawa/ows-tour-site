@@ -342,10 +342,12 @@ html[data-theme="light"] .site-header .ico-moon { display: none; }
   .site-header .wrap { padding-inline: 18px; }
 }
 
-/* On a phone the lockup keeps both words: the name steps down in size instead of
-   coming off the bar, so the phone reads the same name as the desktop. The name
-   still ellipsizes on its own as a last resort on a very narrow screen. */
+/* On a phone the name comes off the bar and the wordmark carries it: at this width
+   the name is what gets squeezed, and a name cut to "Test acc..." reads as broken.
+   The wordmark and every control stay, and the bar keeps its height. */
 @media (max-width: 420px) {
-  .site-header .brand { font-size: 17px; gap: 6px; }
-  .site-header .brand-mark { font-size: 16px; }
+  .site-header .brand-name { display: none; }
+  /* A short name is not what gets squeezed: "OWS Tour" is four letters and the
+     bar has room for it, so the name stays and only the long ones come off. */
+  .site-header .brand--short .brand-name { display: inline; }
 }
