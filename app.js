@@ -109,7 +109,7 @@ var T = {
   'door.alt': ['باب مفتوح بيودّي على غرفة', 'An open doorway leading into a room'],
   'white.kicker': ['بعلامتك', 'White label'],
   'white.h': ['عميلك بيشوف اسمك إنت. مش اسمنا.', 'Your client sees your name. Not ours.'],
-  'white.p': ['نفس الجولة، بشعار شركتك واسمها ولونها، وعلى الدومين بتاعك. OWS مش بيظهر في أي حاجة بيشوفها العميل.', 'The same tour, with your logo, name and colour, on your own domain. OWS never appears anywhere your client looks.'],
+  'white.p': ['نفس الجولة، بشعار شركتك واسمها ولونها، على الرابط اللي تبعته لعميلك. OWS مش بيظهر في أي حاجة بيشوفها العميل.', 'The same tour, with your logo, name and colour, on the link you send your client. OWS never appears anywhere your client looks.'],
   'white.room1': ['مدخل', 'Entry'],
   'white.room2': ['معيشة', 'Living'],
   'white.room3': ['مطبخ', 'Kitchen'],
@@ -178,9 +178,9 @@ try {
 
 var BRANDS = [
   { logo: ['رواق', 'RQ'], name: ['رواق ستوديو', 'Riwaq Studio'], tag: ['تصميم داخلي وتنفيذ', 'Interior design and fit-out'],
-    url: 'riwaq.eg/apartment-4b', credit: ['رواق ستوديو', 'Riwaq Studio'], color: ['#e0a45a', '#e0a45a'] },
+    url: 'omarmohamedalawa.github.io/tour-studio/?t=r8zaheic', credit: ['رواق ستوديو', 'Riwaq Studio'], color: ['#e0a45a', '#e0a45a'] },
   { logo: ['نواة', 'NW'], name: ['نواة للتطوير', 'Nawa Development'], tag: ['تطوير عقاري', 'Property development'],
-    url: 'nawa.eg/villa-12', credit: ['نواة للتطوير', 'Nawa Development'], color: ['#8fb3a6', '#8fb3a6'] }
+    url: 'omarmohamedalawa.github.io/tour-studio/?t=r8zaheic', credit: ['نواة للتطوير', 'Nawa Development'], color: ['#8fb3a6', '#8fb3a6'] }
 ];
 var brandIdx = 0;
 
