@@ -158,6 +158,7 @@ var T = {
   'foot.lang': ['English', 'Arabic'],
   'foot.theme': ['الوضع الفاتح', 'Light mode'],
   'foot.theme.light': ['الوضع الغامق', 'Dark mode'],
+  'foot.support': ['الدعم', 'Support'],
   'foot.legal': ['© ٢٠٢٦ OWS Solutions. صور الغرف على الموقع رندرات من إنتاجنا، مش تصوير فوتوغرافي.', '© 2026 OWS Solutions. The room imagery on this site is rendered by us, not photographed.']
 };
 
