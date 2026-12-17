@@ -1,0 +1,274 @@
+/* ============================================================
+   OWS header — one bar for every site in the family.
+
+   This file is the whole header: the bar, the lockup, the nav, the
+   controls and the phone drawer. It carries its own tokens and reads
+   a page's tokens only through fallbacks, so the same file drops onto
+   every site and the bar keeps the same height, the same paddings,
+   the same type and the same order of items everywhere.
+
+   Per site only three things change:
+     - the wordmark text      (OWS Solutions / OWS Intelligence / OWS Tour)
+     - the nav items
+     - the accent on the button, taken from --accent or --gold
+
+   Copy this file byte for byte into each site. Do not edit one copy.
+   ============================================================ */
+
+.site-header {
+  /* the page's own tokens, with a fallback so the bar holds together on a
+     page that names none of them */
+  --hdr-ink: var(--ink, var(--text, #f4f0e8));
+  --hdr-ink-2: var(--ink-2, var(--text, #f4f0e8));
+  --hdr-muted: var(--muted, #a9a29a);
+  /* hairlines come off the ink at a fixed weight, so the same rule draws the same
+     line on every site whatever its own line tokens happen to be */
+  --hdr-line: color-mix(in srgb, var(--hdr-ink) 14%, transparent);
+  --hdr-line-2: color-mix(in srgb, var(--hdr-ink) 8%, transparent);
+  --hdr-line-strong: color-mix(in srgb, var(--hdr-ink) 26%, transparent);
+  --hdr-bg: var(--header-bg, var(--ground, var(--bg, #0b0b0c)));
+  /* the opaque ground under the bar, for the drawer: it cannot be see-through,
+     because the page keeps scrolling behind it */
+  --hdr-solid: var(--ground, var(--bg, #0b0b0c));
+  --hdr-bg-alt: var(--bg-alt, var(--bg-2, rgba(128, 128, 128, .08)));
+  --hdr-surface: var(--surface, var(--panel-solid, #141416));
+  --hdr-accent: var(--accent, var(--gold, #e0a45a));
+  --hdr-accent-dark: var(--accent-dark, var(--gold-hi, #f3d3a4));
+  --hdr-on-accent: var(--on-gold, #171207);
+  --hdr-brand: var(--brand, var(--gold, #e0a45a));
+
+  /* one height on every site; everything below is measured from it */
+  --hdr-h: 66px;
+  --hdr-dur: 180ms;
+
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--hdr-bg);
+  border-bottom: 1px solid var(--hdr-line-2);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  font-family: inherit;
+}
+
+/* The bar is not mirrored: the wordmark stays on the far left and the controls
+   on the far right in both languages, the way the company site has always run.
+   Arabic inside it still reads right to left. */
+html[dir="rtl"] .site-header { direction: ltr; text-align: left; }
+
+/* the same column as the page's content: 1240 wide, 24 in from the edge */
+.site-header .wrap {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.site-header .header-inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2.4vw, 32px);
+  height: var(--hdr-h);
+}
+
+/* ---------- the lockup ---------- */
+.site-header .brand {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+  color: var(--hdr-ink);
+  text-decoration: none;
+  direction: ltr;
+}
+.site-header .brand-mark {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: .01em;
+  color: var(--hdr-brand);
+}
+.site-header .brand-name {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* gold in the dark, ink in the light: the wordmark follows the light */
+html[data-theme="light"] .site-header .brand-mark { color: var(--hdr-ink); }
+
+/* ---------- the nav ---------- */
+.site-header .main-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.site-header .main-nav::-webkit-scrollbar { display: none; }
+.site-header .main-nav a {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--hdr-muted);
+  padding: 7px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color var(--hdr-dur), background var(--hdr-dur);
+}
+.site-header .main-nav a:hover { color: var(--hdr-ink); background: var(--hdr-bg-alt); }
+/* the call to action that lives in the drawer, never in the bar */
+.site-header .main-nav .nav-cta { display: none; }
+/* a full-width Arabic row reads from the right, even though the bar is not mirrored */
+html[dir="rtl"] .site-header .main-nav a { text-align: right; }
+
+/* ---------- the controls ---------- */
+.site-header .header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  margin-inline-start: auto;
+}
+
+.site-header .theme-toggle {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--hdr-line-strong);
+  border-radius: 9px;
+  background: var(--hdr-surface);
+  color: var(--hdr-ink-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--hdr-dur), border-color var(--hdr-dur), color var(--hdr-dur);
+}
+.site-header .theme-toggle:hover { background: var(--hdr-bg-alt); color: var(--hdr-ink); }
+.site-header .theme-toggle svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* the moon shows while it is dark, the sun while it is light */
+html[data-theme="dark"] .site-header .ico-sun { display: none; }
+html[data-theme="dark"] .site-header .ico-moon { display: block; }
+html[data-theme="light"] .site-header .ico-sun { display: block; }
+html[data-theme="light"] .site-header .ico-moon { display: none; }
+
+.site-header .lang-toggle {
+  min-width: 44px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--hdr-line-strong);
+  border-radius: 8px;
+  background: var(--hdr-surface);
+  color: var(--hdr-ink-2);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--hdr-dur), border-color var(--hdr-dur), color var(--hdr-dur);
+}
+.site-header .lang-toggle:hover { background: var(--hdr-bg-alt); color: var(--hdr-ink); }
+
+/* the one filled button on the bar, in the site's own accent */
+.site-header .nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 18px;
+  border: 1px solid var(--hdr-accent);
+  border-radius: 999px;
+  background: var(--hdr-accent);
+  color: var(--hdr-on-accent);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--hdr-dur), border-color var(--hdr-dur), color var(--hdr-dur);
+}
+.site-header .nav-cta:hover {
+  background: var(--hdr-accent-dark);
+  border-color: var(--hdr-accent-dark);
+  color: var(--hdr-on-accent);
+}
+
+.site-header .menu-toggle {
+  display: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.site-header .menu-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  margin: 4px 0;
+  border-radius: 2px;
+  background: var(--hdr-ink);
+  transition: transform var(--hdr-dur), opacity var(--hdr-dur);
+}
+
+/* one focus ring, the same on every control in the bar */
+.site-header a:focus-visible,
+.site-header button:focus-visible {
+  outline: 2px solid var(--hdr-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- the phone: one drawer, one breakpoint ---------- */
+@media (max-width: 1024px) {
+  .site-header .main-nav {
+    display: none;
+    position: absolute;
+    top: var(--hdr-h);
+    inset-inline: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 12px 24px 20px;
+    background: var(--hdr-solid);
+    border-bottom: 1px solid var(--hdr-line);
+    overflow: visible;
+  }
+  .site-header .main-nav.open { display: flex; }
+  .site-header .main-nav a { padding: 11px 12px; border-radius: 10px; font-size: 14.5px; }
+  .site-header .main-nav .nav-cta {
+    display: inline-flex;
+    width: 100%;
+    margin-top: 10px;
+    color: var(--hdr-on-accent);
+  }
+  .site-header .header-actions .nav-cta { display: none; }
+  .site-header .menu-toggle { display: inline-flex; }
+}
+
+@media (max-width: 760px) {
+  .site-header .wrap { padding-inline: 18px; }
+}

@@ -841,3 +841,9 @@ html[data-theme="light"] .door__opts .opt.is-on{background:var(--gold);border-co
   .door__media{aspect-ratio:3/4!important;height:auto!important}
   .door__hint{display:none!important}
 }
+
+/* ===== header in the flow ===== */
+/* The bar is sticky now, not fixed: it takes its 66px in the page, so the hero
+   keeps filling exactly one screen below it instead of one screen plus the bar. */
+.hero{min-height:calc(100svh - 66px)}
+html{scroll-padding-top:84px}

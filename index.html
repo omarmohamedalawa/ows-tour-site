@@ -13,8 +13,8 @@
 <link rel="preload" href="fonts/plex-ar-700.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="hero-dusk-2560.webp" as="image" type="image/webp" />
 <link rel="icon" href="favicon.ico" sizes="32x32" />
-<link rel="stylesheet" href="site.css?v=20261216a" />
-<link rel="stylesheet" href="site-header.css?v=1" />
+<link rel="stylesheet" href="site.css?v=20261217a" />
+<link rel="stylesheet" href="ows-header.css?v=1" />
 </head>
 <body>
 
@@ -26,26 +26,29 @@
   </div>
 </div>
 
-<header class="hdr hdr--fixed" id="top">
-  <a class="hdr__brand" href="#hero" aria-label="OWS Tour">
-    <span class="hdr__id">
-      <span class="hdr__name hdr__name--wordmark"><span class="top__ows">OWS</span><span class="top__tour">TOUR</span></span>
-    </span>
-  </a>
-  <nav class="hdr__nav" aria-label="Sections">
-    <a href="#story" data-i18n="nav.story">كيف يعمل</a>
-    <a href="#doorway" data-i18n="nav.door">الأبواب</a>
-    <a href="#white" data-i18n="nav.white">بعلامتك</a>
-    <a href="#plans" data-i18n="nav.plans">الأسعار</a>
-  </nav>
-  <div class="hdr__end">
-    <button class="hdr__ico" id="theme" type="button" aria-label="Switch theme" aria-pressed="false">
-      <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
-      <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2z"/></svg>
-    </button>
-    <button class="hdr__lang" id="lang" type="button" aria-label="Switch to English"><span>EN</span></button>
-    <a class="hdr__ico" id="acct-top" href="https://omarmohamedalawa.github.io/tour-studio/dashboard.html" target="_blank" rel="noopener" aria-label="الحساب" data-i18n-aria="cta.account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="3.5"/><path d="M4.9 20.1c.7-3.7 3.7-5.7 7.1-5.7s6.4 2 7.1 5.7"/></svg></a>
-    <a class="btn btn--gold btn--sm hdr__cta" id="cta-top" href="https://omarmohamedalawa.github.io/tour-studio/?t=r8zaheic" target="_blank" rel="noopener" data-i18n="cta.open">افتح الجولة</a>
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="#hero" aria-label="OWS Tour">
+      <span class="brand-mark">OWS</span><span class="brand-name">Tour</span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Sections">
+      <a href="#story" data-i18n="nav.story">كيف يعمل</a>
+      <a href="#doorway" data-i18n="nav.door">الأبواب</a>
+      <a href="#white" data-i18n="nav.white">بعلامتك</a>
+      <a href="#plans" data-i18n="nav.plans">الأسعار</a>
+      <a class="nav-cta" href="https://omarmohamedalawa.github.io/tour-studio/?t=r8zaheic" target="_blank" rel="noopener" data-i18n="cta.open">افتح الجولة</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" id="theme" type="button" aria-label="Switch theme" aria-pressed="false">
+        <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
+        <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2z"/></svg>
+      </button>
+      <button class="lang-toggle" id="lang" type="button" aria-label="Switch to English"><span>EN</span></button>
+      <a class="nav-cta" id="cta-top" href="https://omarmohamedalawa.github.io/tour-studio/?t=r8zaheic" target="_blank" rel="noopener" data-i18n="cta.open">افتح الجولة</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -308,6 +311,6 @@
   <p class="foot__legal" data-i18n="foot.legal">© ٢٠٢٦ OWS Solutions. صور الغرف على الموقع رندرات من إنتاجنا، مش تصوير فوتوغرافي.</p>
 </footer>
 
-<script src="app.js?v=13512e97" defer></script>
+<script src="app.js?v=20261217a" defer></script>
 </body>
 </html>

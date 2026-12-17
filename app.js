@@ -208,7 +208,7 @@ function applyLang(next) {
     var pair = T[el.getAttribute('data-i18n-aria')];
     if (pair) el.setAttribute('aria-label', pair[i]);
   });
-  setText($('#lang').firstElementChild, en ? 'AR' : 'EN');
+  setText($('#lang').firstElementChild, en ? 'العربية' : 'EN');
   $('#lang').setAttribute('aria-label', en ? 'Switch to Arabic' : 'Switch to English');
   $('#theme').setAttribute('aria-label', en ? 'Switch to light mode' : 'التبديل إلى الوضع الفاتح');
   document.title = TITLE[lang];
@@ -223,15 +223,13 @@ function applyLang(next) {
   try { localStorage.setItem('owstour-lang', lang); } catch (e) {}
 
 // Hand the site language to the studio app on the same origin. The studio reads
-// its own preference from localStorage 'ts.lang', so the sign-in form opens in
-// the language the visitor was already reading. Only on a deliberate click.
-(function () {
-  var acct = document.getElementById('acct-top');
-  if (!acct) return;
-  acct.addEventListener('click', function () {
+// its own preference from localStorage 'ts.lang', so the page a visitor lands on
+// opens in the language they were already reading. Only on a deliberate click.
+$$('a[href*="tour-studio"]').forEach(function (a) {
+  a.addEventListener('click', function () {
     try { localStorage.setItem('ts.lang', lang === 'en' ? 'en' : 'ar'); } catch (e) {}
   });
-})();
+});
 }
 
 /* ---------------------------------------------------------------- theme */
@@ -608,6 +606,19 @@ window.addEventListener('resize', function () { storyFrame(); });
 ($('#lang')||{addEventListener:function(){}}).addEventListener('click', function () { applyLang(lang === 'ar' ? 'en' : 'ar'); });
 ($('#foot-lang')||{addEventListener:function(){}}).addEventListener('click', function (e) { e.preventDefault(); applyLang(lang === 'ar' ? 'en' : 'ar'); });
 ($('#foot-theme')||{addEventListener:function(){}}).addEventListener('click', function (e) { e.preventDefault(); toggleTheme(); });
+
+/* the phone drawer: one button, one panel, closes on a link or on Escape */
+(function () {
+  var btn = $('#menuToggle'), nav = $('#mainNav');
+  if (!btn || !nav) return;
+  function close() { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+  btn.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  $$('#mainNav a').forEach(function (a) { a.addEventListener('click', close); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
 
 applyTheme(theme);
 applyLang(lang);
