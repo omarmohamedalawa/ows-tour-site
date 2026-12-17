@@ -272,3 +272,10 @@ html[data-theme="light"] .site-header .ico-moon { display: none; }
 @media (max-width: 760px) {
   .site-header .wrap { padding-inline: 18px; }
 }
+
+/* On a phone the name comes off the bar and the wordmark carries it: at this width
+   the name is what gets squeezed, and a name cut to "Test acc..." reads as broken.
+   The wordmark and every control stay, and the bar keeps its height. */
+@media (max-width: 420px) {
+  .site-header .brand-name { display: none; }
+}
