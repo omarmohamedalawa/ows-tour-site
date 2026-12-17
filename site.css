@@ -477,7 +477,7 @@ html[data-theme="light"] .beat__go:hover{background:#fff;border-color:var(--gold
 @media (max-width:900px){
   .door__media{position:relative;height:66svh;inset:auto}
   .door__img{position:absolute;inset:0}
-  .beat__go{height:42px;padding:0 16px;font-size:13px;margin-top:16px}
+  .beat__go{height:46px;padding:0 16px;font-size:13px;margin-top:16px}
 }
 
 /* ================= v5: photographic bands ================= */
