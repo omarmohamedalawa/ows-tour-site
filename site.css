@@ -232,7 +232,7 @@ html[data-theme="light"] .num{-webkit-text-stroke:1px rgba(23,20,15,.22)}
 .brandcard__bar{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line-2)}
 .brandcard__dots{display:flex;gap:5px}
 .brandcard__dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
-.brandcard__url{font-family:var(--mono);font-size:11px;color:var(--dim);direction:ltr;transition:opacity var(--d2)}
+.brandcard__url{font-family:var(--mono);font-size:11px;color:var(--dim);direction:ltr;transition:opacity var(--d2);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .brandcard__body{padding:18px;transition:background var(--d4) var(--ease-out)}
 .brandcard__top{display:flex;align-items:center;gap:12px}
 .brandcard__logo{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px;
