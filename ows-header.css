@@ -118,6 +118,23 @@ html[data-theme="light"] .site-header .brand-logo--light { display: block; }
   .site-header .brand-logo { height: 31px; }
 }
 
+/* the name, back beside the mark */
+.site-header .brand { gap: 10px; }
+.site-header .brand-word {
+  font-family: var(--lat);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--hdr-brand);
+  line-height: 1;
+  margin-top: -2px;
+}
+@media (max-width: 420px) {
+  .site-header .brand { gap: 8px; }
+  .site-header .brand-word { font-size: 16px; letter-spacing: .12em; }
+}
+
 /* ---------- the nav ---------- */
 .site-header .main-nav {
   display: flex;
