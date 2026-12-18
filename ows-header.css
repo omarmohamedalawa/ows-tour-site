@@ -100,6 +100,24 @@ html[dir="rtl"] .site-header { direction: ltr; text-align: left; }
 /* gold in the dark, ink in the light: the wordmark follows the light */
 html[data-theme="light"] .site-header .brand-mark { color: var(--hdr-ink); }
 
+/* ---------- the mark ----------
+   The text lockup is replaced by the vector mark: the gold frame with the
+   letters knocked out in the theme's ink. Two files, one shown per theme, so
+   the swap follows the theme toggle with no flash and no repaint cost. */
+.site-header .brand { align-items: center; gap: 0; }
+.site-header .brand-logo {
+  display: block;
+  flex: 0 0 auto;
+  height: 34px;
+  width: auto;
+}
+.site-header .brand-logo--light { display: none; }
+html[data-theme="light"] .site-header .brand-logo--dark { display: none; }
+html[data-theme="light"] .site-header .brand-logo--light { display: block; }
+@media (max-width: 420px) {
+  .site-header .brand-logo { height: 31px; }
+}
+
 /* ---------- the nav ---------- */
 .site-header .main-nav {
   display: flex;
