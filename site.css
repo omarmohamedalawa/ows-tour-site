@@ -60,10 +60,15 @@ ul,ol{margin:0;padding:0;list-style:none}
 .intro__inner{text-align:center;padding:0 24px}
 .intro__rule{height:1px;width:min(280px,52vw);margin:0 auto 26px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
   transform:scaleX(0);animation:ruleIn var(--d4) var(--ease) .1s forwards}
-.intro__mark{display:flex;direction:ltr;align-items:baseline;gap:.18em;justify-content:center;font-family:var(--lat);
-  font-size:clamp(32px,6.4vw,58px);font-weight:600;letter-spacing:.16em;line-height:1}
-.intro__ows,.intro__tour{display:inline-block;overflow:hidden;transform:translateY(110%);animation:markUp var(--d4) var(--ease) .2s forwards}
-.intro__tour{color:var(--gold);animation-delay:.32s}
+.intro__mark{display:flex;direction:ltr;align-items:center;gap:.74em;justify-content:center;font-family:var(--lat);
+  font-size:clamp(32px,6.4vw,58px);font-weight:600;letter-spacing:0;line-height:1;height:1em}
+.intro__rev{display:inline-block;overflow:hidden;transform:translateY(110%);animation:markUp var(--d4) var(--ease) .2s forwards}
+.intro__rev--name{animation-delay:.32s}
+.intro__logo{display:block;height:1.292em;width:auto}
+.intro__logo--light{display:none}
+html[data-theme="light"] .intro__logo--dark{display:none}
+html[data-theme="light"] .intro__logo--light{display:block}
+.intro__tour{display:inline-block;font-size:.726em;letter-spacing:.14em;color:var(--gold);line-height:1}
 .intro__sub{margin-top:18px;color:var(--muted);font-size:13px;letter-spacing:.04em;opacity:0;animation:fadeIn var(--d4) var(--ease-out) .9s forwards}
 .intro--go{opacity:0;visibility:hidden;pointer-events:none}
 .intro--done{display:none}
