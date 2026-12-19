@@ -901,3 +901,23 @@ html[data-theme="light"]{--band-a:#f5f0e8;--band-b:#e8e1d5}
 .studio{background:var(--band-a)!important}
 .plans{background:var(--band-b)!important}
 .foot{background:var(--band-a)!important}
+
+/* ===== vertical rhythm: every band breathes the same amount ===== */
+#doorway,#white,#studio,#plans{
+  padding-top:clamp(88px,11vh,150px)!important;
+  padding-bottom:clamp(88px,11vh,150px)!important;
+}
+.studio__head,.white__head,.plans__head{padding-top:0!important}
+.studio__grid,.white__stage,.plans__grid{margin-top:clamp(34px,6vh,64px)!important}
+.studio__list{margin-top:clamp(30px,5vh,52px)!important}
+.studio__actions{margin-top:clamp(30px,5vh,48px)!important;margin-bottom:0!important}
+.foot{padding-top:clamp(64px,9vh,104px)!important;padding-bottom:40px!important}
+@media (max-width:640px){
+  #doorway,#white,#studio,#plans{
+    padding-top:clamp(64px,14vw,88px)!important;
+    padding-bottom:clamp(64px,14vw,88px)!important;
+  }
+  .studio__grid,.white__stage,.plans__grid{margin-top:28px!important}
+  .studio__list,.studio__actions{margin-top:26px!important}
+  .foot{padding-top:52px!important;padding-bottom:32px!important}
+}
