@@ -163,12 +163,12 @@ var T = {
 };
 
 var TITLE = {
-  ar: 'OWS Tour — جولات ٣٦٠° من رندرك إلى رابط يفتحه عميلك',
-  en: 'OWS Tour — a 360° walkthrough from your render, opened with a link'
+  ar: 'OWS Tour | أوس تور — جولات 360° للعقارات من رندرك إلى رابط',
+  en: 'OWS Tour | 360° property tours, from your render to one link'
 };
 var DESC = {
-  ar: 'OWS Tour يحوّل رندر ‎2:1‎ من 3ds Max أو Corona إلى جولة ثلاثية الأبعاد يفتحها عميلك برابط واحد، بعلامتك التجارية، من غير تطبيق.',
-  en: 'OWS Tour turns a 2:1 render from 3ds Max or Corona into a 3D walkthrough your client opens with a single link, under your own brand, with nothing to install.'
+  ar: 'OWS Tour (أوس تور) يحوّل رندر 2:1 من 3ds Max أو Corona إلى جولة 360° يفتحها عميلك برابط واحد، بعلامتك التجارية ومن غير تطبيق. لشركات التشطيبات والتطوير العقاري في مصر.',
+  en: 'OWS Tour turns a 2:1 render from 3ds Max or Corona into a 360° property tour your client opens with one link, under your own brand, with nothing to install.'
 };
 
 var lang = 'ar', theme = 'dark';
@@ -210,8 +210,8 @@ function applyLang(next) {
   $('#theme').setAttribute('aria-label', en ? 'Switch to light mode' : 'التبديل إلى الوضع الفاتح');
   document.title = TITLE[lang];
   var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', DESC[lang]);
-  var ogt = document.querySelector('meta[property="og:title"]'); if (ogt) ogt.setAttribute('content', en ? 'OWS Tour — a 360° walkthrough from your render' : 'OWS Tour — جولة ٣٦٠° من رندرك إلى رابط');
-  var ogd = document.querySelector('meta[property="og:description"]'); if (ogd) ogd.setAttribute('content', en ? 'Upload a 2:1 render, link the doorways, send the link. Your client walks the flat with nothing to install.' : 'ارفع رندر ‎2:1‎، اربط الأبواب، وأرسل الرابط. العميل يمشي في الشقة من غير تطبيق.');
+  var ogt = document.querySelector('meta[property="og:title"]'); if (ogt) ogt.setAttribute('content', en ? 'OWS Tour | 360° property tours, from your render to one link' : 'OWS Tour | أوس تور — جولة 360° من رندرك إلى رابط');
+  var ogd = document.querySelector('meta[property="og:description"]'); if (ogd) ogd.setAttribute('content', en ? 'Upload a 2:1 render, link the doorways, send the link. Your client walks the flat with nothing to install, under your own brand.' : 'ارفع رندر 2:1، اربط الأبواب، وأرسل الرابط. عميلك يمشي في الشقة من غير تطبيق، وباسم شركتك.');
   setText($('#foot-lang'), en ? 'Arabic' : 'English');
   updateThemeLabel();
   $$('#bc-switch button').forEach(function (b) { setText(b, BRANDS[+b.getAttribute('data-brand')].name[i]); });

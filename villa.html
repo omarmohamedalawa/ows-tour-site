@@ -3,8 +3,48 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>OWS Tour — المشهد التجريبي ٣٦٠°</title>
+<title>OWS Tour | أوس تور — المشهد التجريبي 360° لفيلا</title>
+<meta name="description" content="جولة 360° تجريبية لفيلا من OWS Tour: اسحب لتلف حوالين الغرف، وقرّب بعجلة الماوس. ده نفس اللي عميلك بيفتحه من رندر واحد — بعلامتك التجارية ومن غير تطبيق." />
+<link rel="canonical" href="https://omarmohamedalawa.github.io/ows-tour-site/villa.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#0b0b0c" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="OWS Tour" />
+<meta property="og:url" content="https://omarmohamedalawa.github.io/ows-tour-site/villa.html" />
+<meta property="og:locale" content="ar_EG" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="OWS Tour | المشهد التجريبي 360° لفيلا" />
+<meta property="og:description" content="جولة 360° تجريبية لفيلا: اسحب لتلف حوالين الغرف، وقرّب بعجلة الماوس. من رندر واحد لرابط يفتحه عميلك." />
+<meta property="og:image" content="https://omarmohamedalawa.github.io/ows-tour-site/og-ows-tour.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="OWS Tour — فيلا حديثة عند الغروب، جولة 360°" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="OWS Tour | المشهد التجريبي 360° لفيلا" />
+<meta name="twitter:description" content="A live 360° villa demo: drag to look around, scroll to zoom." />
+<meta name="twitter:image" content="https://omarmohamedalawa.github.io/ows-tour-site/og-ows-tour.jpg" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://omarmohamedalawa.github.io/ows-tour-site/villa.html#webpage",
+ "url": "https://omarmohamedalawa.github.io/ows-tour-site/villa.html",
+ "name": "المشهد التجريبي 360° — OWS Tour",
+ "alternateName": "OWS Tour 360° demo scene",
+ "isPartOf": {
+  "@id": "https://omarmohamedalawa.github.io/ows-tour-site/#website"
+ },
+ "about": {
+  "@id": "https://omarmohamedalawa.github.io/ows-tour-site/#service"
+ },
+ "inLanguage": [
+  "ar",
+  "en"
+ ],
+ "description": "A live 360° villa demo built with OWS Tour: drag to look around each room, scroll to zoom."
+}
+</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <link rel="manifest" href="site.webmanifest" />
@@ -36,6 +76,7 @@
   .vload{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:9;
     font-size:13px;color:var(--muted);transition:opacity .5s var(--ease)}
   .vload.gone{opacity:0;pointer-events:none}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-81KM7GPBVE"></script>
@@ -47,6 +88,7 @@
 </script>
 </head>
 <body>
+<h1 class="sr-only">المشهد التجريبي 360° — OWS Tour | أوس تور: جولة افتراضية لفيلا</h1>
 <canvas id="gl" aria-label="360 panorama"></canvas>
 
 <div class="vtop">

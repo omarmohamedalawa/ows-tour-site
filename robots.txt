@@ -1,0 +1,6 @@
+# OWS Tour — https://omarmohamedalawa.github.io/ows-tour-site/
+User-agent: *
+Allow: /
+Disallow: /social/
+
+Sitemap: https://omarmohamedalawa.github.io/ows-tour-site/sitemap.xml

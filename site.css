@@ -859,3 +859,10 @@ html[data-theme="light"] .door__opts .opt.is-on{background:var(--gold);border-co
    keeps filling exactly one screen below it instead of one screen plus the bar. */
 .hero{min-height:calc(100svh - 66px)}
 html{scroll-padding-top:84px}
+
+/* ===== footer about (crawlable description, both languages) ===== */
+.foot__about{max-width:var(--maxw);margin:clamp(26px,4vh,44px) auto 0;padding-top:22px;border-top:1px solid var(--line);display:grid;gap:12px}
+.foot__about p{margin:0;font-size:13px;line-height:1.9;color:var(--muted);max-width:78ch}
+.foot__about p[lang="en"]{direction:ltr;text-align:left}
+.foot__about a{color:var(--gold-hi);text-decoration:none;border-bottom:1px solid var(--line-2)}
+.foot__about a:hover{color:var(--gold)}
