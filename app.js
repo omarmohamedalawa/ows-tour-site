@@ -1,5 +1,3 @@
-/* test switch: ?scene=villa opens the villa test scene instead of the marketing page */
-if(location.search.indexOf('scene=villa')>-1){location.replace('villa.html');}
 /* OWS Tour — marketing site
    Vanilla JS, no dependencies. */
 (function () {
