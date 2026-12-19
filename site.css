@@ -921,3 +921,10 @@ html[data-theme="light"]{--band-a:#f5f0e8;--band-b:#e8e1d5}
   .studio__list,.studio__actions{margin-top:26px!important}
   .foot{padding-top:52px!important;padding-bottom:32px!important}
 }
+
+/* ===== one grey for every section: no alternating bands, no black ===== */
+html[data-theme="dark"]{--band-a:#1f2024;--band-b:#1f2024;--ground:#1f2024;--ground-2:#1f2024}
+html[data-theme="light"]{--band-a:#f5f0e8;--band-b:#f5f0e8;--ground:#f5f0e8;--ground-2:#f5f0e8}
+html[data-theme="dark"],html[data-theme="dark"] body{background:#1f2024}
+html[data-theme="light"],html[data-theme="light"] body{background:#f5f0e8}
+.hero,.story,.door,.white.band,.studio,.plans,.foot{background:var(--band-a)!important}
