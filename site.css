@@ -866,3 +866,8 @@ html{scroll-padding-top:84px}
 .foot__about p[lang="en"]{direction:ltr;text-align:left}
 .foot__about a{color:var(--gold-hi);text-decoration:none;border-bottom:1px solid var(--line-2)}
 .foot__about a:hover{color:var(--gold)}
+
+/* ===== footer social links ===== */
+.foot__social{max-width:var(--maxw);margin:18px auto 0;display:flex;gap:10px;align-items:center}
+.foot__social a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:999px;border:1px solid var(--line);color:var(--muted);transition:color var(--d2),border-color var(--d2)}
+.foot__social a:hover,.foot__social a:focus-visible{color:var(--gold-hi);border-color:var(--gold)}
