@@ -164,6 +164,7 @@ var T = {
   'plans.noteUsd': ['الأسعار شهرية بالدولار. الدولار بـ 50 ج.م.', 'Prices are monthly, in US dollars. One dollar is EGP 50.'],
   'cur.label': ['العملة', 'Currency'],
   'foot.tag': ['جولات 360° للعقارات، من رندر واحد إلى رابط يفتحه عميلك.', '360° property walkthroughs, from one render to a link your client opens.'],
+  'foot.about': ['OWS Tour (أوس تور / اوستور): جولات 360° للعقارات من رندر واحد، لشركات التشطيبات والتطوير العقاري في مصر.', 'OWS Tour turns one render into a 360° property tour for fit-out and development companies in Egypt.'],
   'foot.c1': ['المنتج', 'Product'],
   'foot.c2': ['OWS', 'OWS'],
   'foot.c3': ['العرض', 'Display'],
