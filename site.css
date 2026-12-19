@@ -928,3 +928,31 @@ html[data-theme="light"]{--band-a:#f5f0e8;--band-b:#f5f0e8;--ground:#f5f0e8;--gr
 html[data-theme="dark"],html[data-theme="dark"] body{background:#1f2024}
 html[data-theme="light"],html[data-theme="light"] body{background:#f5f0e8}
 .hero,.story,.door,.white.band,.studio,.plans,.foot{background:var(--band-a)!important}
+
+/* ===== one eyebrow pattern in every section: number then label, same everywhere ===== */
+.num{display:none!important}
+.kicker,.beat .kicker,.white__head .kicker,.band .kicker{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:baseline!important;
+  justify-content:flex-start!important;
+  gap:10px!important;
+  margin:0 0 10px!important;
+  padding:0!important;
+  font-size:13px!important;
+  font-weight:500!important;
+  line-height:1.5!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+  color:var(--ink-2)!important;
+  overflow:visible!important;
+}
+html[dir="rtl"] .kicker,html[dir="rtl"] .beat .kicker{justify-content:flex-start!important}
+.kicker span{font-size:13px!important;letter-spacing:0!important;line-height:1.5!important}
+.kicker span:first-child{color:var(--gold)!important;opacity:1!important;font-family:var(--num)!important}
+.kicker span:last-child{color:var(--ink-2)!important}
+.door__copy h2,.white__head h2,.studio__head h2,.plans__head h2,.beat__copy h2{margin-top:0!important}
+.door__copy .kicker,.white__head .kicker,.studio__head .kicker,.plans__head .kicker,.beat__copy .kicker{font-size:13px!important}
+.band .kicker span:first-child{color:var(--gold)!important;opacity:1!important}
+.door__copy .kicker span,.white__head .kicker span,.studio__head .kicker span,.plans__head .kicker span,.beat__copy .kicker span{font-size:13px!important}
