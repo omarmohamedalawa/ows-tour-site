@@ -889,3 +889,15 @@ html{scroll-padding-top:84px}
   .studio__grid{grid-template-columns:1fr}
   .studio__list{grid-template-columns:1fr}
 }
+
+/* deliberate alternating bands: each section gets one of two shades from the
+   existing palette, so the visitor can see where one section ends. Every
+   section is assigned, no two neighbours share a shade, and the footer closes
+   the page on the first shade again. */
+html[data-theme="dark"]{--band-a:#0b0b0c;--band-b:#1f2024}
+html[data-theme="light"]{--band-a:#f5f0e8;--band-b:#e8e1d5}
+.door{background:var(--band-a)!important}
+.white.band{background:var(--band-b)!important}
+.studio{background:var(--band-a)!important}
+.plans{background:var(--band-b)!important}
+.foot{background:var(--band-a)!important}
