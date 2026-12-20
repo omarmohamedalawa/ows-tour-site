@@ -868,8 +868,8 @@ html{scroll-padding-top:84px}
 .foot__about a:hover{color:var(--gold)}
 
 /* ===== footer social links ===== */
-.foot__social{max-width:var(--maxw);margin:18px auto 0;display:flex;gap:10px;align-items:center}
-.foot__social a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:999px;border:1px solid var(--line);color:var(--muted);transition:color var(--d2),border-color var(--d2)}
+.foot__social{max-width:var(--maxw);margin:18px auto 0;display:flex;gap:8px;align-items:center;flex-wrap:nowrap}
+.foot__social a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:0 0 38px;border-radius:999px;border:1px solid var(--line);color:var(--gold);transition:color var(--d2),border-color var(--d2)}
 .foot__social a:hover,.foot__social a:focus-visible{color:var(--gold-hi);border-color:var(--gold)}
 
 /* ===== studio section ===== */
@@ -956,3 +956,14 @@ html[dir="rtl"] .kicker,html[dir="rtl"] .beat .kicker{justify-content:flex-start
 .door__copy .kicker,.white__head .kicker,.studio__head .kicker,.plans__head .kicker,.beat__copy .kicker{font-size:13px!important}
 .band .kicker span:first-child{color:var(--gold)!important;opacity:1!important}
 .door__copy .kicker span,.white__head .kicker span,.studio__head .kicker span,.plans__head .kicker span,.beat__copy .kicker span{font-size:13px!important}
+
+/* OWS Tour contacts at the bottom of the mobile navigation drawer. */
+.mobile-contact{display:none}
+@media (max-width:1024px){
+  .site-header .main-nav .mobile-contact{display:grid;gap:9px;margin-top:10px;padding:14px 12px 2px;border-top:1px solid var(--line)}
+  .mobile-contact__social{display:flex;gap:8px;align-items:center;flex-wrap:nowrap}
+  .mobile-contact__social a{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;flex:0 0 32px;border:1px solid var(--line);border-radius:999px;color:var(--gold)}
+  .mobile-contact__social a:hover,.mobile-contact__social a:focus-visible{color:var(--gold-hi);border-color:var(--gold)}
+  .site-header .main-nav .mobile-contact__text{display:block;padding:0;border-radius:0;color:var(--muted);font-size:12.5px;line-height:1.5;white-space:normal}
+  .mobile-contact__text span[dir="ltr"]{white-space:nowrap}
+}
