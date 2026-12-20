@@ -171,7 +171,7 @@ var T = {
   'foot.theme': ['الوضع الفاتح', 'Light mode'],
   'foot.theme.light': ['الوضع الغامق', 'Dark mode'],
   'foot.support': ['الدعم', 'Support'],
-  'foot.legal': ['© ٢٠٢٦ OWS Solutions. صور الغرف في الموقع رندرات من إنتاجنا، وليست تصويرًا فوتوغرافيًا.', '© 2026 OWS Solutions. The room imagery on this site is rendered by us, not photographed.'],
+  'foot.legal': ['© ٢٠٢٦ OWS Tour. صور الغرف في الموقع رندرات من إنتاجنا، وليست تصويرًا فوتوغرافيًا.', '© 2026 OWS Tour. The room imagery on this site is rendered by us, not photographed.'],
 };
 
 var TITLE = {
