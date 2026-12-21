@@ -974,6 +974,6 @@ html[dir="rtl"] .kicker,html[dir="rtl"] .beat .kicker{justify-content:flex-start
 @media (max-width:1024px){
   .site-header .main-nav .mobile-contact__social{width:100%;justify-content:flex-start}
   html[dir="rtl"] .site-header .main-nav .mobile-contact__social{flex-direction:row;direction:rtl}
-  .site-header .main-nav .mobile-contact__social>a:first-child{order:2;margin-inline-start:auto}
-  .site-header .main-nav .mobile-contact__social>a:not(:first-child){order:1}
+  .site-header .main-nav .mobile-contact__social>a:first-child{order:1;margin-inline-end:auto}
+  .site-header .main-nav .mobile-contact__social>a:not(:first-child){order:2}
 }
