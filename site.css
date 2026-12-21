@@ -969,3 +969,11 @@ html[dir="rtl"] .kicker,html[dir="rtl"] .beat .kicker{justify-content:flex-start
   .site-header .main-nav .mobile-contact__text{display:block;padding:0;border-radius:0;color:var(--muted);font-size:12.5px;line-height:1.5;white-space:normal}
   .mobile-contact__text span[dir="ltr"]{white-space:nowrap}
 }
+
+/* Keep the mobile contact icons as one group and anchor the account icon at the opposite edge. */
+@media (max-width:1024px){
+  .site-header .main-nav .mobile-contact__social{width:100%;justify-content:flex-start}
+  html[dir="rtl"] .site-header .main-nav .mobile-contact__social{flex-direction:row;direction:rtl}
+  .site-header .main-nav .mobile-contact__social>a:first-child{order:2;margin-inline-start:auto}
+  .site-header .main-nav .mobile-contact__social>a:not(:first-child){order:1}
+}
