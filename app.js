@@ -618,7 +618,7 @@ window.addEventListener('resize', function () { storyFrame(); });
 ($('#foot-lang')||{addEventListener:function(){}}).addEventListener('click', function (e) { e.preventDefault(); applyLang(lang === 'ar' ? 'en' : 'ar'); });
 ($('#foot-theme')||{addEventListener:function(){}}).addEventListener('click', function (e) { e.preventDefault(); toggleTheme(); });
 
-/* the phone drawer: one button, one panel, closes on a link or on Escape */
+/* the phone drawer: one button, one panel, closes on a link, outside click or Escape */
 (function () {
   var btn = $('#menuToggle'), nav = $('#mainNav');
   if (!btn || !nav) return;
@@ -628,6 +628,9 @@ window.addEventListener('resize', function () { storyFrame(); });
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
   $$('#mainNav a').forEach(function (a) { a.addEventListener('click', close); });
+  document.addEventListener('click', function (e) {
+    if (nav.classList.contains('open') && !nav.contains(e.target) && !btn.contains(e.target)) close();
+  });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 })();
 
